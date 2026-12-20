@@ -807,6 +807,7 @@
     </div>
 
     <script type="module">
+        // Import Firebase SDK (chuẩn CDN v11.6.1, không trùng lặp)
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
             getAuth,
@@ -822,37 +823,41 @@
             browserSessionPersistence
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
-            getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, query, where, orderBy, limit,
-            doc,
-            getDoc,
-            getDocs,
-            setDoc,
-            addDoc,
-            updateDoc,
-            deleteDoc,
-            collection,
-            onSnapshot,
-            arrayUnion,
-            arrayRemove,
-            increment
+            getFirestore,
+            initializeFirestore,
+            persistentLocalCache,
+            persistentMultipleTabManager,
+            query, where, orderBy, limit,
+            doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
+            collection, onSnapshot, arrayUnion, arrayRemove, increment
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+        // Cấu hình Firebase cho dự án tdtu-cs-portal
         const firebaseConfig = typeof __firebase_config !== 'undefined'
             ? JSON.parse(__firebase_config)
             : {
-                apiKey: "DEMO_API_KEY",
-                authDomain: "demo-app.firebaseapp.com",
-                projectId: "demo-app",
-                storageBucket: "demo-app.appspot.com",
-                messagingSenderId: "000000000000",
-                appId: "1:000000000000:web:000000000000"
+                apiKey: "AIzaSyDRAVxqrLPLqsT6WEQjHzzvRo4jSVReiCE",
+                authDomain: "tdtu-cs-portal.firebaseapp.com",
+                projectId: "tdtu-cs-portal",
+                storageBucket: "tdtu-cs-portal.firebasestorage.app",
+                messagingSenderId: "186753103791",
+                appId: "1:186753103791:web:36d570a05828b8995e615a",
+                measurementId: "G-L5F5EN2H5F"
             };
+
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'tdtu-cs-portal';
+
+        // Khởi tạo Firebase App, Auth & Firestore (có bộ nhớ đệm offline an toàn)
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         let db;
-        try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
-        catch { db = getFirestore(app); }
+        try {
+            db = initializeFirestore(app, {
+                localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+            });
+        } catch {
+            db = getFirestore(app);
+        }
 
         function escapeHTML(str) {
             return String(str ?? '')
