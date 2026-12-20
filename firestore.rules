@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    // Quản trị viên = có tài liệu admins/{uid} với role == 'admin'.
+    // Tài liệu này CHỈ tạo được từ Firebase Console / Admin SDK (không ghi được từ web).
+    function isAdmin(appId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/artifacts/$(appId)/public/data/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/artifacts/$(appId)/public/data/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Dữ liệu riêng của từng sinh viên
+    match /artifacts/{appId}/users/{uid}/{document=**} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Danh sách quản trị: mỗi người chỉ đọc được bản ghi của chính mình, không ai ghi từ web
+    match /artifacts/{appId}/public/data/admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Quy định ĐRL dùng chung: mọi người đã đăng nhập đọc được, chỉ admin được ghi (có kiểm tra dữ liệu)
+    match /artifacts/{appId}/public/data/config/drl_rules {
+      allow read: if signedIn();
+      allow create, update: if isAdmin(appId)
+        && request.resource.data.rules is list
+        && request.resource.data.rules.size() <= 11
+        && request.resource.data.keys().hasOnly(['rules', 'updatedBy', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Nhật ký quản trị: chỉ admin ghi thêm/đọc, không sửa hay xóa được
+    match /artifacts/{appId}/public/data/admin_logs/{logId} {
+      allow read: if isAdmin(appId);
+      allow create: if isAdmin(appId) && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Sổ email: chỉ chủ tài khoản hoặc admin đọc/xóa; admin mới được liệt kê toàn bộ
+    match /artifacts/{appId}/public/data/email_registry/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin(appId));
+      allow list: if isAdmin(appId);
+      allow create, update: if signedIn() && request.auth.uid == uid;
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin(appId));
+    }
+
+    // Diễn đàn
+    match /artifacts/{appId}/public/data/forum_posts/{postId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && postId.matches('^[A-Za-z0-9_-]{1,40}$')
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.content is string
+        && request.resource.data.content.size() <= 5000;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'shares', 'comments']);
+      allow delete: if signedIn() && (resource.data.authorUid == request.auth.uid || isAdmin(appId));
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

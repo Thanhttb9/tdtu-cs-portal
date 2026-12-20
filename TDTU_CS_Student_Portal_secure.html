@@ -1,0 +1,3085 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cổng sinh viên Khoa học Máy tính TDTU: lộ trình học, điểm rèn luyện, tính GPA, diễn đàn, Pomodoro.">
+    <meta name="theme-color" content="#0066cc">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>TDTU CS Portal | Lộ Trình • ĐRL • GPA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        tdtu: {
+                            50: '#eef5fc',
+                            100: '#d8e8f8',
+                            200: '#b6d4f2',
+                            300: '#84b6ea',
+                            400: '#4a91df',
+                            500: '#0066cc',
+                            600: '#0056ad',
+                            700: '#00478f',
+                            800: '#003a75',
+                            900: '#002d5c',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 71, 143, 0.08), 0 2px 6px -1px rgba(0, 71, 143, 0.04)',
+                        'card': '0 10px 30px -5px rgba(0, 71, 143, 0.10)',
+                        'popover': '0 12px 32px -4px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(0, 71, 143, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #f4f7fb;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        /* Smooth Drawer & Modal Transitions */
+        .drawer-backdrop {
+            transition: opacity 0.25s ease;
+        }
+        .drawer-panel {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .popover-menu {
+            animation: popIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: top center;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(24px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .toast-enter {
+            animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Performance: skip rendering offscreen/hidden sections */
+        #roadmap-grid > div,
+        #forum-feed > article {
+            content-visibility: auto;
+            contain-intrinsic-size: 0 220px;
+        }
+        /* ==================== DARK MODE THEME ==================== */
+        body.dark-mode {
+            background-color: #0b1120;
+            color: #e2e8f0;
+        }
+        body.dark-mode header > div,
+        body.dark-mode #drawer-panel,
+        body.dark-mode #modal-content,
+        body.dark-mode .bg-white {
+            background-color: #131c31 !important;
+            border-color: #1e293b !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .bg-white\/95 {
+            background-color: rgba(19, 28, 49, 0.94) !important;
+        }
+        body.dark-mode .bg-slate-50,
+        body.dark-mode .bg-slate-50\/70,
+        body.dark-mode .bg-slate-50\/80,
+        body.dark-mode .bg-slate-50\/90,
+        body.dark-mode .bg-slate-100 {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .text-slate-800,
+        body.dark-mode .text-slate-700,
+        body.dark-mode .text-tdtu-900,
+        body.dark-mode .text-tdtu-800 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .bg-tdtu-50 {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .bg-tdtu-50:hover,
+        body.dark-mode .hover\:bg-tdtu-100:hover {
+            background-color: #263449 !important;
+        }
+        body.dark-mode .bg-tdtu-100 {
+            background-color: #243b5a !important;
+            color: #e0f2fe !important;
+        }
+        body.dark-mode .text-tdtu-700,
+        body.dark-mode .text-tdtu-600 {
+            color: #60a5fa !important;
+        }
+        body.dark-mode .border-tdtu-200\/70,
+        body.dark-mode .border-tdtu-200 {
+            border-color: #334155 !important;
+        }
+        body.dark-mode #btn-lang-toggle,
+        body.dark-mode #btn-open-drawer {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode #btn-lang-toggle:hover,
+        body.dark-mode #btn-open-drawer:hover {
+            background-color: #263449 !important;
+        }
+        body.dark-mode .text-slate-600,
+        body.dark-mode .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .border-slate-100,
+        body.dark-mode .border-slate-200,
+        body.dark-mode .border-slate-200\/80,
+        body.dark-mode .border-tdtu-100 {
+            border-color: #263449 !important;
+        }
+        body.dark-mode input,
+        body.dark-mode textarea {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .popover-menu {
+            background-color: #131c31 !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .popover-menu button:hover {
+            background-color: #1e293b !important;
+        }
+:focus-visible { outline: 2px solid #0066cc; outline-offset: 2px; border-radius: 6px; }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-tdtu-100 selection:text-tdtu-800">
+
+    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+    <!-- ==================== AUTHENTICATION CONTAINER ==================== -->
+    <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-tdtu-700 via-tdtu-600 to-tdtu-500 relative overflow-hidden">
+        <!-- Decorative background shapes -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -right-24 w-[28rem] h-[28rem] bg-sky-300/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 sm:p-8 relative z-10 border border-white/60">
+            <!-- Brand Header -->
+            <div class="flex flex-col items-center text-center mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-tdtu-700 to-tdtu-500 flex items-center justify-center shadow-lg shadow-tdtu-700/25 mb-3">
+                    <!-- Custom TDTU Portal SVG Logo -->
+                    <svg class="w-9 h-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-extrabold text-tdtu-800 tracking-tight">TDTU CS Portal</h1>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Khoa học Máy tính • Chương trình Tiên tiến (26H503)</p>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Email sinh viên</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        </span>
+                        <input id="login-email" type="email" autocomplete="username" required placeholder="526h503@student.tdtu.edu.vn"
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10 outline-none text-sm transition">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Mật khẩu</label>
+                        <button type="button" onclick="switchAuthView('forgot')" class="text-xs font-semibold text-tdtu-600 hover:text-tdtu-800 transition">Quên mật khẩu?</button>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </span>
+                        <input id="login-password" type="password" autocomplete="current-password" required placeholder="••••••••"
+                            class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10 outline-none text-sm transition">
+                        <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <label class="flex items-center gap-2.5 cursor-pointer select-none pt-1">
+                    <input id="login-remember" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-tdtu-600 focus:ring-tdtu-500">
+                    <span class="text-sm text-slate-600">Ghi nhớ & tự động đăng nhập lần sau</span>
+                </label>
+
+                <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-tdtu-700 to-tdtu-500 hover:from-tdtu-800 hover:to-tdtu-600 text-white font-semibold text-sm shadow-lg shadow-tdtu-600/25 active:scale-[0.99] transition disabled:opacity-60 disabled:cursor-not-allowed">
+                    Đăng nhập hệ thống
+                </button>
+
+                <div class="pt-3 border-t border-slate-100 text-center">
+                    <p class="text-sm text-slate-500">Chưa có tài khoản?
+                        <button type="button" onclick="switchAuthView('register')" class="font-bold text-tdtu-600 hover:text-tdtu-800 ml-1">Đăng ký ngay</button>
+                    </p>
+                </div>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="register-form" class="space-y-3.5 hidden">
+                <div class="text-center mb-2">
+                    <h2 class="text-lg font-bold text-slate-800">Tạo tài khoản sinh viên</h2>
+                    <p class="text-xs text-slate-500">Mật khẩu được bảo vệ bằng Firebase Authentication</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Họ và tên</label>
+                    <input id="reg-name" type="text" autocomplete="name" required placeholder="Nguyễn Văn An"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10 outline-none text-sm transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Email</label>
+                    <input id="reg-email" type="email" autocomplete="email" required placeholder="sinhvien@student.tdtu.edu.vn"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10 outline-none text-sm transition">
+                    <p id="reg-email-status" class="hidden mt-1.5 text-xs font-medium flex items-center gap-1.5"></p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Mật khẩu (tối thiểu 8 ký tự, có chữ và số)</label>
+                    <input id="reg-password" type="password" required minlength="8" autocomplete="new-password" placeholder="••••••••"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10 outline-none text-sm transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Nhập lại mật khẩu</label>
+                    <input id="reg-confirm" type="password" autocomplete="new-password" required minlength="6" placeholder="••••••••"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10 outline-none text-sm transition">
+                </div>
+                <button id="reg-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-tdtu-700 to-tdtu-500 hover:from-tdtu-800 hover:to-tdtu-600 text-white font-semibold text-sm shadow-lg shadow-tdtu-600/25 transition mt-1 disabled:opacity-60 disabled:cursor-not-allowed">
+                    Tạo tài khoản
+                </button>
+                <button type="button" onclick="switchAuthView('login')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                    ← Quay lại Đăng nhập
+                </button>
+            </form>
+
+            <!-- FORGOT PASSWORD FORM -->
+            <div id="forgot-form" class="space-y-4 hidden">
+                <div class="text-center mb-1">
+                    <h2 class="text-lg font-bold text-slate-800">Khôi phục mật khẩu</h2>
+                    <p class="text-xs text-slate-500">Hệ thống sẽ gửi liên kết đặt lại mật khẩu về email của bạn</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Email đã đăng ký</label>
+                        <input id="forgot-email" type="email" placeholder="sinhvien@student.tdtu.edu.vn"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10 outline-none text-sm transition">
+                    </div>
+                    <button type="button" onclick="sendPasswordReset()" class="w-full py-3 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white font-semibold text-sm shadow-md transition">
+                        Gửi email đặt lại mật khẩu
+                    </button>
+                </div>
+
+                <button type="button" onclick="switchAuthView('login')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                    ← Quay lại Đăng nhập
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP SHELL ==================== -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col">
+        <!-- Floating Rounded Header -->
+        <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-1">
+            <div class="max-w-7xl mx-auto bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-soft rounded-2xl px-3.5 sm:px-5 h-16 flex items-center justify-between gap-3">
+                <!-- Left: Logo + Title + Academic Year Badge -->
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tdtu-700 to-tdtu-500 flex items-center justify-center shadow-md shadow-tdtu-700/20 shrink-0">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h1 id="header-page-title" class="text-sm sm:text-base font-extrabold text-tdtu-900 truncate">Lộ Trình Học Tập</h1>
+                            <span id="header-year-badge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-tdtu-50 text-tdtu-700 shrink-0">Năm 1</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 font-medium truncate">TDTU CS Portal • 26H503</p>
+                    </div>
+                </div>
+
+                <!-- Right: Email -> Translate -> Theme Bulb -> 3-line Hamburger Button -->
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <button type="button" onclick="openProfileModal()" title="Thông tin sinh viên" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-tdtu-50 border border-slate-200/80 transition cursor-pointer">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.2)]"></span>
+                        <span id="header-user-email" class="text-xs font-semibold text-slate-700 max-w-[190px] truncate"></span>
+                    </button>
+                    <!-- Google Translate Language Toggle -->
+                    <button id="btn-lang-toggle" type="button" onclick="toggleLanguage()" title="Chuyển đổi ngôn ngữ (VI / EN)" aria-label="Chuyển đổi ngôn ngữ"
+                        class="h-10 px-2.5 rounded-xl bg-tdtu-50 hover:bg-tdtu-100 text-tdtu-800 border border-tdtu-200/70 flex items-center gap-1.5 transition active:scale-95">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m5 8 6 6"/>
+                            <path d="m4 14 6-6 2-3"/>
+                            <path d="M2 5h12"/>
+                            <path d="M7 2h1"/>
+                            <path d="m22 22-5-10-5 10"/>
+                            <path d="M14 18h6"/>
+                        </svg>
+                        <span id="lang-label" class="text-[11px] font-extrabold tracking-wide">VI</span>
+                    </button>
+                    <!-- Lightbulb Dark/Light Mode Toggle -->
+                    <button id="btn-theme-toggle" type="button" onclick="toggleTheme()" title="Chuyển đổi giao diện Sáng / Tối" aria-label="Chuyển đổi giao diện"
+                        class="w-10 h-10 rounded-xl bg-tdtu-50 hover:bg-tdtu-100 text-amber-500 border border-tdtu-200/70 flex items-center justify-center transition active:scale-95">
+                        <svg id="theme-bulb-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                            <path d="M9 18h6"/>
+                            <path d="M10 22h4"/>
+                        </svg>
+                    </button>
+                    <button id="btn-open-drawer" type="button" onclick="toggleDrawer(true)" aria-label="Mở menu điều hướng"
+                        class="w-10 h-10 rounded-xl bg-tdtu-50 hover:bg-tdtu-100 text-tdtu-800 border border-tdtu-200/70 flex items-center justify-center transition active:scale-95">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                            <line x1="4" y1="6" x2="20" y2="6"/>
+                            <line x1="4" y1="12" x2="20" y2="12"/>
+                            <line x1="4" y1="18" x2="20" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6">
+
+            <!-- ========== PAGE 1: LỘ TRÌNH HỌC TẬP ========== -->
+            <section id="page-roadmap" class="space-y-5">
+                <!-- Progress Hero Card -->
+                <div class="bg-gradient-to-br from-tdtu-700 via-tdtu-600 to-tdtu-500 rounded-3xl p-5 sm:p-6 text-white shadow-card relative overflow-hidden">
+                    <div class="absolute right-0 top-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div class="space-y-1.5">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+                                Chương trình tăng tốc 3 năm • 149 Tín chỉ
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Lộ Trình Học Tập CNTT TDTU</h2>
+                            <p class="text-xs sm:text-sm text-tdtu-100 max-w-xl">
+                                Lưu ý: Đạt chứng chỉ <strong class="text-white">IELTS 6.0</strong> được xét miễn các học phần Tiếng Anh bắt buộc. Điểm môn học sẽ tự động đồng bộ từ trang Tính điểm GPA.
+                            </p>
+                        </div>
+
+                        <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 min-w-[260px] border border-white/20">
+                            <div class="flex items-end justify-between mb-2">
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider text-tdtu-100 font-semibold">Tiến độ tích lũy</p>
+                                    <p class="text-2xl font-extrabold"><span id="rm-completed-credits">0</span><span class="text-sm font-medium text-tdtu-100"> / 149 TC</span></p>
+                                </div>
+                                <span id="rm-progress-percent" class="text-sm font-bold bg-white text-tdtu-800 px-2.5 py-1 rounded-xl">0%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white/25 rounded-full overflow-hidden">
+                                <div id="rm-progress-bar" class="h-full bg-white rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <p class="text-xs text-tdtu-100 mt-2 flex justify-between">
+                                <span>Hoàn thành: <strong id="rm-completed-count" class="text-white">0</strong> môn</span>
+                                <span>Tổng: <strong id="rm-total-count" class="text-white">0</strong> môn</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Popover Filter Bar -->
+                <div class="bg-white rounded-2xl p-4 shadow-soft border border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <!-- Custom Popover: Status -->
+                        <div class="relative custom-popover" data-popover-id="rm-status"></div>
+                        <!-- Custom Popover: Track -->
+                        <div class="relative custom-popover" data-popover-id="rm-track"></div>
+                        <!-- Custom Popover: Semester -->
+                        <div class="relative custom-popover" data-popover-id="rm-semester"></div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openCourseModal()" class="px-3.5 py-2 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                            Thêm môn học
+                        </button>
+                        <button type="button" onclick="exportUserData()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Xuất JSON</button>
+                        <label class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition">
+                            Nhập JSON
+                            <input type="file" accept=".json" onchange="importUserData(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Semester Grid -->
+                <div id="roadmap-grid" class="space-y-5"></div>
+            </section>
+
+            <!-- ========== PAGE 2: ĐIỂM RÈN LUYỆN (ĐRL TDTU) ========== -->
+            <section id="page-drl" class="hidden space-y-5">
+                <!-- ĐRL Summary Card -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="md:col-span-2 bg-gradient-to-br from-tdtu-700 to-tdtu-500 rounded-3xl p-6 text-white shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-2">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                Đánh giá Rèn luyện & Học bổng
+                            </span>
+                            <h2 class="text-2xl font-extrabold">Tổng điểm ĐRL: <span id="drl-total-score">0</span> / 100</h2>
+                            <p class="text-sm text-tdtu-100 mt-1">Xếp loại: <strong id="drl-rating" class="text-white">Khá</strong></p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 border border-white/20 text-center sm:min-w-[180px]">
+                            <p class="text-xs text-tdtu-100 font-medium">Điều kiện Học bổng</p>
+                            <p id="drl-scholarship" class="text-sm font-extrabold mt-1">Chưa đủ điều kiện</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Đồng bộ Học thuật</span>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Từ GPA
+                            </span>
+                        </div>
+                        <div class="my-2">
+                            <p class="text-3xl font-extrabold text-tdtu-800"><span id="drl-academic-points">0</span><span class="text-sm font-medium text-slate-400"> / 20đ</span></p>
+                            <p class="text-xs text-slate-500 mt-1">GPA HK hiện tại: <strong id="drl-synced-gpa" class="text-tdtu-700">0.00</strong> (Thang 4)</p>
+                        </div>
+                        <button type="button" onclick="openDrlModal()" class="w-full py-2.5 rounded-xl bg-tdtu-50 hover:bg-tdtu-100 text-tdtu-700 text-xs font-bold transition">
+                            + Thêm hoạt động rèn luyện
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ĐRL Category Filter & List -->
+                <div class="bg-white rounded-2xl p-4 shadow-soft border border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="relative custom-popover" data-popover-id="drl-category-filter"></div>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium">Các mục được nhóm theo quy chế ĐRL TDTU</p>
+                </div>
+
+                <div id="drl-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- ========== PAGE 3: TÍNH ĐIỂM GPA (TDTU) ========== -->
+            <section id="page-gpa" class="hidden space-y-5">
+                <!-- Student Badge & KPI Row -->
+                <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-tdtu-50 border border-tdtu-100 flex items-center justify-center text-tdtu-700 font-extrabold text-lg">
+                            GPA
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 class="text-lg font-extrabold text-slate-800">Bảng Tính Điểm GPA TDTU</h2>
+                                <span id="gpa-student-badge" class="px-2.5 py-0.5 rounded-full bg-tdtu-50 text-tdtu-700 text-xs font-bold">SV Năm 1 • Khoa CNTT</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">Mọi chỉnh sửa điểm sẽ tự động đồng bộ sang Lộ trình học tập & Điểm rèn luyện.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="relative custom-popover" data-popover-id="gpa-semester"></div>
+                        <button type="button" onclick="openGpaAddModal()" class="px-4 py-2.5 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                            Thêm môn tính GPA
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-gradient-to-br from-tdtu-700 to-tdtu-500 text-white rounded-2xl p-4 shadow-soft">
+                        <p class="text-xs text-tdtu-100 font-medium">GPA Thang 4</p>
+                        <p id="gpa-kpi-4" class="text-2xl sm:text-3xl font-extrabold mt-1">0.00</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 shadow-soft border border-slate-100">
+                        <p class="text-xs text-slate-500 font-medium">GPA Thang 10</p>
+                        <p id="gpa-kpi-10" class="text-2xl sm:text-3xl font-extrabold text-tdtu-800 mt-1">0.00</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 shadow-soft border border-slate-100">
+                        <p class="text-xs text-slate-500 font-medium">Tổng tín chỉ HK</p>
+                        <p id="gpa-kpi-credits" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">0</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 shadow-soft border border-slate-100">
+                        <p class="text-xs text-slate-500 font-medium">Xếp loại học lực</p>
+                        <p id="gpa-kpi-rank" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1.5">—</p>
+                    </div>
+                </div>
+
+                <!-- GPA Course Cards -->
+                <div id="gpa-courses-list" class="space-y-4"></div>
+            </section>
+
+            <!-- ========== PAGE 4: DIỄN ĐÀN SINH VIÊN ========== -->
+            <section id="page-forum" class="hidden space-y-5">
+                <div class="max-w-3xl mx-auto space-y-5">
+                    <!-- Create Post Composer -->
+                    <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div id="forum-composer-avatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-tdtu-700 to-tdtu-500 text-white font-bold flex items-center justify-center shrink-0">SV</div>
+                            <textarea id="forum-post-text" rows="3" placeholder="Chia sẻ kiến thức, tài liệu hoặc đặt câu hỏi cho sinh viên TDTU..."
+                                class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10 outline-none text-sm resize-none transition"></textarea>
+                        </div>
+
+                        <div id="forum-image-preview-wrap" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+                            <img id="forum-image-preview" src="" alt="Preview" class="max-h-72 w-full object-cover">
+                            <button type="button" onclick="clearForumImage()" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center text-xs font-bold transition">✕</button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-tdtu-50 hover:bg-tdtu-100 text-tdtu-700 text-xs font-semibold cursor-pointer transition">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                                    Thêm ảnh
+                                    <input id="forum-image-input" type="file" accept="image/*" onchange="handleForumImageUpload(event)" class="hidden">
+                                </label>
+                                <div class="relative custom-popover" data-popover-id="forum-post-tag"></div>
+                            </div>
+                            <button type="button" onclick="submitForumPost()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-tdtu-700 to-tdtu-500 hover:from-tdtu-800 hover:to-tdtu-600 text-white text-xs font-bold shadow-md shadow-tdtu-600/20 transition">
+                                Đăng bài
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Bar -->
+                    <div class="bg-white rounded-2xl p-3.5 shadow-soft border border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="relative custom-popover" data-popover-id="forum-filter-tag"></div>
+                        <span id="forum-count-badge" class="text-xs font-semibold text-slate-500">0 bài viết</span>
+                    </div>
+
+                    <!-- Posts Feed -->
+                    <div id="forum-feed" class="space-y-4"></div>
+                </div>
+            </section>
+
+            <!-- ========== PAGE 5: TIỆN ÍCH HỌC TẬP ========== -->
+            <section id="page-utilities" class="hidden space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <!-- Pomodoro Focus Timer -->
+                    <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 flex flex-col items-center text-center justify-between space-y-4">
+                        <div class="w-full flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-tdtu-900">Đồng hồ Pomodoro</h3>
+                            <span id="pomo-mode-badge" class="px-2.5 py-0.5 rounded-full bg-tdtu-50 text-tdtu-700 text-[11px] font-bold">Tập trung</span>
+                        </div>
+                        <div class="relative w-44 h-44 flex items-center justify-center">
+                            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="52" fill="none" stroke="#eef5fc" stroke-width="10"/>
+                                <circle id="pomo-ring" cx="60" cy="60" r="52" fill="none" stroke="#0066cc" stroke-width="10" stroke-linecap="round"
+                                    stroke-dasharray="326.73" stroke-dashoffset="0" class="transition-all duration-500"/>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span id="pomo-display" class="text-3xl font-extrabold text-tdtu-900 font-mono tracking-tight">25:00</span>
+                                <span class="text-[11px] text-slate-400 font-medium mt-0.5">Phiên học sâu</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 w-full justify-center">
+                            <button type="button" onclick="setPomodoroMode(25, 'Tập trung')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-tdtu-50 hover:text-tdtu-700 text-xs font-semibold transition">25p</button>
+                            <button type="button" onclick="setPomodoroMode(5, 'Nghỉ ngắn')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-tdtu-50 hover:text-tdtu-700 text-xs font-semibold transition">5p</button>
+                            <button type="button" onclick="setPomodoroMode(15, 'Nghỉ dài')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-tdtu-50 hover:text-tdtu-700 text-xs font-semibold transition">15p</button>
+                        </div>
+                        <div class="flex items-center gap-2 w-full">
+                            <button type="button" id="pomo-toggle-btn" onclick="togglePomodoro()" class="flex-1 py-2.5 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white text-xs font-bold transition">Bắt đầu</button>
+                            <button type="button" onclick="resetPomodoro()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Đặt lại</button>
+                        </div>
+                    </div>
+
+                    <!-- Scholarship Estimator -->
+                    <div class="bg-gradient-to-br from-tdtu-700 via-tdtu-600 to-tdtu-500 rounded-3xl p-5 text-white shadow-card flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-2">Ước tính học bổng TDTU</span>
+                            <h3 class="text-xl font-extrabold" id="util-schol-status">Đang tính toán...</h3>
+                            <p class="text-xs text-tdtu-100 mt-1" id="util-schol-desc">Tự động đối chiếu GPA & ĐRL hiện tại.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 border border-white/20">
+                                <p class="text-[11px] text-tdtu-100">GPA HK hiện tại</p>
+                                <p id="util-schol-gpa" class="text-2xl font-extrabold mt-0.5">0.00</p>
+                            </div>
+                            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 border border-white/20">
+                                <p class="text-[11px] text-tdtu-100">Tổng ĐRL</p>
+                                <p id="util-schol-drl" class="text-2xl font-extrabold mt-0.5">0</p>
+                            </div>
+                        </div>
+                        <div class="text-xs text-tdtu-100 space-y-1 bg-white/10 rounded-2xl p-3">
+                            <p>• Khá: GPA ≥ 2.50 & ĐRL ≥ 65</p>
+                            <p>• Giỏi: GPA ≥ 3.20 & ĐRL ≥ 80</p>
+                            <p>• Xuất sắc: GPA ≥ 3.60 & ĐRL ≥ 90</p>
+                        </div>
+                    </div>
+
+                    <!-- Deadline / Task Manager -->
+                    <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 flex flex-col justify-between space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-sm font-extrabold text-tdtu-900">Deadline & Nhiệm vụ</h3>
+                            <button type="button" onclick="openTaskModal()" class="px-3 py-1.5 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white text-xs font-semibold transition">+ Thêm</button>
+                        </div>
+                        <div class="relative custom-popover" data-popover-id="task-filter"></div>
+                        <div id="tasks-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <!-- 12-Period TDTU Weekly Timetable -->
+                <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-base font-extrabold text-tdtu-900">Thời khóa biểu 12 tiết TDTU</h3>
+                            <p class="text-xs text-slate-500">Nhấn vào từng ô để thêm hoặc chỉnh sửa môn học</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-xl bg-tdtu-50 text-tdtu-700 text-xs font-bold">Ca 1–4 • Sáng/Chiều/Tối</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[680px] border-separate border-spacing-1.5 text-xs">
+                            <thead>
+                                <tr class="text-tdtu-800">
+                                    <th class="p-2 rounded-xl bg-tdtu-50 font-bold w-16">Tiết</th>
+                                    <th class="p-2 rounded-xl bg-tdtu-50 font-bold">Thứ 2</th>
+                                    <th class="p-2 rounded-xl bg-tdtu-50 font-bold">Thứ 3</th>
+                                    <th class="p-2 rounded-xl bg-tdtu-50 font-bold">Thứ 4</th>
+                                    <th class="p-2 rounded-xl bg-tdtu-50 font-bold">Thứ 5</th>
+                                    <th class="p-2 rounded-xl bg-tdtu-50 font-bold">Thứ 6</th>
+                                    <th class="p-2 rounded-xl bg-tdtu-50 font-bold">Thứ 7</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timetable-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== PAGE 6: QUẢN TRỊ HỆ THỐNG (ADMIN ONLY) ========== -->
+            <section id="page-admin" class="hidden space-y-5">
+                <div class="bg-gradient-to-br from-slate-900 via-tdtu-900 to-tdtu-700 rounded-3xl p-5 sm:p-6 text-white shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-2">Khu vực Quản trị viên</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold">Bảng Điều Khiển Quản Trị</h2>
+                        <p class="text-xs sm:text-sm text-tdtu-100 mt-1">Quản lý danh sách email, kiểm duyệt diễn đàn và cập nhật file quy định ĐRL.</p>
+                    </div>
+                    <button type="button" onclick="loadAdminPanel()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition shrink-0">
+                        Làm mới dữ liệu
+                    </button>
+                </div>
+
+                <!-- ĐRL Rules File Upload -->
+                <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-sm font-extrabold text-tdtu-900">Cập nhật File Quy định ĐRL</h3>
+                            <p class="text-xs text-slate-500">Tải lên file <code>.json</code>, <code>.csv</code> hoặc <code>.txt</code> để tự động cập nhật thang điểm học thuật ĐRL.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="downloadSampleDrlRules()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                                Tải file mẫu
+                            </button>
+                            <label class="px-3.5 py-2 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white text-xs font-semibold cursor-pointer transition">
+                                Tải lên file quy định
+                                <input type="file" accept=".json,.csv,.txt" onchange="handleAdminDrlFileUpload(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                    <div id="admin-drl-rules-preview" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-tdtu-900">Email đã đăng ký</h3>
+                            <span id="admin-stat-users" class="px-2.5 py-0.5 rounded-full bg-tdtu-50 text-tdtu-700 text-xs font-bold">0</span>
+                        </div>
+                        <div id="admin-users-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+                    </div>
+                    <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-tdtu-900">Bài viết Diễn đàn</h3>
+                            <span id="admin-stat-posts" class="px-2.5 py-0.5 rounded-full bg-tdtu-50 text-tdtu-700 text-xs font-bold">0</span>
+                        </div>
+                        <div id="admin-posts-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== SLIDE-OUT NAVIGATION DRAWER (HAMBURGER) ==================== -->
+    <div id="drawer-overlay" class="fixed inset-0 z-50 hidden">
+        <div class="drawer-backdrop fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] opacity-0" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+        <aside id="drawer-panel" class="drawer-panel fixed top-0 right-0 bottom-0 w-[310px] max-w-[88vw] bg-white shadow-2xl translate-x-full flex flex-col justify-between z-10">
+            <!-- Top Area: Student Info & Navigation -->
+            <div class="p-4 overflow-y-auto flex-1 space-y-4">
+                <!-- Student Info Card at the Top -->
+                <div class="bg-slate-50/90 rounded-2xl p-3.5 border border-slate-200/80 shadow-sm space-y-3 relative">
+                    <div class="flex items-start justify-between gap-2">
+                        <button type="button" onclick="openProfileModal()" class="flex items-center gap-3 min-w-0 text-left hover:opacity-85 transition flex-1">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-tdtu-600 to-tdtu-400 text-white font-bold flex items-center justify-center shrink-0" id="drawer-avatar">SV</div>
+                            <div class="min-w-0">
+                                <p id="drawer-user-name" class="text-sm font-extrabold text-slate-800 truncate">Sinh viên TDTU</p>
+                                <p id="drawer-user-email" class="text-xs text-slate-500 truncate"></p>
+                                <p id="drawer-user-major" class="text-[11px] font-semibold text-tdtu-600 truncate mt-0.5">Khoa học Máy tính</p>
+                            </div>
+                        </button>
+                        <button type="button" onclick="toggleDrawer(false)" class="p-1.5 rounded-xl hover:bg-slate-200/70 text-slate-500 transition shrink-0" aria-label="Đóng menu">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Academic Year Custom Popover -->
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Năm học (Lưu dữ liệu riêng)</p>
+                        <div class="relative custom-popover" data-popover-id="academic-year"></div>
+                    </div>
+                </div>
+
+                <nav class="space-y-1.5 pt-2 border-t border-slate-100">
+                    <button type="button" data-nav="roadmap" onclick="navigateTo('roadmap')" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+                        <span>Lộ Trình Học Tập</span>
+                    </button>
+                    <button type="button" data-nav="drl" onclick="navigateTo('drl')" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <span>Điểm Rèn Luyện (ĐRL)</span>
+                    </button>
+                    <button type="button" data-nav="gpa" onclick="navigateTo('gpa')" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>
+                        <span>Tính Điểm GPA</span>
+                    </button>
+                    <button type="button" data-nav="forum" onclick="navigateTo('forum')" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>Diễn Đàn Sinh Viên</span>
+                    </button>
+                    <button type="button" data-nav="utilities" onclick="navigateTo('utilities')" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                        <span>Tiện Ích Học Tập</span>
+                    </button>
+                    <button id="nav-admin-btn" type="button" data-nav="admin" onclick="navigateTo('admin')" class="nav-item hidden w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <span>Quản Trị Hệ Thống</span>
+                    </button>
+                </nav>
+            </div>
+            <!-- Drawer Footer Actions -->
+            <div class="p-4 border-t border-slate-100 space-y-2">
+                <button type="button" onclick="openClearDataModal()" class="w-full py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold transition">
+                    Xóa dữ liệu cũ
+                </button>
+                <button type="button" onclick="openDeleteAccountModal()" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
+                    Xóa tài khoản
+                </button>
+                <button type="button" onclick="logout()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                    Đăng xuất
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== MODAL CONTAINER ==================== -->
+    <div id="modal-overlay" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-[2px]">
+        <div id="modal-content" class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 border border-slate-100"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            sendPasswordResetEmail,
+            updateProfile,
+            signOut,
+            deleteUser,
+            onAuthStateChanged,
+            setPersistence,
+            browserLocalPersistence,
+            browserSessionPersistence
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, query, where, orderBy, limit,
+            doc,
+            getDoc,
+            getDocs,
+            setDoc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            collection,
+            onSnapshot,
+            arrayUnion,
+            arrayRemove,
+            increment
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : {
+                apiKey: "DEMO_API_KEY",
+                authDomain: "demo-app.firebaseapp.com",
+                projectId: "demo-app",
+                storageBucket: "demo-app.appspot.com",
+                messagingSenderId: "000000000000",
+                appId: "1:000000000000:web:000000000000"
+            };
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'tdtu-cs-portal';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        let db;
+        try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+        catch { db = getFirestore(app); }
+
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        window.switchAuthView = function(view) {
+            document.getElementById('login-form').classList.toggle('hidden', view !== 'login');
+            document.getElementById('register-form').classList.toggle('hidden', view !== 'register');
+            document.getElementById('forgot-form').classList.toggle('hidden', view !== 'forgot');
+        };
+
+        window.togglePasswordVisibility = function(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.type = input.type === 'password' ? 'text' : 'password';
+        };
+
+        let lastToastMessage = '';
+        let lastToastTime = 0;
+
+        function showToast(message, type = 'info') {
+            const now = Date.now();
+            if (message === lastToastMessage && now - lastToastTime < 1500) return;
+            lastToastMessage = message;
+            lastToastTime = now;
+
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                sync: 'bg-tdtu-700 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            const el = document.createElement('div');
+            el.className = `toast-enter pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 ${colors[type] || colors.info}`;
+            el.innerHTML = `<span class="w-2 h-2 rounded-full bg-white/80 shrink-0"></span><span>${escapeHTML(message)}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(20px)';
+                el.style.transition = 'all 0.25s ease';
+                setTimeout(() => el.remove(), 250);
+            }, 3200);
+        }
+
+        /* =====================================================================
+         * 1B. CUSTOM EMAIL PARSING & DUPLICATE CHECKING (localPart + domain)
+         * ===================================================================== */
+        function parseEmailParts(rawEmail) {
+            const cleaned = String(rawEmail || '').trim().toLowerCase();
+            const atIndex = cleaned.lastIndexOf('@');
+            if (atIndex <= 0 || atIndex === cleaned.length - 1) return null;
+            return {
+                localPart: cleaned.slice(0, atIndex),
+                domain: cleaned.slice(atIndex + 1),
+                full: cleaned
+            };
+        }
+
+        async function hashEmail(emailStr) {
+            try {
+                const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(emailStr));
+                return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            } catch {
+                return btoa(unescape(encodeURIComponent(emailStr))).replace(/[^a-zA-Z0-9]/g, '');
+            }
+        }
+
+        async function checkEmailDuplicate(rawEmail) {
+            const parts = parseEmailParts(rawEmail);
+            if (!parts) return { status: 'invalid' };
+            // Không tra cứu máy chủ để tránh lộ email nào đã đăng ký (chống dò tài khoản).
+            return { status: 'available', parts };
+        }
+
+        async function registerEmailEntry(uid, rawEmail) {
+            const parts = parseEmailParts(rawEmail);
+            if (!parts) return;
+            const fullEmailHash = await hashEmail(parts.full);
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'email_registry', uid), {
+                localPart: parts.localPart,
+                domain: parts.domain,
+                fullEmailHash,
+                createdAt: Date.now()
+            });
+        }
+
+        async function removeEmailEntry(uid) {
+            if (!uid) return;
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'email_registry', uid)).catch(() => {});
+        }
+
+        const ACADEMIC_YEARS = [
+            { value: 'y1', label: 'Năm 1', color: '#0066cc' },
+            { value: 'y2', label: 'Năm 2', color: '#059669' },
+            { value: 'y3', label: 'Năm 3', color: '#d97706' },
+            { value: 'y4', label: 'Năm 4', color: '#7c3aed' }
+        ];
+        const STATUS_OPTIONS = [
+            { value: 'all', label: 'Tất cả trạng thái', color: '#64748b' },
+            { value: 'completed', label: 'Hoàn thành', color: '#059669' },
+            { value: 'in_progress', label: 'Đang học', color: '#0066cc' },
+            { value: 'not_started', label: 'Chưa học', color: '#94a3b8' },
+            { value: 'retake', label: 'Học lại', color: '#e11d48' }
+        ];
+        const TRACK_OPTIONS = [
+            { value: 'all', label: 'Tất cả hướng', color: '#64748b' },
+            { value: 'core', label: 'Bắt buộc chung', color: '#0066cc' },
+            { value: 'ai', label: 'Trí tuệ nhân tạo (50136_01)', color: '#7c3aed' },
+            { value: 'ds', label: 'Khoa học dữ liệu (50136_02)', color: '#0891b2' }
+        ];
+        const DRL_CATEGORIES = [
+            { value: 'academic', label: 'Ý thức học tập (Học thuật)', color: '#0066cc' },
+            { value: 'rules', label: 'Chấp hành nội quy', color: '#059669' },
+            { value: 'volunteer', label: 'Tình nguyện / Chính trị / VH', color: '#d97706' },
+            { value: 'community', label: 'Quan hệ cộng đồng', color: '#7c3aed' },
+            { value: 'leadership', label: 'Phụ trách lớp / CLB', color: '#e11d48' }
+        ];
+        const FORUM_TAGS = [
+            { value: 'Học tập', label: 'Học tập', color: '#0066cc' },
+            { value: 'Lập trình', label: 'Lập trình', color: '#7c3aed' },
+            { value: 'ĐRL', label: 'ĐRL', color: '#059669' },
+            { value: 'Hỏi đáp', label: 'Hỏi đáp', color: '#d97706' },
+            { value: 'Chia sẻ', label: 'Chia sẻ', color: '#e11d48' }
+        ];
+
+        const DEFAULT_DRL_RULES = [
+            { minGpa: 3.6, points: 20, label: 'Xuất sắc' },
+            { minGpa: 3.2, points: 18, label: 'Giỏi' },
+            { minGpa: 2.5, points: 15, label: 'Khá' },
+            { minGpa: 2.0, points: 12, label: 'Trung bình' },
+            { minGpa: 0.0, points: 5, label: 'Yếu' }
+        ];
+
+        let activeDrlRules = [...DEFAULT_DRL_RULES];
+
+        function cleanCode(v) { return String(v ?? '').replace(/[^\p{L}\p{N}_\-. ]/gu, '').trim().slice(0, 20); }
+        function numOrNull(v) { if (v === null || v === undefined || v === '') return null; const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(10, n)) : null; }
+        const safeArg = (v) => String(v ?? '').replace(/[^\w.\-]/g, '_');
+        const isSafeImg = (v) => typeof v === 'string' && /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(v);
+        function sanitizeCourse(c) {
+            return {
+                code: cleanCode(c.code), name: String(c.name ?? '').slice(0, 120),
+                credits: Math.max(1, Math.min(10, Math.round(Number(c.credits)) || 3)),
+                semester: ['1', '2', '3'].includes(String(c.semester)) ? String(c.semester) : '1',
+                track: typeof c.track === 'string' ? c.track.slice(0, 20) : 'core',
+                status: ['completed', 'in_progress', 'not_started', 'retake'].includes(c.status) ? c.status : 'not_started',
+                qtList: Array.isArray(c.qtList) && c.qtList.length ? c.qtList.map(q => ({ name: String(q?.name ?? 'QT'), weight: Number(q?.weight) || 0, score: numOrNull(q?.score) })) : [{ name: 'QT1', weight: 20, score: null }],
+                gk: numOrNull(c.gk), gkWeight: Number(c.gkWeight) || 30, ck: numOrNull(c.ck), ckWeight: Number(c.ckWeight) || 50
+            };
+        }
+        function sanitizeDrlRules(arr) {
+            if (!Array.isArray(arr)) return [];
+            const out = [];
+            for (const r of arr.slice(0, 10)) {
+                const minGpa = Number(r?.minGpa), points = Number(r?.points);
+                if (!Number.isFinite(minGpa) || !Number.isFinite(points) || minGpa < 0 || minGpa > 4 || points < 0 || points > 20) continue;
+                out.push({ minGpa: Math.round(minGpa * 100) / 100, points: Math.round(points * 10) / 10, label: String(r?.label ?? ('Mức ' + minGpa)).replace(/[<>]/g, '').slice(0, 30) });
+            }
+            out.sort((a, b) => b.minGpa - a.minGpa);
+            if (out.length && !out.some(r => r.minGpa === 0)) out.push({ minGpa: 0, points: 0, label: 'Dưới mức tối thiểu' });
+            return out;
+        }
+        async function loadDrlRules() {
+            try {
+                const sn = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'drl_rules'));
+                const clean = sn.exists() ? sanitizeDrlRules(sn.data().rules) : [];
+                activeDrlRules = clean.length ? clean : [...DEFAULT_DRL_RULES];
+            } catch { activeDrlRules = [...DEFAULT_DRL_RULES]; }
+        }
+
+        function createSeedYearData(yearVal) {
+            return {
+                courses: [],
+                drlActivities: [
+                    { id: 'drl_acad_sync', title: 'Điểm học thuật (Đồng bộ từ GPA HK)', category: 'academic', points: 0, note: 'Chưa có điểm GPA trong năm học này', synced: true }
+                ],
+                tasks: [],
+                timetable: {}
+            };
+        }
+
+        function formatRelativeTime(ts) {
+            if (!ts) return 'Vừa xong';
+            const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+            if (diffSec < 60) return 'Vừa xong';
+            const diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return `${diffMin} phút trước`;
+            const diffHr = Math.floor(diffMin / 60);
+            if (diffHr < 24) return `${diffHr} giờ trước`;
+            const diffDay = Math.floor(diffHr / 24);
+            return `${diffDay} ngày trước`;
+        }
+
+        const AppState = {
+            currentUser: null,
+            academicYear: 'y1',
+            major: 'Khoa học Máy tính',
+            activePage: 'roadmap',
+            data: createSeedYearData('y1'),
+            yearCache: {},
+            saveTimer: null,
+            forumPosts: [],
+            pendingPostImage: null,
+            unsubForum: null,
+            filters: {
+                rmStatus: 'all',
+                rmTrack: 'all',
+                rmSemester: 'all',
+                drlCategory: 'all',
+                gpaSemester: '1',
+                forumPostTag: 'Học tập',
+                forumFilterTag: 'all',
+                taskFilter: 'all'
+            },
+            getYearDocRef() {
+                return doc(db, 'artifacts', appId, 'users', this.currentUser.uid, 'years', this.academicYear);
+            },
+            isLocal() { return !!this.currentUser && String(this.currentUser.uid).startsWith('local_'); },
+            cacheKey() { return `${this.currentUser.uid}:${this.academicYear}`; },
+            localKey() { return `tdtu-local-${this.currentUser.uid}-${this.academicYear}`; },
+            _seq: 0, _readOnly: false, _pending: null, _st: null,
+            normalizeData(raw) {
+                raw = raw && typeof raw === 'object' ? raw : {};
+                const ok = (x) => x && typeof x === 'object';
+                return {
+                    courses: (Array.isArray(raw.courses) ? raw.courses : []).filter(c => ok(c) && cleanCode(c.code)).map(sanitizeCourse),
+                    drlActivities: (Array.isArray(raw.drlActivities) ? raw.drlActivities : []).filter(a => ok(a) && a.id),
+                    tasks: (Array.isArray(raw.tasks) ? raw.tasks : []).filter(t => ok(t) && t.id),
+                    timetable: ok(raw.timetable) && !Array.isArray(raw.timetable) ? raw.timetable : {}
+                };
+            },
+            flushQuick() { return Promise.race([this.flushSave(), new Promise(r => setTimeout(r, 2500))]); },
+            async loadYearData() {
+                if (!this.currentUser) return;
+                const ck = this.cacheKey();
+                if (this.yearCache[ck]) { this.data = this.yearCache[ck]; return; }
+                await this.flushQuick();
+                const seq = ++this._seq;
+                let next = null, failed = false, isNew = false;
+                try {
+                    if (this.isLocal()) {
+                        const raw = localStorage.getItem(this.localKey());
+                        isNew = !raw;
+                        next = raw ? this.normalizeData(JSON.parse(raw)) : createSeedYearData(this.academicYear);
+                    } else {
+                        const snap = await getDoc(this.getYearDocRef());
+                        isNew = !snap.exists();
+                        next = snap.exists() ? this.normalizeData(snap.data()) : createSeedYearData(this.academicYear);
+                    }
+                } catch { failed = true; }
+                if (seq !== this._seq || !this.currentUser) return;
+                if (failed) {
+                    this.data = createSeedYearData(this.academicYear);
+                    this._readOnly = true;
+                    showToast('Không tải được dữ liệu. Tạm khóa lưu để tránh ghi đè dữ liệu cũ.', 'error');
+                } else {
+                    this.data = next; this.yearCache[ck] = next; this._readOnly = false;
+                    if (isNew) await this.saveYearData();
+                }
+                this.syncGpaToDrl(false);
+            },
+            saveYearData() {
+                if (!this.currentUser || this._readOnly) return Promise.resolve();
+                this.yearCache[this.cacheKey()] = this.data;
+                const local = this.isLocal();
+                this._pending = { local, key: local ? this.localKey() : null, ref: local ? null : this.getYearDocRef(), data: this.data };
+                clearTimeout(this._st);
+                this._st = setTimeout(() => this.flushSave(), 700);
+                return Promise.resolve();
+            },
+            scheduleSaveYearData() { return this.saveYearData(); },
+            async flushSave() {
+                clearTimeout(this._st);
+                const pd = this._pending;
+                if (!pd) return;
+                this._pending = null;
+                try {
+                    if (pd.local) localStorage.setItem(pd.key, JSON.stringify(pd.data));
+                    else await setDoc(pd.ref, JSON.parse(JSON.stringify(pd.data)));
+                } catch { if (!this._pending) this._pending = pd; showToast('Không thể đồng bộ dữ liệu lên máy chủ.', 'error'); }
+            },
+            calcCumulativeGpa() {
+                let cr = 0, sum = 0;
+                (this.data.courses || []).forEach(c => {
+                    const g = this.calcCourseGrade(c), k = Number(c.credits);
+                    if (g.score10 !== null && k > 0) { cr += k; sum += g.score4 * k; }
+                });
+                return cr ? sum / cr : 0;
+            },
+            calcCourseGrade(c) {
+                const qtScore = (c.qtList && c.qtList[0] && c.qtList[0].score !== null && c.qtList[0].score !== '') ? Number(c.qtList[0].score) : null;
+                const gk = (c.gk !== null && c.gk !== '') ? Number(c.gk) : null;
+                const ck = (c.ck !== null && c.ck !== '') ? Number(c.ck) : null;
+                if (qtScore === null && gk === null && ck === null) {
+                    return { score10: null, score4: 0, letter: '—', passed: false };
+                }
+                const qtW = (c.qtList && c.qtList[0]?.weight) ? Number(c.qtList[0].weight) : 20;
+                const gkW = c.gkWeight ? Number(c.gkWeight) : 30;
+                const ckW = c.ckWeight ? Number(c.ckWeight) : 50;
+                let sum = 0, wSum = 0;
+                if (qtScore !== null) { sum += qtScore * qtW; wSum += qtW; }
+                if (gk !== null) { sum += gk * gkW; wSum += gkW; }
+                if (ck !== null) { sum += ck * ckW; wSum += ckW; }
+                const score10 = wSum > 0 ? Math.round((sum / wSum) * 10) / 10 : null;
+                if (score10 === null) return { score10: null, score4: 0, letter: '—', passed: false };
+                let score4 = 0, letter = 'F', passed = true;
+                if (score10 >= 8.5) { score4 = 4.0; letter = 'A'; }
+                else if (score10 >= 8.0) { score4 = 3.5; letter = 'B+'; }
+                else if (score10 >= 7.0) { score4 = 3.0; letter = 'B'; }
+                else if (score10 >= 6.5) { score4 = 2.5; letter = 'C+'; }
+                else if (score10 >= 5.5) { score4 = 2.0; letter = 'C'; }
+                else if (score10 >= 5.0) { score4 = 1.5; letter = 'D+'; }
+                else if (score10 >= 4.0) { score4 = 1.0; letter = 'D'; }
+                else { score4 = 0; letter = 'F'; passed = false; }
+                return { score10, score4, letter, passed };
+            },
+            calcSemesterGpa(sem) {
+                const courses = (this.data.courses || []).filter(c => String(c.semester) === String(sem));
+                let totalCredits = 0, sum4 = 0, sum10 = 0;
+                courses.forEach(c => {
+                    const g = this.calcCourseGrade(c);
+                    if (g.score10 !== null) {
+                        const cr = Number(c.credits || 0);
+                        totalCredits += cr;
+                        sum4 += g.score4 * cr;
+                        sum10 += g.score10 * cr;
+                    }
+                });
+                const gpa4 = totalCredits > 0 ? sum4 / totalCredits : 0;
+                const gpa10 = totalCredits > 0 ? sum10 / totalCredits : 0;
+                let rank = '—';
+                if (totalCredits > 0) {
+                    if (gpa4 >= 3.6) rank = 'Xuất sắc';
+                    else if (gpa4 >= 3.2) rank = 'Giỏi';
+                    else if (gpa4 >= 2.5) rank = 'Khá';
+                    else if (gpa4 >= 2.0) rank = 'Trung bình';
+                    else rank = 'Yếu';
+                }
+                return { gpa4, gpa10, credits: totalCredits, rank };
+            },
+            async syncGpaToDrl(saveImmediately = false) {
+                const stats = this.calcSemesterGpa(this.filters.gpaSemester);
+                let pts = 0;
+                let note = 'Chưa có điểm GPA trong năm học này';
+                if (stats.credits > 0) {
+                    const sortedRules = [...activeDrlRules].sort((a, b) => Number(b.minGpa) - Number(a.minGpa));
+                    const matched = sortedRules.find(r => stats.gpa4 >= Number(r.minGpa)) || sortedRules[sortedRules.length - 1];
+                    pts = matched ? Number(matched.points || 0) : 0;
+                    note = `Tự động tính từ GPA HK ${this.filters.gpaSemester}: ${stats.gpa4.toFixed(2)} (${matched?.label || stats.rank})`;
+                }
+                if (!Array.isArray(this.data.drlActivities)) this.data.drlActivities = [];
+                const idx = this.data.drlActivities.findIndex(a => a.id === 'drl_acad_sync');
+                const entry = {
+                    id: 'drl_acad_sync',
+                    title: 'Điểm học thuật (Đồng bộ từ GPA HK)',
+                    category: 'academic',
+                    points: pts,
+                    note,
+                    synced: true
+                };
+                if (idx >= 0) this.data.drlActivities[idx] = entry;
+                else this.data.drlActivities.unshift(entry);
+                if (saveImmediately) await this.saveYearData();
+            },
+            subscribeForum() {
+                if (this.unsubForum) this.unsubForum();
+                try {
+                    const colRef = query(collection(db, 'artifacts', appId, 'public', 'data', 'forum_posts'), orderBy('createdAt', 'desc'), limit(50));
+                    this.unsubForum = onSnapshot(colRef, (snap) => {
+                        const posts = [];
+                        snap.forEach(d => posts.push({ id: d.id, ...d.data() }));
+                        posts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        this.forumPosts = posts;
+                        renderForum();
+                    }, () => {});
+                } catch {}
+            }
+        };
+
+        window.renderAdminDrlRulesPreview = function() {
+            const wrap = document.getElementById('admin-drl-rules-preview');
+            if (!wrap) return;
+            wrap.innerHTML = activeDrlRules.map(r => `
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+                    <p class="text-[11px] font-bold text-slate-500 uppercase">${escapeHTML(r.label)}</p>
+                    <p class="text-lg font-extrabold text-tdtu-700 mt-0.5">+${Number(r.points)}đ</p>
+                    <p class="text-[11px] text-slate-400">GPA ≥ ${Number(r.minGpa).toFixed(2)}</p>
+                </div>`).join('');
+        };
+
+        window.downloadSampleDrlRules = function() {
+            const blob = new Blob([JSON.stringify(DEFAULT_DRL_RULES, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'drl-rules-sample.json';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+
+        window.handleAdminDrlFileUpload = async function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (!(AppState.currentUser?.isAdmin && _adminSessionVerified)) { event.target.value = ''; return showToast('Bạn không có quyền thực hiện thao tác này.', 'error'); }
+            if (file.size > 100 * 1024) { event.target.value = ''; return showToast('File quá lớn (tối đa 100 KB).', 'error'); }
+            try {
+                const text = await file.text();
+                let parsed = [];
+                if (file.name.endsWith('.json')) {
+                    const data = JSON.parse(text);
+                    if (Array.isArray(data)) parsed = data;
+                } else {
+                    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                    for (const line of lines) {
+                        const parts = line.split(/[,\t;]/).map(s => s.trim());
+                        if (parts.length >= 2 && !isNaN(parseFloat(parts[0])) && !isNaN(parseFloat(parts[1]))) {
+                            parsed.push({
+                                minGpa: parseFloat(parts[0]),
+                                points: parseFloat(parts[1]),
+                                label: parts[2] || `Mức ${parts[0]}`
+                            });
+                        }
+                    }
+                }
+                if (parsed.length === 0) {
+                    showToast('Không tìm thấy quy tắc hợp lệ trong file.', 'error');
+                    return;
+                }
+                const clean = sanitizeDrlRules(parsed);
+                if (clean.length === 0) { showToast('Quy tắc không hợp lệ (GPA từ 0–4, điểm từ 0–20).', 'error'); event.target.value = ''; return; }
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'drl_rules'), { rules: clean, updatedBy: AppState.currentUser.uid, updatedAt: Date.now() });
+                logAdmin('update_drl_rules', clean.length + ' rules');
+                activeDrlRules = clean;
+                renderAdminDrlRulesPreview();
+                await AppState.syncGpaToDrl(true);
+                renderAll();
+                showToast(`Đã cập nhật ${activeDrlRules.length} mức điểm ĐRL từ file!`, 'success');
+            } catch {
+                showToast('Không thể đọc file quy định ĐRL.', 'error');
+            }
+            event.target.value = '';
+        };
+
+        window.adminRemoveEmail = async function(uid) {
+            if (!AppState.currentUser?.isAdmin || !_adminSessionVerified) return;
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'email_registry', uid));
+            logAdmin('remove_email', uid);
+            await loadAdminPanel();
+            showToast('Đã xóa email khỏi danh sách đăng ký.', 'info');
+        };
+
+        // Quyền quản trị do MÁY CHỦ quyết định: tài liệu admins/{uid} (chỉ tạo được từ Firebase Console) + firestore.rules.
+        // Mã trong trình duyệt chỉ quyết định việc hiển thị giao diện, KHÔNG chứa mật khẩu hay email quản trị.
+        let _adminSessionVerified = false;
+        let _adminIdle = null;
+        let _loginFails = 0, _loginLockUntil = 0;
+
+        async function _checkAdminRole(uid) {
+            try {
+                const sn = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'admins', uid));
+                return sn.exists() && sn.data().role === 'admin';
+            } catch { return false; }
+        }
+        function _armAdminIdle() {
+            clearTimeout(_adminIdle);
+            if (!_adminSessionVerified) return;
+            _adminIdle = setTimeout(() => { showToast('Phiên quản trị hết hạn do không hoạt động.', 'info'); window.logout(); }, 30 * 60 * 1000);
+        }
+        function _syncAdminUiVisibility() {
+            const btn = document.getElementById('nav-admin-btn');
+            const isAdmin = Boolean(AppState.currentUser && AppState.currentUser.isAdmin && _adminSessionVerified);
+            if (btn) btn.classList.toggle('hidden', !isAdmin);
+            _armAdminIdle();
+        }
+        ['click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (_adminSessionVerified) _armAdminIdle(); }, { passive: true }));
+        function logAdmin(action, target) {
+            if (!_adminSessionVerified || !AppState.currentUser) return;
+            addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'admin_logs'), { uid: AppState.currentUser.uid, action, target: String(target ?? '').slice(0, 80), at: Date.now() }).catch(() => {});
+        }
+        function resetSessionUI() {
+            if (AppState.unsubForum) { AppState.unsubForum(); AppState.unsubForum = null; }
+            clearTimeout(AppState._st); AppState._pending = null; AppState._seq++; AppState._readOnly = false;
+            _adminSessionVerified = false;
+            Object.assign(AppState, { currentUser: null, academicYear: 'y1', major: 'Khoa học Máy tính', data: createSeedYearData('y1'), yearCache: {}, forumPosts: [], pendingPostImage: null, activePage: 'roadmap' });
+            activeDrlRules = [...DEFAULT_DRL_RULES];
+            _syncAdminUiVisibility();
+            ['admin-users-list', 'admin-posts-list', 'forum-feed', 'gpa-courses-list', 'roadmap-grid', 'drl-list', 'tasks-list'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+            if (typeof pomoTimer !== 'undefined' && pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; document.title = 'TDTU CS Portal'; }
+            window.closeModal?.(); window.toggleDrawer?.(false);
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+            window.switchAuthView('login');
+        }
+
+        window.loadAdminPanel = async function() {
+            if (!AppState.currentUser || !AppState.currentUser.isAdmin || !_adminSessionVerified) {
+                showToast('Bạn không có quyền truy cập khu vực này.', 'error');
+                navigateTo('roadmap');
+                return;
+            }
+            const usersListEl = document.getElementById('admin-users-list');
+            const postsListEl = document.getElementById('admin-posts-list');
+            const statUsersEl = document.getElementById('admin-stat-users');
+            const statPostsEl = document.getElementById('admin-stat-posts');
+            if (usersListEl) {
+                try {
+                    const regSnap = await getDocs(collection(db, 'artifacts', appId, 'public', 'data', 'email_registry'));
+                    const entries = [];
+                    regSnap.forEach(d => entries.push({ id: d.id, ...d.data() }));
+                    if (statUsersEl) statUsersEl.textContent = entries.length;
+                    usersListEl.innerHTML = entries.length === 0
+                        ? `<p class="text-xs text-slate-400 text-center py-4">Chưa có email nào trong hệ thống.</p>`
+                        : entries.map(e => `
+                            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                                <span class="font-semibold text-slate-800 truncate">${escapeHTML(e.localPart || '')}@${escapeHTML(e.domain || '')}</span>
+                                <button type="button" onclick="adminRemoveEmail('${safeArg(e.id)}')" class="text-rose-500 hover:underline font-bold shrink-0">Xóa</button>
+                            </div>`).join('');
+                } catch {
+                    usersListEl.innerHTML = `<p class="text-xs text-rose-500 text-center py-4">Không thể tải danh sách email.</p>`;
+                }
+            }
+
+            if (postsListEl) {
+                const posts = AppState.forumPosts || [];
+                if (statPostsEl) statPostsEl.textContent = posts.length;
+                postsListEl.innerHTML = posts.length === 0
+                    ? `<p class="text-xs text-slate-400 text-center py-4">Chưa có bài viết nào trên diễn đàn.</p>`
+                    : posts.map(p => `
+                        <div class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                            <div class="min-w-0">
+                                <p class="font-bold text-slate-800 truncate">${escapeHTML(p.authorName || 'Sinh viên')} <span class="font-normal text-slate-400">• ${escapeHTML(p.tag || '')}</span></p>
+                                <p class="text-slate-600 truncate mt-0.5">${escapeHTML(p.content || '(Chỉ có hình ảnh)')}</p>
+                            </div>
+                            <button type="button" onclick="deleteForumPost('${safeArg(p.id)}')" class="text-rose-500 hover:underline font-bold shrink-0">Xóa bài</button>
+                        </div>`).join('');
+            }
+        };
+
+        let isSubmittingLogin = false;
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (isSubmittingLogin) return;
+
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const remember = document.getElementById('login-remember').checked;
+            const submitBtn = document.getElementById('login-submit-btn');
+
+            if (!email || !password) {
+                showToast('Vui lòng nhập đầy đủ email và mật khẩu.', 'error');
+                return;
+            }
+
+            isSubmittingLogin = true;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Đang đăng nhập...';
+
+            if (Date.now() < _loginLockUntil) {
+                isSubmittingLogin = false;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Đăng nhập hệ thống';
+                showToast('Tạm khóa đăng nhập do thử sai quá nhiều lần.', 'error');
+                return;
+            }
+
+            try {
+                await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
+                await signInWithEmailAndPassword(auth, email, password);
+                _loginFails = 0;
+                document.getElementById('login-password').value = '';
+                showToast('Đăng nhập thành công!', 'success');
+            } catch (err) {
+                const code = err?.code || '';
+                if (code === 'auth/operation-not-allowed') {
+                    // Chế độ Preview: KHÔNG bao giờ có quyền quản trị
+                    _adminSessionVerified = false;
+                    AppState.currentUser = {
+                        uid: 'local_' + (await hashEmail(email)).slice(0, 16),
+                        name: email.split('@')[0],
+                        email,
+                        isAdmin: false
+                    };
+                    document.getElementById('auth-screen').classList.add('hidden');
+                    document.getElementById('app-shell').classList.remove('hidden');
+                    const initials = AppState.currentUser.name.slice(0, 2).toUpperCase();
+                    document.getElementById('header-user-email').textContent = AppState.currentUser.email;
+                    document.getElementById('drawer-user-name').textContent = AppState.currentUser.name;
+                    document.getElementById('drawer-user-email').textContent = AppState.currentUser.email;
+                    document.getElementById('drawer-avatar').textContent = initials;
+                    document.getElementById('forum-composer-avatar').textContent = initials;
+                    document.getElementById('login-password').value = '';
+                    _syncAdminUiVisibility();
+                    await AppState.loadYearData();
+                    navigateTo('roadmap');
+                    renderAll();
+                    showToast('Đăng nhập thành công (chế độ Preview)!', 'success');
+                } else if (code === 'auth/invalid-credential' || code === 'auth/user-not-found' || code === 'auth/wrong-password') {
+                    _loginFails++;
+                    if (_loginFails >= 5) { _loginLockUntil = Date.now() + 60 * 1000; _loginFails = 0; }
+                    showToast('Email hoặc mật khẩu không chính xác.', 'error');
+                } else if (code === 'auth/invalid-email') {
+                    showToast('Định dạng email không hợp lệ.', 'error');
+                } else if (code === 'auth/too-many-requests') {
+                    showToast('Đăng nhập sai quá nhiều lần. Vui lòng thử lại sau.', 'error');
+                } else if (code === 'auth/network-request-failed') {
+                    showToast('Lỗi kết nối mạng. Vui lòng kiểm tra Internet.', 'error');
+                } else {
+                    showToast('Không thể đăng nhập. Vui lòng thử lại.', 'error');
+                }
+            } finally {
+                isSubmittingLogin = false;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Đăng nhập hệ thống';
+            }
+        });
+
+        let regEmailDebounce = null;
+        let isSubmittingReg = false;
+
+        document.getElementById('reg-email').addEventListener('input', (e) => {
+            clearTimeout(regEmailDebounce);
+            const statusEl = document.getElementById('reg-email-status');
+            const val = e.target.value.trim();
+            if (!val || !val.includes('@')) {
+                statusEl.className = 'hidden mt-1.5 text-xs font-medium flex items-center gap-1.5';
+                statusEl.textContent = '';
+                return;
+            }
+            regEmailDebounce = setTimeout(async () => {
+                const res = await checkEmailDuplicate(val);
+                if (res.status === 'duplicate') {
+                    statusEl.className = 'mt-1.5 text-xs font-semibold text-rose-600 flex items-center gap-1.5';
+                    statusEl.innerHTML = '<span>●</span><span>Email này đã được đăng ký trước đó.</span>';
+                } else if (res.status === 'same_local_diff_domain') {
+                    statusEl.className = 'mt-1.5 text-xs font-semibold text-tdtu-600 flex items-center gap-1.5';
+                    statusEl.innerHTML = '<span>●</span><span>Tên trước @ trùng nhưng tên miền khác — vẫn hợp lệ!</span>';
+                } else if (res.status === 'available') {
+                    statusEl.className = 'mt-1.5 text-xs font-semibold text-emerald-600 flex items-center gap-1.5';
+                    statusEl.innerHTML = '<span>✓</span><span>Định dạng email hợp lệ.</span>';
+                } else {
+                    statusEl.className = 'hidden mt-1.5 text-xs font-medium flex items-center gap-1.5';
+                }
+            }, 350);
+        });
+
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (isSubmittingReg) return;
+
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            const submitBtn = document.getElementById('reg-submit-btn');
+
+            if (password.length < 8 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) return showToast('Mật khẩu cần tối thiểu 8 ký tự, gồm cả chữ và số.', 'error');
+            if (password !== confirm) return showToast('Mật khẩu nhập lại không khớp!', 'error');
+
+            isSubmittingReg = true;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Đang kiểm tra...';
+
+            try {
+                const dupCheck = await checkEmailDuplicate(email);
+                if (dupCheck.status === 'duplicate') {
+                    showToast('Không thể tạo tài khoản bằng email này. Nếu bạn đã có tài khoản, hãy đăng nhập hoặc dùng \"Quên mật khẩu\".', 'error');
+                    return;
+                }
+
+                submitBtn.textContent = 'Đang tạo tài khoản...';
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(cred.user, { displayName: name });
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'users', cred.user.uid, 'profile', 'info'), {
+                        name,
+                        createdAt: Date.now()
+                    });
+                    await registerEmailEntry(cred.user.uid, email);
+                } catch (dbErr) {
+                    console.warn('Firestore profile/registry write warning:', dbErr);
+                }
+                showToast('Tạo tài khoản thành công!', 'success');
+            } catch (err) {
+                console.error('Register error:', err);
+                const code = err?.code || '';
+                if (code === 'auth/operation-not-allowed') {
+                    // Fallback when Email/Password provider is disabled in Firebase Console
+                    AppState.currentUser = {
+                        uid: 'local_' + (await hashEmail(email)).slice(0, 16),
+                        name: name || email.split('@')[0],
+                        email
+                    };
+                    document.getElementById('auth-screen').classList.add('hidden');
+                    document.getElementById('app-shell').classList.remove('hidden');
+                    const initials = AppState.currentUser.name.split(' ').slice(-1)[0].slice(0, 2).toUpperCase();
+                    document.getElementById('header-user-email').textContent = AppState.currentUser.email;
+                    document.getElementById('drawer-user-name').textContent = AppState.currentUser.name;
+                    document.getElementById('drawer-user-email').textContent = AppState.currentUser.email;
+                    document.getElementById('drawer-avatar').textContent = initials;
+                    document.getElementById('forum-composer-avatar').textContent = initials;
+                    await AppState.loadYearData();
+                    navigateTo('roadmap');
+                    renderAll();
+                    showToast('Tạo tài khoản thành công (chế độ Preview)!', 'success');
+                } else if (code === 'auth/email-already-in-use') {
+                    showToast('Không thể tạo tài khoản bằng email này. Nếu bạn đã có tài khoản, hãy đăng nhập hoặc dùng \"Quên mật khẩu\".', 'error');
+                } else if (code === 'auth/invalid-email') {
+                    showToast('Định dạng email không hợp lệ.', 'error');
+                } else if (code === 'auth/weak-password') {
+                    showToast('Mật khẩu quá yếu (tối thiểu 6 ký tự).', 'error');
+                } else if (code === 'auth/network-request-failed') {
+                    showToast('Lỗi kết nối mạng. Vui lòng kiểm tra Internet.', 'error');
+                } else {
+                    showToast(`Không thể đăng ký (${code || err?.message || 'Lỗi không xác định'}).`, 'error');
+                }
+            } finally {
+                isSubmittingReg = false;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Tạo tài khoản';
+            }
+        });
+
+        window.sendPasswordReset = async function() {
+            const email = document.getElementById('forgot-email').value.trim();
+            if (!email) return showToast('Vui lòng nhập email của bạn.', 'error');
+            try {
+                try { await sendPasswordResetEmail(auth, email); } catch (e) { if (e?.code === 'auth/network-request-failed') return showToast('Lỗi kết nối mạng.', 'error'); }
+            showToast('Nếu email đã đăng ký, liên kết đặt lại mật khẩu đã được gửi.', 'success');
+            switchAuthView('login');
+        } catch {
+            showToast('Không thể gửi yêu cầu lúc này.', 'error');
+        }
+        };
+
+        window.logout = async function() {
+            await AppState.flushQuick();
+            await signOut(auth);
+            if (!auth.currentUser) resetSessionUI();
+            toggleDrawer(false);
+            showToast('Đã đăng xuất an toàn.', 'info');
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                const isAdmin = await _checkAdminRole(user.uid);
+                _adminSessionVerified = isAdmin;
+                AppState.currentUser = {
+                    uid: user.uid,
+                    name: isAdmin ? 'Quản trị viên' : (user.displayName || 'Sinh viên TDTU'),
+                    email: user.email || '',
+                    isAdmin
+                };
+                document.getElementById('auth-screen').classList.add('hidden');
+                document.getElementById('app-shell').classList.remove('hidden');
+
+                const u = AppState.currentUser;
+                const initials = u.name.split(' ').slice(-1)[0].slice(0, 2).toUpperCase();
+                document.getElementById('header-user-email').textContent = u.email;
+                document.getElementById('drawer-user-name').textContent = u.name;
+                document.getElementById('drawer-user-email').textContent = u.email;
+                document.getElementById('drawer-avatar').textContent = initials;
+                document.getElementById('forum-composer-avatar').textContent = initials;
+                _syncAdminUiVisibility();
+
+                try {
+                    const ps = await getDoc(doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'info'));
+                    if (ps.exists() && ps.data().major) AppState.major = String(ps.data().major);
+                } catch {}
+                document.getElementById('drawer-user-major').textContent = AppState.major;
+                await loadDrlRules();
+                await AppState.loadYearData();
+                AppState.subscribeForum();
+                navigateTo('roadmap');
+                renderAll();
+            } else {
+                resetSessionUI();
+            }
+        });
+
+        /* =====================================================================
+         * 5. CUSTOM POPOVER DROPDOWNS
+         * ===================================================================== */
+        let openPopoverId = null;
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.custom-popover')) {
+                document.querySelectorAll('.popover-menu').forEach(el => el.remove());
+                openPopoverId = null;
+            }
+        });
+
+        function renderPopover(container, config) {
+            if (!container) return;
+            if (openPopoverId === config.id && !container.querySelector('.popover-menu')) openPopoverId = null;
+            const selected = config.options.find(o => String(o.value) === String(config.value)) || config.options[0];
+            container.innerHTML = `
+                <button type="button" class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-tdtu-400 text-xs font-semibold text-slate-700 shadow-sm transition min-w-[138px] w-full">
+                    <span class="flex items-center gap-2 truncate">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${selected.color || '#0066cc'}"></span>
+                        <span class="truncate">${escapeHTML(selected.label)}</span>
+                    </span>
+                    <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+            `;
+            container.querySelector('button').addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.querySelectorAll('.popover-menu').forEach(el => el.remove());
+                if (openPopoverId === config.id) { openPopoverId = null; return; }
+                openPopoverId = config.id;
+                const menu = document.createElement('div');
+                const alignClass = config.align === 'right' ? 'right-0' : (config.align === 'up' ? 'bottom-full mb-2 left-0' : 'left-0');
+                menu.className = `popover-menu absolute ${alignClass} ${config.align === 'up' ? '' : 'mt-2'} z-50 w-56 bg-white rounded-2xl border border-slate-200 shadow-popover p-1.5 space-y-0.5`;
+                menu.innerHTML = config.options.map(opt => {
+                    const isActive = String(opt.value) === String(config.value);
+                    return `
+                        <button type="button" data-val="${escapeHTML(opt.value)}"
+                            class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left text-xs transition ${isActive ? 'bg-tdtu-50 text-tdtu-800 font-bold' : 'hover:bg-slate-50 text-slate-700 font-medium'}">
+                            <span class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${opt.color || '#0066cc'}"></span>
+                                <span class="truncate">
+                                    <span class="block">${escapeHTML(opt.label)}</span>
+                                    ${opt.desc ? `<span class="block text-[10px] font-normal text-slate-400">${escapeHTML(opt.desc)}</span>` : ''}
+                                </span>
+                            </span>
+                            ${isActive ? `<svg class="w-4 h-4 shrink-0" style="color:${opt.color || '#0066cc'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>` : ''}
+                        </button>
+                    `;
+                }).join('');
+                menu.querySelectorAll('button').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        config.onSelect(btn.dataset.val);
+                        menu.remove();
+                        openPopoverId = null;
+                    });
+                });
+                container.appendChild(menu);
+                if (currentLang === 'en') translateAllTextNodes(true);
+            });
+        }
+
+        function initAllPopovers() {
+            const semOptions = [
+                { value: 'all', label: 'Tất cả học kỳ', color: '#64748b' },
+                { value: '1', label: 'Học kỳ 1', color: '#0066cc' },
+                { value: '2', label: 'Học kỳ 2', color: '#059669' },
+                { value: '3', label: 'Học kỳ Hè', color: '#d97706' }
+            ];
+            document.querySelectorAll('[data-popover-id="rm-status"]').forEach(el => renderPopover(el, {
+                id: 'rm-status', options: STATUS_OPTIONS, value: AppState.filters.rmStatus,
+                onSelect: (v) => { AppState.filters.rmStatus = v; renderRoadmap(); initAllPopovers(); }
+            }));
+            document.querySelectorAll('[data-popover-id="rm-track"]').forEach(el => renderPopover(el, {
+                id: 'rm-track', options: TRACK_OPTIONS, value: AppState.filters.rmTrack,
+                onSelect: (v) => { AppState.filters.rmTrack = v; renderRoadmap(); initAllPopovers(); }
+            }));
+            document.querySelectorAll('[data-popover-id="rm-semester"]').forEach(el => renderPopover(el, {
+                id: 'rm-semester', options: semOptions, value: AppState.filters.rmSemester,
+                onSelect: (v) => { AppState.filters.rmSemester = v; renderRoadmap(); initAllPopovers(); }
+            }));
+            document.querySelectorAll('[data-popover-id="drl-category-filter"]').forEach(el => renderPopover(el, {
+                id: 'drl-category-filter',
+                options: [{ value: 'all', label: 'Tất cả mục ĐRL', color: '#64748b' }, ...DRL_CATEGORIES],
+                value: AppState.filters.drlCategory,
+                onSelect: (v) => { AppState.filters.drlCategory = v; renderDrl(); initAllPopovers(); }
+            }));
+            document.querySelectorAll('[data-popover-id="gpa-semester"]').forEach(el => renderPopover(el, {
+                id: 'gpa-semester', align: 'right',
+                options: semOptions.filter(s => s.value !== 'all'),
+                value: AppState.filters.gpaSemester,
+                onSelect: async (v) => { AppState.filters.gpaSemester = v; await AppState.syncGpaToDrl(true); renderAll(); }
+            }));
+            document.querySelectorAll('[data-popover-id="forum-post-tag"]').forEach(el => renderPopover(el, {
+                id: 'forum-post-tag', options: FORUM_TAGS, value: AppState.filters.forumPostTag,
+                onSelect: (v) => { AppState.filters.forumPostTag = v; initAllPopovers(); }
+            }));
+            document.querySelectorAll('[data-popover-id="forum-filter-tag"]').forEach(el => renderPopover(el, {
+                id: 'forum-filter-tag',
+                options: [{ value: 'all', label: 'Tất cả chủ đề', color: '#64748b' }, ...FORUM_TAGS],
+                value: AppState.filters.forumFilterTag,
+                onSelect: (v) => { AppState.filters.forumFilterTag = v; renderForum(); initAllPopovers(); }
+            }));
+            document.querySelectorAll('[data-popover-id="task-filter"]').forEach(el => renderPopover(el, {
+                id: 'task-filter',
+                options: [
+                    { value: 'all', label: 'Tất cả nhiệm vụ', color: '#64748b' },
+                    { value: 'pending', label: 'Chưa xong', color: '#d97706' },
+                    { value: 'done', label: 'Đã hoàn thành', color: '#059669' }
+                ],
+                value: AppState.filters.taskFilter,
+                onSelect: (v) => { AppState.filters.taskFilter = v; renderUtilities(); initAllPopovers(); }
+            }));
+            document.querySelectorAll('[data-popover-id="academic-year"]').forEach(el => renderPopover(el, {
+                id: 'academic-year', align: 'left', options: ACADEMIC_YEARS, value: AppState.academicYear,
+                onSelect: async (v) => {
+                    AppState.academicYear = v;
+                    await AppState.loadYearData();
+                    renderAll();
+                    showToast(`Đã chuyển sang dữ liệu ${ACADEMIC_YEARS.find(y => y.value === v).label}`, 'info');
+                }
+            }));
+        }
+
+        /* =====================================================================
+         * 6. NAVIGATION & DRAWER
+         * ===================================================================== */
+        window.toggleDrawer = function(open) {
+            const overlay = document.getElementById('drawer-overlay');
+            const backdrop = document.getElementById('drawer-backdrop');
+            const panel = document.getElementById('drawer-panel');
+            if (open) {
+                clearTimeout(window.__dT);
+                overlay.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    backdrop.classList.remove('opacity-0');
+                    panel.classList.remove('translate-x-full');
+                });
+            } else {
+                backdrop.classList.add('opacity-0');
+                panel.classList.add('translate-x-full');
+                clearTimeout(window.__dT);
+                window.__dT = setTimeout(() => overlay.classList.add('hidden'), 260);
+            }
+        };
+
+        window.navigateTo = function(page) {
+            if (page === 'admin' && (!AppState.currentUser || !AppState.currentUser.isAdmin || !_adminSessionVerified)) {
+                showToast('Bạn không có quyền truy cập khu vực này.', 'error');
+                return;
+            }
+            AppState.activePage = page;
+            ['roadmap', 'drl', 'gpa', 'forum', 'utilities', 'admin'].forEach(p => {
+                const el = document.getElementById(`page-${p}`);
+                if (el) el.classList.toggle('hidden', p !== page);
+            });
+            document.getElementById('header-page-title').textContent = I18N_MAP[page][currentLang];
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                const isActive = btn.dataset.nav === page;
+                btn.className = `nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition ${
+                    isActive ? 'bg-tdtu-50 text-tdtu-700 border border-tdtu-100' : 'text-slate-600 hover:bg-slate-50'
+                } ${btn.id === 'nav-admin-btn' && (!AppState.currentUser || !AppState.currentUser.isAdmin || !_adminSessionVerified) ? 'hidden' : ''}`;
+            });
+            toggleDrawer(false);
+            if (page === 'admin') {
+                renderAdminDrlRulesPreview();
+                loadAdminPanel();
+            }
+            if (currentLang === 'en') translateAllTextNodes(true);
+        };
+
+        /* =====================================================================
+         * 6B. LANGUAGE (VI / EN) & THEME (LIGHT / DARK) TOGGLES
+         * ===================================================================== */
+        let currentLang = 'vi';
+        let isDarkMode = false;
+
+        const I18N_MAP = {
+            'roadmap': { vi: 'Lộ Trình Học Tập', en: 'Study Roadmap' },
+            'drl': { vi: 'Điểm Rèn Luyện (ĐRL)', en: 'Training Points (ĐRL)' },
+            'gpa': { vi: 'Tính Điểm GPA', en: 'GPA Calculator' },
+            'forum': { vi: 'Diễn Đàn Sinh Viên', en: 'Student Forum' },
+            'utilities': { vi: 'Tiện Ích Học Tập', en: 'Study Utilities' },
+            'admin': { vi: 'Quản Trị Hệ Thống', en: 'Admin Panel' }
+        };
+
+        // Full VI <-> EN dictionary for automatic DOM text node translation
+        const VI_TO_EN_DICT = {
+            // Header & Drawer
+            'Lộ Trình Học Tập': 'Study Roadmap',
+            'Điểm Rèn Luyện (ĐRL)': 'Training Points (ĐRL)',
+            'Tính Điểm GPA': 'GPA Calculator',
+            'Diễn Đàn Sinh Viên': 'Student Forum',
+            'Tiện Ích Học Tập': 'Study Utilities',
+            'Năm học (Lưu dữ liệu riêng)': 'Academic Year (Separate data)',
+            'Xóa dữ liệu cũ': 'Clear old data',
+            'Xóa tài khoản': 'Delete account',
+            'Đăng xuất': 'Log out',
+            'Năm 1': 'Year 1',
+            'Năm 2': 'Year 2',
+            'Năm 3': 'Year 3',
+            'Năm 4': 'Year 4',
+
+            // Roadmap Page
+            'Chương trình tăng tốc 3 năm • 149 Tín chỉ': '3-Year Accelerated Program • 149 Credits',
+            'Lộ Trình Học Tập CNTT TDTU': 'TDTU CS Study Roadmap',
+            'Tiến độ tích lũy': 'Accumulated Progress',
+            ' / 149 TC': ' / 149 Credits',
+            '/ 149 TC': '/ 149 Credits',
+            'Lưu ý: Đạt chứng chỉ': 'Note: Achieving',
+            'được xét miễn các học phần Tiếng Anh bắt buộc. Điểm môn học sẽ tự động đồng bộ từ trang Tính điểm GPA.': 'exempts you from mandatory English courses. Course grades sync automatically from the GPA Calculator.',
+            'Hoàn thành:': 'Completed:',
+            'Hoàn thành: ': 'Completed: ',
+            'Tổng:': 'Total:',
+            'Tổng: ': 'Total: ',
+            'môn': 'courses',
+            ' môn': ' courses',
+            'Thêm môn học': 'Add course',
+            'Xuất JSON': 'Export JSON',
+            'Nhập JSON': 'Import JSON',
+            'Chưa có môn học nào phù hợp bộ lọc.': 'No courses match the current filters.',
+            'Tất cả trạng thái': 'All statuses',
+            'Hoàn thành': 'Completed',
+            'Đang học': 'In progress',
+            'Chưa học': 'Not started',
+            'Học lại': 'Retake',
+            'Tất cả hướng': 'All tracks',
+            'Bắt buộc chung': 'Core required',
+            'Từ GPA': 'From GPA',
+            'Đồng bộ từ GPA': 'Synced from GPA',
+            '+ Thêm hoạt động rèn luyện': '+ Add training activity',
+            'Tất cả mục ĐRL': 'All ĐRL categories',
+            'Các mục được nhóm theo quy chế ĐRL TDTU': 'Grouped by TDTU ĐRL regulations',
+            'Ý thức học tập (Học thuật)': 'Academic Performance',
+            'Chấp hành nội quy': 'Rules & Regulations',
+            'Tình nguyện / Chính trị / VH': 'Volunteer / Political / Cultural',
+            'Quan hệ cộng đồng': 'Community Relations',
+            'Phụ trách lớp / CLB': 'Class / Club Leadership',
+            'Trung bình': 'Average',
+            'Khá': 'Good',
+            'Tốt': 'Very Good',
+            'Giỏi': 'Very Good',
+            'Xuất sắc': 'Excellent',
+            'Yếu': 'Poor',
+            'Bảng Tính Điểm GPA TDTU': 'TDTU GPA Calculator',
+            'Mọi chỉnh sửa điểm sẽ tự động đồng bộ sang Lộ trình học tập & Điểm rèn luyện.': 'All score updates automatically sync to Study Roadmap & ĐRL.',
+            'Thêm môn tính GPA': 'Add GPA course',
+            'GPA Thang 4': 'GPA (Scale 4.0)',
+            'GPA Thang 10': 'GPA (Scale 10.0)',
+            'Tổng tín chỉ HK': 'Total Sem Credits',
+            'Xếp loại học lực': 'Academic Standing',
+            'Quá trình (QT)': 'Process (QT)',
+            'Giữa kì (GK)': 'Midterm (GK)',
+            'Cuối kì (CK)': 'Final (CK)',
+            'Đồng bộ ngay': 'Sync now',
+            'Chưa nhập điểm': 'No score yet',
+            'Thêm ảnh': 'Add image',
+            'Đăng bài': 'Post',
+            'Tất cả chủ đề': 'All topics',
+            '• Khá: GPA ≥ 2.50 & ĐRL ≥ 65': '• Good: GPA ≥ 2.50 & ĐRL ≥ 65',
+            '• Giỏi: GPA ≥ 3.20 & ĐRL ≥ 80': '• Very Good: GPA ≥ 3.20 & ĐRL ≥ 80',
+            '• Xuất sắc: GPA ≥ 3.60 & ĐRL ≥ 90': '• Excellent: GPA ≥ 3.60 & ĐRL ≥ 90',
+            ' / 20đ': ' / 20 pts',
+            'GPA HK hiện tại: ': 'Current Sem GPA: ',
+            ' (Thang 4)': ' (Scale 4.0)',
+            '(Thang 4)': '(Scale 4.0)',
+            'Điểm học thuật (Đồng bộ từ GPA HK)': 'Academic Score (Synced from Sem GPA)',
+            'Chưa có điểm GPA trong năm học này': 'No GPA scores for this academic year yet',
+            'Cố gắng nâng GPA & ĐRL nhé!': 'Keep pushing your GPA & ĐRL!',
+            'Chưa có môn học nào trong ': 'No courses yet in ',
+            'SV Năm ': 'Year ',
+            '• Khoa CNTT': '• Faculty of IT',
+            'Tất cả học kỳ': 'All semesters',
+            'Học kỳ Hè': 'Summer Semester',
+            'Đánh giá Rèn luyện & Học bổng': 'Training Points & Scholarship',
+            'Điều kiện Học bổng': 'Scholarship Eligibility',
+            'Chưa đủ điều kiện': 'Not eligible yet',
+            'Đồng bộ Học thuật': 'Academic Sync',
+            'Trí tuệ nhân tạo (50136_01)': 'Artificial Intelligence (50136_01)',
+            'Khoa học dữ liệu (50136_02)': 'Data Science (50136_02)',
+            'Xác nhận xóa tài khoản': 'Confirm account deletion',
+            'Chỉ xóa năm học hiện tại': 'Clear current year only',
+            'Xóa toàn bộ 4 năm & bài viết': 'Delete all 4 years & posts',
+            'Lưu nhiệm vụ': 'Save task',
+            'Lưu ô': 'Save cell',
+            'Lưu môn học': 'Save course',
+            'Lưu hoạt động': 'Save activity',
+            'Thêm nhiệm vụ / Deadline': 'Add Task / Deadline',
+            'Thêm hoạt động ĐRL': 'Add ĐRL Activity',
+            'Cập nhật môn học': 'Update Course',
+            'Thêm môn học mới': 'Add New Course',
+            'Xóa tài khoản vĩnh viễn': 'Delete Account Permanently',
+            'Chi tiết →': 'Details →',
+            'Chưa có': 'None',
+            'Tổng kết: ': 'Final: ',
+            'Đủ điều kiện xét!': 'Eligible!',
+            'Cần ĐRL ≥ 80 & GPA ≥ 3.2': 'Need ĐRL ≥ 80 & GPA ≥ 3.2',
+            'Học bổng Xuất sắc': 'Excellent Scholarship',
+            'Học bổng Giỏi': 'Very Good Scholarship',
+            'Học bổng Khá': 'Good Scholarship',
+            'Đang tính toán...': 'Calculating...',
+            'Sinh viên TDTU': 'TDTU Student',
+            'Khoa học Máy tính': 'Computer Science',
+            'Kỹ thuật Phần mềm': 'Software Engineering',
+            'Hệ thống Thông tin': 'Information Systems',
+            'Trí tuệ nhân tạo': 'Artificial Intelligence',
+            'Khoa học Dữ liệu': 'Data Science',
+            'Mạng máy tính & ATTT': 'Computer Networks & Security',
+            'Đăng nhập hệ thống': 'Sign in',
+            'Đăng ký ngay': 'Sign up now',
+            'Quên mật khẩu?': 'Forgot password?',
+            'Ghi nhớ & tự động đăng nhập lần sau': 'Remember me & auto login',
+            'Tạo tài khoản sinh viên': 'Create Student Account',
+            'Tạo tài khoản': 'Create account',
+            'Khôi phục mật khẩu': 'Reset Password',
+            'Gửi email đặt lại mật khẩu': 'Send reset link',
+            '← Quay lại Đăng nhập': '← Back to Login',
+            'Học tập': 'Study',
+            'Lập trình': 'Programming',
+            'Hỏi đáp': 'Q&A',
+            'Chia sẻ': 'Share',
+            'Chưa có bài viết nào trong mục này.': 'No posts in this topic yet.',
+            'Gửi': 'Send',
+
+            // Utilities Page
+            'Đồng hồ Pomodoro': 'Pomodoro Timer',
+            'Tập trung': 'Focus',
+            'Nghỉ ngắn': 'Short break',
+            'Nghỉ dài': 'Long break',
+            'Phiên học sâu': 'Deep focus session',
+            'Bắt đầu': 'Start',
+            'Tạm dừng': 'Pause',
+            'Đặt lại': 'Reset',
+            'Ước tính học bổng TDTU': 'TDTU Scholarship Estimator',
+            'Tự động đối chiếu GPA & ĐRL hiện tại.': 'Automatically compares current GPA & ĐRL.',
+            'GPA HK hiện tại': 'Current Sem GPA',
+            'Tổng ĐRL': 'Total ĐRL',
+            'Deadline & Nhiệm vụ': 'Deadlines & Tasks',
+            '+ Thêm': '+ Add',
+            'Tất cả nhiệm vụ': 'All tasks',
+            'Chưa xong': 'Pending',
+            'Đã hoàn thành': 'Completed',
+            'Chưa có nhiệm vụ nào.': 'No tasks yet.',
+            'Thời khóa biểu 12 tiết TDTU': 'TDTU 12-Period Timetable',
+            'Nhấn vào từng ô để thêm hoặc chỉnh sửa môn học': 'Click any cell to add or edit a course',
+            'Ca 1–4 • Sáng/Chiều/Tối': 'Shifts 1–4 • Morning/Afternoon/Evening',
+            'Tiết': 'Period',
+            'Thứ 2': 'Mon',
+            'Thứ 3': 'Tue',
+            'Thứ 4': 'Wed',
+            'Thứ 5': 'Thu',
+            'Thứ 6': 'Fri',
+            'Thứ 7': 'Sat'
+        };
+
+        const EN_TO_VI_DICT = Object.fromEntries(
+            Object.entries(VI_TO_EN_DICT).map(([vi, en]) => [en, vi])
+        );
+
+        function translateAllTextNodes(toEnglish, rootEl = document.body) {
+            const dict = toEnglish ? VI_TO_EN_DICT : EN_TO_VI_DICT;
+            const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+            let node;
+            while ((node = walker.nextNode())) {
+                const parentTag = node.parentElement ? node.parentElement.tagName : '';
+                if (parentTag === 'SCRIPT' || parentTag === 'STYLE' || parentTag === 'INPUT' || parentTag === 'TEXTAREA') continue;
+                const pe = node.parentElement;
+                if (pe && ((pe.closest('article') && !pe.closest('button,form')) || pe.closest('#timetable-body td[onclick], #tasks-list .truncate, #admin-posts-list, #admin-users-list'))) continue;
+                const raw = node.nodeValue;
+                const trimmed = raw.trim();
+                if (!trimmed) continue;
+
+                // Exact match replacement preserving leading/trailing whitespace
+                if (dict[trimmed]) {
+                    node.nodeValue = raw.replace(trimmed, dict[trimmed]);
+                } else if (toEnglish) {
+                    let updated = raw;
+                    if (updated.includes('Tổng điểm ĐRL:')) updated = updated.replace('Tổng điểm ĐRL:', 'Total ĐRL:');
+                    if (updated.includes('Xếp loại:')) updated = updated.replace('Xếp loại:', 'Rank:');
+                    if (updated.includes('GPA HK hiện tại:')) updated = updated.replace('GPA HK hiện tại:', 'Current Sem GPA:');
+                    if (updated.includes('Chưa có môn học nào trong ')) updated = updated.replace('Chưa có môn học nào trong ', 'No courses yet in ');
+                    if (updated.includes('SV Năm ')) updated = updated.replace('SV Năm ', 'Year ');
+                    if (updated.includes('• Khoa CNTT')) updated = updated.replace('• Khoa CNTT', '• Faculty of IT');
+                    if (updated.includes('Học kỳ ')) updated = updated.replace('Học kỳ ', 'Semester ');
+                    if (updated.includes('Tiết ')) updated = updated.replace('Tiết ', 'Period ');
+                    if (updated.includes('Thứ ')) updated = updated.replace('Thứ ', 'Day ');
+                    if (updated.includes(' bài viết')) updated = updated.replace(' bài viết', ' posts');
+                    if (updated.includes(' tín chỉ')) updated = updated.replace(' tín chỉ', ' credits');
+                    if (updated.includes(' Thích')) updated = updated.replace(' Thích', ' Likes');
+                    if (updated.includes(' Chia sẻ')) updated = updated.replace(' Chia sẻ', ' Shares');
+                    if (updated.includes(' / 20đ')) updated = updated.replace(' / 20đ', ' / 20 pts');
+                    if (updated.includes(' / 149 TC')) updated = updated.replace(' / 149 TC', ' / 149 Credits');
+                    if (updated.includes('/ 149 TC')) updated = updated.replace('/ 149 TC', '/ 149 Credits');
+                    if (updated.includes('Tổng tín chỉ HK')) updated = updated.replace('Tổng tín chỉ HK', 'Total Sem Credits');
+                    if (updated.includes('Tổng credits HK')) updated = updated.replace('Tổng credits HK', 'Total Sem Credits');
+                    if (updated.includes('được xét miễn các học phần Tiếng Anh bắt buộc.')) updated = updated.replace('được xét miễn các học phần Tiếng Anh bắt buộc.', 'exempts you from mandatory English courses.');
+                    if (updated.includes('Điểm môn học sẽ tự động đồng bộ từ trang Tính điểm GPA.')) updated = updated.replace('Điểm môn học sẽ tự động đồng bộ từ trang Tính điểm GPA.', 'Course grades sync automatically from the GPA Calculator.');
+                    if (updated.includes('Đánh giá Rèn luyện')) updated = updated.replace('Đánh giá Rèn luyện', 'Training Points');
+                    if (/^\+\d+đ$/.test(trimmed)) updated = updated.replace('đ', ' pts');
+                    if (updated !== raw) node.nodeValue = updated;
+                } else {
+                    let updated = raw;
+                    if (updated.includes('Total ĐRL:')) updated = updated.replace('Total ĐRL:', 'Tổng điểm ĐRL:');
+                    if (updated.includes('Rank:')) updated = updated.replace('Rank:', 'Xếp loại:');
+                    if (updated.includes('Current Sem GPA:')) updated = updated.replace('Current Sem GPA:', 'GPA HK hiện tại:');
+                    if (updated.includes('No courses yet in ')) updated = updated.replace('No courses yet in ', 'Chưa có môn học nào trong ');
+                    if (updated.includes('Year ')) updated = updated.replace('Year ', 'SV Năm ');
+                    if (updated.includes('• Faculty of IT')) updated = updated.replace('• Faculty of IT', '• Khoa CNTT');
+                    if (updated.includes('Semester ')) updated = updated.replace('Semester ', 'Học kỳ ');
+                    if (updated.includes('Period ')) updated = updated.replace('Period ', 'Tiết ');
+                    if (updated.includes('Day ')) updated = updated.replace('Day ', 'Thứ ');
+                    if (updated.includes(' posts')) updated = updated.replace(' posts', ' bài viết');
+                    if (updated.includes(' credits')) updated = updated.replace(' credits', ' tín chỉ');
+                    if (updated.includes(' Likes')) updated = updated.replace(' Likes', ' Thích');
+                    if (updated.includes(' Shares')) updated = updated.replace(' Shares', ' Chia sẻ');
+                    if (updated.includes(' / 20 pts')) updated = updated.replace(' / 20 pts', ' / 20đ');
+                    if (updated.includes(' / 149 Credits')) updated = updated.replace(' / 149 Credits', ' / 149 TC');
+                    if (updated.includes('/ 149 Credits')) updated = updated.replace('/ 149 Credits', '/ 149 TC');
+                    if (updated.includes('Total Sem Credits')) updated = updated.replace('Total Sem Credits', 'Tổng tín chỉ HK');
+                    if (/^\+\d+ pts$/.test(trimmed)) updated = updated.replace(' pts', 'đ');
+                    if (updated !== raw) node.nodeValue = updated;
+                }
+            }
+
+            // Translate placeholders and titles
+            const placeholderMap = toEnglish ? {
+                'Chia sẻ kiến thức, tài liệu hoặc đặt câu hỏi cho sinh viên TDTU...': 'Share notes, resources, or ask TDTU students a question...',
+                'Viết bình luận...': 'Write a comment...',
+                'Tên nhiệm vụ...': 'Task title...',
+                'VD: 501042 - C204': 'e.g. 501042 - C204',
+                'Mã môn': 'Course code',
+                'Tên môn học': 'Course name',
+                'Tên hoạt động': 'Activity title',
+                'Ghi chú': 'Note'
+            } : {
+                'Share notes, resources, or ask TDTU students a question...': 'Chia sẻ kiến thức, tài liệu hoặc đặt câu hỏi cho sinh viên TDTU...',
+                'Write a comment...': 'Viết bình luận...',
+                'Task title...': 'Tên nhiệm vụ...',
+                'e.g. 501042 - C204': 'VD: 501042 - C204',
+                'Course code': 'Mã môn',
+                'Course name': 'Tên môn học',
+                'Activity title': 'Tên hoạt động',
+                'Note': 'Ghi chú'
+            };
+            rootEl.querySelectorAll('[placeholder]').forEach(el => {
+                const ph = el.getAttribute('placeholder');
+                if (placeholderMap[ph]) el.setAttribute('placeholder', placeholderMap[ph]);
+            });
+        }
+
+        window.toggleLanguage = function() {
+            currentLang = currentLang === 'vi' ? 'en' : 'vi';
+            const label = document.getElementById('lang-label');
+            if (label) label.textContent = currentLang.toUpperCase();
+            translateAllTextNodes(currentLang === 'en');
+            document.getElementById('header-page-title').textContent = I18N_MAP[AppState.activePage][currentLang];
+            showToast(currentLang === 'en' ? 'Switched to English' : 'Đã chuyển sang Tiếng Việt', 'info');
+        };
+
+        window.openProfileModal = function() {
+            toggleDrawer(false);
+            const u = AppState.currentUser || { name: 'Sinh viên TDTU', email: '' };
+            const isEn = currentLang === 'en';
+            const majorOptions = [
+                { value: 'Khoa học Máy tính', label: 'Khoa học Máy tính', color: '#0066cc' },
+                { value: 'Kỹ thuật Phần mềm', label: 'Kỹ thuật Phần mềm', color: '#059669' },
+                { value: 'Hệ thống Thông tin', label: 'Hệ thống Thông tin', color: '#d97706' },
+                { value: 'Trí tuệ nhân tạo', label: 'Trí tuệ nhân tạo', color: '#7c3aed' },
+                { value: 'Khoa học Dữ liệu', label: 'Khoa học Dữ liệu', color: '#0891b2' },
+                { value: 'Mạng máy tính & ATTT', label: 'Mạng máy tính & ATTT', color: '#e11d48' }
+            ];
+            openModal(`
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-extrabold text-tdtu-900">${isEn ? 'Student Profile' : 'Thông tin sinh viên'}</h3>
+                    <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
+                </div>
+                <form onsubmit="saveProfileModal(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">${isEn ? 'Full Name' : 'Họ và tên'}</label>
+                        <input id="mp-name" type="text" required value="${escapeHTML(u.name)}"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-tdtu-500 outline-none text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">${isEn ? 'Email (Read-only)' : 'Email (Không thể thay đổi)'}</label>
+                        <input type="email" value="${escapeHTML(u.email)}" readonly disabled
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 outline-none text-sm cursor-not-allowed">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">${isEn ? 'Academic Year' : 'Năm học'}</label>
+                            <div class="relative custom-popover" id="mp-year-pop"></div>
+                            <input type="hidden" id="mp-year" value="${escapeHTML(AppState.academicYear)}">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">${isEn ? 'Major' : 'Ngành học'}</label>
+                            <div class="relative custom-popover" id="mp-major-pop"></div>
+                            <input type="hidden" id="mp-major" value="${escapeHTML(AppState.major)}">
+                        </div>
+                    </div>
+                    <div class="flex gap-2 pt-3">
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white font-bold text-sm transition">${isEn ? 'Save changes' : 'Lưu thay đổi'}</button>
+                        <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">${isEn ? 'Cancel' : 'Hủy bỏ'}</button>
+                    </div>
+                </form>
+            `);
+            renderPopover(document.getElementById('mp-year-pop'), {
+                id: 'mp-year-pop', options: ACADEMIC_YEARS, value: AppState.academicYear,
+                onSelect: (v) => { document.getElementById('mp-year').value = v; renderPopover(document.getElementById('mp-year-pop'), { id: 'mp-year-pop', options: ACADEMIC_YEARS, value: v, onSelect: (nv) => document.getElementById('mp-year').value = nv }); }
+            });
+            renderPopover(document.getElementById('mp-major-pop'), {
+                id: 'mp-major-pop', options: majorOptions, value: AppState.major,
+                onSelect: (v) => { document.getElementById('mp-major').value = v; renderPopover(document.getElementById('mp-major-pop'), { id: 'mp-major-pop', options: majorOptions, value: v, onSelect: (nv) => document.getElementById('mp-major').value = nv }); }
+            });
+        };
+
+        window.saveProfileModal = async function(e) {
+            e.preventDefault();
+            const newName = document.getElementById('mp-name').value.trim();
+            const newYear = document.getElementById('mp-year').value;
+            const newMajor = document.getElementById('mp-major').value;
+            if (!newName || !AppState.currentUser) return;
+
+            AppState.currentUser.name = newName;
+            AppState.major = newMajor;
+            const yearChanged = newYear !== AppState.academicYear;
+            AppState.academicYear = newYear;
+
+            const initials = newName.split(' ').slice(-1)[0].slice(0, 2).toUpperCase();
+            document.getElementById('drawer-user-name').textContent = newName;
+            document.getElementById('drawer-user-major').textContent = newMajor;
+            document.getElementById('drawer-avatar').textContent = initials;
+            document.getElementById('forum-composer-avatar').textContent = initials;
+
+            try {
+                if (auth.currentUser) {
+                    await updateProfile(auth.currentUser, { displayName: newName }).catch(() => {});
+                    await setDoc(doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'profile', 'info'), {
+                        name: newName,
+                        major: newMajor,
+                        updatedAt: Date.now()
+                    }, { merge: true }).catch(() => {});
+                }
+            } catch {}
+
+            if (yearChanged) await AppState.loadYearData();
+            closeModal();
+            renderAll();
+            showToast(currentLang === 'en' ? 'Profile updated!' : 'Đã cập nhật thông tin sinh viên!', 'success');
+        };
+
+        window.toggleTheme = function() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            const btn = document.getElementById('btn-theme-toggle');
+            const bulb = document.getElementById('theme-bulb-icon');
+            if (isDarkMode) {
+                btn.classList.remove('text-amber-500');
+                btn.classList.add('text-sky-400', 'bg-slate-800', 'border-slate-700');
+                bulb.setAttribute('fill', 'currentColor');
+                showToast(currentLang === 'en' ? 'Dark mode enabled' : 'Đã bật giao diện Tối', 'info');
+            } else {
+                btn.classList.add('text-amber-500');
+                btn.classList.remove('text-sky-400', 'bg-slate-800', 'border-slate-700');
+                bulb.setAttribute('fill', 'none');
+                showToast(currentLang === 'en' ? 'Light mode enabled' : 'Đã bật giao diện Sáng', 'info');
+            }
+        };
+
+        /* =====================================================================
+         * 7. RENDER ROADMAP, DRL, GPA
+         * ===================================================================== */
+        function renderRoadmap() {
+            const courses = AppState.data.courses;
+            const completed = courses.filter(c => c.status === 'completed');
+            const completedCredits = completed.reduce((s, c) => s + Number(c.credits || 0), 0);
+            const pct = Math.min(100, Math.round((completedCredits / 149) * 100));
+
+            document.getElementById('rm-completed-credits').textContent = completedCredits;
+            document.getElementById('rm-progress-percent').textContent = `${pct}%`;
+            document.getElementById('rm-progress-bar').style.width = `${pct}%`;
+            document.getElementById('rm-completed-count').textContent = completed.length;
+            document.getElementById('rm-total-count').textContent = courses.length;
+
+            const filtered = courses.filter(c => {
+                if (AppState.filters.rmStatus !== 'all' && c.status !== AppState.filters.rmStatus) return false;
+                if (AppState.filters.rmTrack !== 'all' && c.track !== AppState.filters.rmTrack) return false;
+                if (AppState.filters.rmSemester !== 'all' && String(c.semester) !== String(AppState.filters.rmSemester)) return false;
+                return true;
+            });
+
+            const grid = document.getElementById('roadmap-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-slate-100 text-slate-400 text-sm">Chưa có môn học nào phù hợp bộ lọc.</div>`;
+                return;
+            }
+            const grouped = {};
+            filtered.forEach(c => {
+                const k = `Học kỳ ${c.semester}`;
+                if (!grouped[k]) grouped[k] = [];
+                grouped[k].push(c);
+            });
+            const badgeMap = {
+                completed: { label: 'Hoàn thành', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+                in_progress: { label: 'Đang học', cls: 'bg-tdtu-50 text-tdtu-700 border-tdtu-200' },
+                not_started: { label: 'Chưa học', cls: 'bg-slate-100 text-slate-600 border-slate-200' },
+                retake: { label: 'Học lại', cls: 'bg-rose-50 text-rose-700 border-rose-200' }
+            };
+            grid.innerHTML = Object.keys(grouped).sort().map(semTitle => `
+                <div class="space-y-3">
+                    <h3 class="text-sm font-extrabold text-tdtu-800 flex items-center gap-2 px-1">
+                        <span class="w-2 h-5 rounded-full bg-tdtu-600"></span>${semTitle}
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${grouped[semTitle].map(c => {
+                            const g = AppState.calcCourseGrade(c);
+                            const b = badgeMap[c.status] || badgeMap.not_started;
+                            const trackLabel = c.track === 'ai' ? 'AI' : (c.track === 'ds' ? 'DS' : 'Chung');
+                            return `
+                                <div onclick="openCourseModal('${safeArg(c.code)}')"
+                                    class="bg-white rounded-2xl p-4 border border-slate-100 hover:border-tdtu-300 shadow-soft hover:shadow-card transition cursor-pointer flex flex-col justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-start justify-between gap-2 mb-2">
+                                            <span class="text-[11px] font-mono font-bold text-tdtu-600 bg-tdtu-50 px-2 py-0.5 rounded-lg">${escapeHTML(c.code)}</span>
+                                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${b.cls}">${b.label}</span>
+                                        </div>
+                                        <h4 class="font-bold text-slate-800 text-sm leading-snug">${escapeHTML(c.name)}</h4>
+                                        <p class="text-xs text-slate-500 mt-1">${c.credits} tín chỉ • Hướng: <strong class="text-slate-700">${trackLabel}</strong></p>
+                                    </div>
+                                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                                        <span class="text-slate-500">Tổng kết: <strong class="text-slate-800">${g.score10 !== null ? `${g.score10} (${g.letter})` : 'Chưa có'}</strong></span>
+                                        <span class="text-tdtu-600 font-semibold">Chi tiết →</span>
+                                    </div>
+                                </div>`;
+                        }).join('')}
+                    </div>
+                </div>`).join('');
+        }
+
+        function renderDrl() {
+            const total = Math.min(100, AppState.data.drlActivities.reduce((s, a) => s + Number(a.points || 0), 0));
+            const acadEntry = AppState.data.drlActivities.find(a => a.id === 'drl_acad_sync');
+            const stats = AppState.calcSemesterGpa(AppState.filters.gpaSemester);
+            let rating = 'Trung bình';
+            if (total >= 90) rating = 'Xuất sắc';
+            else if (total >= 80) rating = 'Tốt';
+            else if (total >= 65) rating = 'Khá';
+
+            document.getElementById('drl-total-score').textContent = total;
+            document.getElementById('drl-rating').textContent = rating;
+            document.getElementById('drl-scholarship').textContent = (total >= 80 && stats.gpa4 >= 3.2) ? 'Đủ điều kiện xét!' : 'Cần ĐRL ≥ 80 & GPA ≥ 3.2';
+            document.getElementById('drl-academic-points').textContent = acadEntry ? acadEntry.points : 0;
+            document.getElementById('drl-synced-gpa').textContent = stats.gpa4.toFixed(2);
+
+            const filtered = AppState.data.drlActivities.filter(a => AppState.filters.drlCategory === 'all' || a.category === AppState.filters.drlCategory);
+            document.getElementById('drl-list').innerHTML = filtered.map(a => {
+                const cat = DRL_CATEGORIES.find(c => c.value === a.category) || DRL_CATEGORIES[0];
+                return `
+                    <div class="bg-white rounded-2xl p-4 shadow-soft border border-slate-100 flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full" style="background:${cat.color}"></span>
+                                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">${escapeHTML(cat.label)}</span>
+                                ${a.synced ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Đồng bộ từ GPA</span>` : ''}
+                            </div>
+                            <h4 class="font-bold text-sm text-slate-800">${escapeHTML(a.title)}</h4>
+                            <p class="text-xs text-slate-500 mt-1">${escapeHTML(a.note || '')}</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-2 shrink-0">
+                            <span class="px-3 py-1 rounded-xl bg-tdtu-50 text-tdtu-700 font-extrabold text-sm">+${a.points}đ</span>
+                            ${!a.synced ? `<button type="button" onclick="deleteDrlActivity('${safeArg(a.id)}')" class="text-[11px] font-semibold text-rose-500 hover:underline">Xóa</button>` : ''}
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        window.deleteDrlActivity = async function(id) {
+            AppState.data.drlActivities = AppState.data.drlActivities.filter(a => a.id !== id);
+            await AppState.saveYearData();
+            renderDrl();
+            renderUtilities();
+            showToast('Đã xóa hoạt động rèn luyện.', 'info');
+        };
+
+        function renderGpa() {
+            const sem = AppState.filters.gpaSemester;
+            const stats = AppState.calcSemesterGpa(sem);
+            const yearLabel = ACADEMIC_YEARS.find(y => y.value === AppState.academicYear)?.label || 'Năm 1';
+
+            document.getElementById('gpa-student-badge').textContent = `SV ${yearLabel} • Khoa CNTT`;
+            document.getElementById('gpa-kpi-4').textContent = stats.gpa4.toFixed(2);
+            document.getElementById('gpa-kpi-10').textContent = stats.gpa10.toFixed(2);
+            document.getElementById('gpa-kpi-credits').textContent = stats.credits;
+            document.getElementById('gpa-kpi-rank').textContent = stats.rank;
+
+            const courses = AppState.data.courses.filter(c => String(c.semester) === String(sem));
+            const list = document.getElementById('gpa-courses-list');
+            if (courses.length === 0) {
+                list.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-slate-100 text-slate-400 text-sm">Chưa có môn học nào trong Học kỳ ${sem}.</div>`;
+                return;
+            }
+            list.innerHTML = courses.map(c => {
+                const g = AppState.calcCourseGrade(c);
+                const qtScore = (c.qtList?.[0]?.score ?? '');
+                return `
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-soft border border-slate-100 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-mono font-bold text-tdtu-600 bg-tdtu-50 px-2 py-0.5 rounded-lg mr-2">${escapeHTML(c.code)}</span>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">${escapeHTML(c.name)}</span>
+                                <span class="text-xs text-slate-500 ml-2">(${c.credits} TC)</span>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-xl ${g.score10 === null ? 'bg-slate-100 text-slate-500' : (g.passed ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700')}">
+                                ${g.score10 !== null ? `${g.score10} / 10 • ${g.score4.toFixed(1)} (${g.letter})` : 'Chưa nhập điểm'}
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Quá trình (QT)</label>
+                                <input type="number" step="0.1" min="0" max="10" value="${qtScore}"
+                                    onchange="updateCourseScore('${safeArg(c.code)}', 'qt', this.value)"
+                                    class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-tdtu-500 outline-none text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Giữa kì (GK)</label>
+                                <input type="number" step="0.1" min="0" max="10" value="${c.gk ?? ''}"
+                                    onchange="updateCourseScore('${safeArg(c.code)}', 'gk', this.value)"
+                                    class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-tdtu-500 outline-none text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Cuối kì (CK)</label>
+                                <input type="number" step="0.1" min="0" max="10" value="${c.ck ?? ''}"
+                                    onchange="updateCourseScore('${safeArg(c.code)}', 'ck', this.value)"
+                                    class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-tdtu-500 outline-none text-sm font-semibold">
+                            </div>
+                            <div class="col-span-3 sm:col-span-1 flex items-end">
+                                <button type="button" onclick="updateCourseScore('${safeArg(c.code)}', 'save', '')"
+                                    class="w-full py-2 rounded-xl bg-tdtu-50 hover:bg-tdtu-100 text-tdtu-700 text-xs font-bold transition">Đồng bộ ngay</button>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        window.updateCourseScore = async function(code, field, val) {
+            const c = AppState.data.courses.find(x => x.code === code);
+            if (!c) return;
+            const num = numOrNull(val);
+            if (field === 'qt') {
+                if (!c.qtList || c.qtList.length === 0) c.qtList = [{ name: 'QT1', weight: 20, score: num }];
+                else c.qtList[0].score = num;
+            } else if (field === 'gk') c.gk = num;
+            else if (field === 'ck') c.ck = num;
+
+            const g = AppState.calcCourseGrade(c);
+            if (c.ck !== null && g.score10 !== null) c.status = g.passed ? 'completed' : 'retake';
+            else if (g.score10 !== null && ['not_started', 'completed', 'retake'].includes(c.status)) c.status = 'in_progress';
+            await AppState.syncGpaToDrl(true);
+            renderAll();
+        };
+
+        /* =====================================================================
+         * 8. DIỄN ĐÀN SINH VIÊN (REAL-TIME FIRESTORE)
+         * ===================================================================== */
+        window.handleForumImageUpload = function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/') || file.size > 10 * 1024 * 1024) { e.target.value = ''; return showToast('Chỉ nhận ảnh dưới 10 MB.', 'error'); }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 820;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    AppState.pendingPostImage = canvas.toDataURL('image/jpeg', 0.72);
+                    document.getElementById('forum-image-preview').src = AppState.pendingPostImage;
+                    document.getElementById('forum-image-preview-wrap').classList.remove('hidden');
+                };
+                img.onerror = () => showToast('Tệp ảnh không hợp lệ.', 'error');
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.clearForumImage = function() {
+            AppState.pendingPostImage = null;
+            document.getElementById('forum-image-input').value = '';
+            document.getElementById('forum-image-preview-wrap').classList.add('hidden');
+        };
+
+        window.submitForumPost = async function() {
+            const text = document.getElementById('forum-post-text').value.trim();
+            if (!text && !AppState.pendingPostImage) return showToast('Vui lòng nhập nội dung hoặc chọn ảnh.', 'error');
+            const yearLabel = ACADEMIC_YEARS.find(y => y.value === AppState.academicYear)?.label || 'Năm 1';
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'forum_posts'), {
+                    authorUid: AppState.currentUser.uid,
+                    authorName: AppState.currentUser.name,
+                    authorYear: yearLabel,
+                    tag: AppState.filters.forumPostTag,
+                    content: text.slice(0, 5000),
+                    imageData: AppState.pendingPostImage || null,
+                    likes: [],
+                    shares: 0,
+                    comments: [],
+                    createdAt: Date.now()
+                });
+                document.getElementById('forum-post-text').value = '';
+                clearForumImage();
+                showToast('Đã đăng bài lên diễn đàn!', 'success');
+            } catch {
+                showToast('Không thể đăng bài viết.', 'error');
+            }
+        };
+
+        window.togglePostLike = async function(postId) {
+            const post = AppState.forumPosts.find(p => p.id === postId);
+            if (!post) return;
+            const uid = AppState.currentUser.uid;
+            const liked = (post.likes || []).includes(uid);
+            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'forum_posts', postId), {
+                likes: liked ? arrayRemove(uid) : arrayUnion(uid)
+            });
+        };
+
+        window.sharePost = async function(postId) {
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'forum_posts', postId);
+            updateDoc(ref, { shares: increment(1) }).catch(() => {});
+            const temp = document.createElement('input');
+            temp.value = `${window.location.href.split('#')[0]}#post-${postId}`;
+            document.body.appendChild(temp);
+            temp.select();
+            try { await navigator.clipboard.writeText(temp.value); } catch { document.execCommand('copy'); }
+            temp.remove();
+            showToast('Đã sao chép liên kết bài viết!', 'success');
+        };
+
+        window.submitComment = async function(e, postId) {
+            e.preventDefault();
+            const input = document.getElementById(`cmt-input-${postId}`);
+            const text = input.value.trim();
+            if (!text || !AppState.currentUser) return;
+            try {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'forum_posts', postId), {
+                    comments: arrayUnion({
+                        authorUid: AppState.currentUser.uid,
+                        authorName: AppState.currentUser.name,
+                        text: text.slice(0, 500),
+                        createdAt: Date.now()
+                    })
+                });
+                input.value = '';
+            } catch {
+                showToast('Không thể gửi bình luận.', 'error');
+            }
+        };
+
+        window.deleteForumPost = async function(postId) {
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'forum_posts', postId));
+                if (AppState.currentUser?.isAdmin) logAdmin('delete_post', postId);
+                showToast('Đã xóa bài viết.', 'info');
+            } catch {
+                showToast('Không thể xóa bài viết.', 'error');
+            }
+        };
+
+        function renderForum() {
+            const feed = document.getElementById('forum-feed');
+            const badge = document.getElementById('forum-count-badge');
+            if (!feed || !badge) return;
+            const filtered = (AppState.forumPosts || []).filter(p =>
+                AppState.filters.forumFilterTag === 'all' || p.tag === AppState.filters.forumFilterTag
+            );
+            badge.textContent = `${filtered.length} bài viết`;
+            if (filtered.length === 0) {
+                feed.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-slate-100 text-slate-400 text-sm">Chưa có bài viết nào trong mục này.</div>`;
+                return;
+            }
+            const uid = AppState.currentUser?.uid;
+            const keep = {}; feed.querySelectorAll('input[id^="cmt-input-"]').forEach(i => { if (i.value) keep[i.id] = i.value; });
+            const focusId = document.activeElement?.id;
+            feed.innerHTML = filtered.map(p => {
+                const liked = (p.likes || []).includes(uid);
+                const initials = String(p.authorName || 'SV').split(' ').slice(-1)[0].slice(0, 2).toUpperCase();
+                return `
+                    <article class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-tdtu-100 text-tdtu-700 font-bold flex items-center justify-center shrink-0">${escapeHTML(initials)}</div>
+                                <div class="min-w-0">
+                                    <p class="font-bold text-sm text-slate-800 truncate">${escapeHTML(p.authorName || 'Sinh viên')}</p>
+                                    <p class="text-[11px] text-slate-400">${escapeHTML(p.authorYear || '')} • ${formatRelativeTime(p.createdAt)}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="px-2.5 py-0.5 rounded-full bg-tdtu-50 text-tdtu-700 text-[11px] font-bold">${escapeHTML(p.tag || 'Học tập')}</span>
+                                ${(p.authorUid === uid || (AppState.currentUser?.isAdmin && _adminSessionVerified)) ? `<button type="button" onclick="deleteForumPost('${safeArg(p.id)}')" class="text-xs text-rose-500 hover:underline font-semibold">Xóa</button>` : ''}
+                            </div>
+                        </div>
+                        ${p.content ? `<p class="text-sm text-slate-700 whitespace-pre-line leading-relaxed">${escapeHTML(p.content)}</p>` : ''}
+                        ${isSafeImg(p.imageData) ? `<img src="${p.imageData}" alt="Post image" class="w-full max-h-96 object-cover rounded-2xl border border-slate-100">` : ''}
+                        <div class="flex items-center gap-4 pt-2 border-t border-slate-100 text-xs font-semibold">
+                            <button type="button" onclick="togglePostLike('${safeArg(p.id)}')" class="flex items-center gap-1.5 ${liked ? 'text-rose-600' : 'text-slate-500 hover:text-tdtu-600'} transition">
+                                <span>${liked ? '♥' : '♡'}</span><span>${(p.likes || []).length} Thích</span>
+                            </button>
+                            <button type="button" onclick="sharePost('${safeArg(p.id)}')" class="flex items-center gap-1.5 text-slate-500 hover:text-tdtu-600 transition">
+                                <span>↗</span><span>${p.shares || 0} Chia sẻ</span>
+                            </button>
+                        </div>
+                        <div class="space-y-2 pt-2 border-t border-slate-50">
+                            ${(p.comments || []).map(c => `
+                                <div class="bg-slate-50 rounded-xl px-3 py-2 text-xs">
+                                    <span class="font-bold text-slate-800 mr-1.5">${escapeHTML(c.authorName || 'SV')}:</span>
+                                    <span class="text-slate-600">${escapeHTML(c.text || '')}</span>
+                                </div>`).join('')}
+                            <form onsubmit="submitComment(event, '${safeArg(p.id)}')" class="flex gap-2">
+                                <input id="cmt-input-${safeArg(p.id)}" type="text" placeholder="Viết bình luận..."
+                                    class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs outline-none focus:bg-white focus:border-tdtu-500">
+                                <button type="submit" class="px-3 py-2 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white text-xs font-semibold">Gửi</button>
+                            </form>
+                        </div>
+                    </article>`;
+            }).join('');
+            Object.entries(keep).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.value = v; });
+            if (focusId && focusId.startsWith('cmt-input-')) document.getElementById(focusId)?.focus();
+        }
+
+        window.openClearDataModal = function() {
+            toggleDrawer(false);
+            openModal(`
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-extrabold text-amber-600">Xóa dữ liệu cũ</h3>
+                    <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
+                </div>
+                <p class="text-sm text-slate-600 mb-4">Chọn phạm vi dữ liệu bạn muốn xóa:</p>
+                <div class="space-y-2.5">
+                    <button type="button" onclick="clearUserData('current')"
+                        class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold transition">
+                        Chỉ xóa năm học hiện tại
+                    </button>
+                    <button type="button" onclick="clearUserData('all')"
+                        class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">
+                        Xóa toàn bộ 4 năm & bài viết
+                    </button>
+                    <button type="button" onclick="closeModal()"
+                        class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+                        Hủy bỏ
+                    </button>
+                </div>
+            `);
+        };
+
+        window.openDeleteAccountModal = function() {
+            toggleDrawer(false);
+            openModal(`
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-extrabold text-rose-600 flex items-center gap-2">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+                        Xóa tài khoản vĩnh viễn
+                    </h3>
+                    <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
+                </div>
+                <p class="text-sm text-slate-600 mb-4">
+                    Toàn bộ dữ liệu học tập (Năm 1–4), bài viết diễn đàn của bạn, bản ghi email trong hệ thống và tài khoản đăng nhập sẽ bị xóa vĩnh viễn.
+                </p>
+                <div class="space-y-2.5">
+                    <button type="button" onclick="deleteCurrentAccount()"
+                        class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">
+                        Xác nhận xóa tài khoản
+                    </button>
+                    <button type="button" onclick="closeModal()"
+                        class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+                        Hủy bỏ
+                    </button>
+                </div>
+            `);
+        };
+
+        window.deleteCurrentAccount = async function() {
+            const fbUser = auth.currentUser;
+            if (AppState.currentUser?.isAdmin) { closeModal(); return showToast('Tài khoản quản trị không thể tự xóa từ giao diện.', 'error'); }
+            if (!fbUser) {
+                if (AppState.isLocal()) {
+                    try { Object.keys(localStorage).filter(k => k.startsWith('tdtu-local-' + AppState.currentUser.uid)).forEach(k => localStorage.removeItem(k)); } catch {}
+                    resetSessionUI();
+                    showToast('Đã xóa dữ liệu tài khoản (chế độ Preview).', 'success');
+                }
+                return;
+            }
+            const uid = fbUser.uid;
+            AppState._pending = null; clearTimeout(AppState._st);
+            try {
+                for (const y of ACADEMIC_YEARS) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'users', uid, 'years', y.value)).catch(() => {});
+                }
+                await deleteDoc(doc(db, 'artifacts', appId, 'users', uid, 'profile', 'info')).catch(() => {});
+                const myPosts = AppState.forumPosts.filter(p => p.authorUid === uid);
+                for (const p of myPosts) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'forum_posts', p.id)).catch(() => {});
+                }
+                await removeEmailEntry(uid);
+                await deleteUser(fbUser);
+                closeModal();
+                showToast('Đã xóa tài khoản và toàn bộ dữ liệu.', 'success');
+            } catch (err) {
+                closeModal();
+                if (err && err.code === 'auth/requires-recent-login') {
+                    showToast('Vui lòng đăng xuất và đăng nhập lại trước khi xóa tài khoản.', 'error');
+                } else {
+                    showToast('Không thể xóa tài khoản lúc này.', 'error');
+                }
+            }
+        };
+
+        window.clearUserData = async function(scope) {
+            if (!AppState.currentUser) return;
+            const uid = AppState.currentUser.uid;
+            AppState._pending = null; clearTimeout(AppState._st);
+            try {
+                if (scope === 'current') {
+                    await deleteDoc(AppState.getYearDocRef()).catch(() => {});
+                    AppState.yearCache = {};
+                    AppState.data = createSeedYearData(AppState.academicYear);
+                    await AppState.saveYearData();
+                    showToast('Đã xóa sạch dữ liệu của năm học hiện tại.', 'success');
+                } else {
+                    for (const y of ACADEMIC_YEARS) {
+                        const ref = doc(db, 'artifacts', appId, 'users', uid, 'years', y.value);
+                        await deleteDoc(ref).catch(() => {});
+                    }
+                    const myPosts = AppState.forumPosts.filter(p => p.authorUid === uid);
+                    for (const p of myPosts) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'forum_posts', p.id)).catch(() => {});
+                    }
+                    await removeEmailEntry(uid);
+                    AppState.yearCache = {};
+                    AppState.data = createSeedYearData(AppState.academicYear);
+                    await AppState.saveYearData();
+                    showToast('Đã xóa toàn bộ dữ liệu cũ trên tài khoản của bạn.', 'success');
+                }
+                closeModal();
+                renderAll();
+            } catch {
+                showToast('Có lỗi xảy ra khi xóa dữ liệu.', 'error');
+            }
+        };
+
+        let pomoTimer = null;
+        let pomoTotal = 25 * 60;
+        let pomoLeft = 25 * 60;
+
+        function updatePomodoroUI() {
+            if (!pomoTimer) document.title = 'TDTU CS Portal';
+            const mins = String(Math.floor(pomoLeft / 60)).padStart(2, '0');
+            const secs = String(pomoLeft % 60).padStart(2, '0');
+            const display = document.getElementById('pomo-display');
+            const ring = document.getElementById('pomo-ring');
+            if (display) display.textContent = `${mins}:${secs}`;
+            if (ring) {
+                const circumference = 326.73;
+                const progress = pomoTotal > 0 ? pomoLeft / pomoTotal : 0;
+                ring.style.strokeDashoffset = String(circumference * (1 - progress));
+            }
+        }
+
+        window.setPomodoroMode = function(minutes, label) {
+            clearInterval(pomoTimer);
+            pomoTimer = null;
+            pomoTotal = minutes * 60;
+            pomoLeft = pomoTotal;
+            const badge = document.getElementById('pomo-mode-badge');
+            const btn = document.getElementById('pomo-toggle-btn');
+            if (badge) badge.textContent = label;
+            if (btn) btn.textContent = 'Bắt đầu';
+            updatePomodoroUI();
+        };
+
+        window.togglePomodoro = function() {
+            const btn = document.getElementById('pomo-toggle-btn');
+            if (pomoTimer) {
+                clearInterval(pomoTimer);
+                pomoTimer = null;
+                if (btn) btn.textContent = 'Bắt đầu';
+                return;
+            }
+            if (btn) btn.textContent = 'Tạm dừng';
+            if (pomoLeft <= 0) pomoLeft = pomoTotal;
+            const endAt = Date.now() + pomoLeft * 1000;
+            pomoTimer = setInterval(() => {
+                pomoLeft = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+                updatePomodoroUI();
+                if (pomoLeft > 0) {
+                    document.title = `${String(Math.floor(pomoLeft / 60)).padStart(2, '0')}:${String(pomoLeft % 60).padStart(2, '0')} • TDTU CS Portal`;
+                } else {
+                    clearInterval(pomoTimer);
+                    pomoTimer = null;
+                    document.title = 'TDTU CS Portal';
+                    if (btn) btn.textContent = 'Bắt đầu';
+                    showToast('Hoàn thành phiên Pomodoro!', 'success');
+                }
+            }, 250);
+        };
+
+        window.resetPomodoro = function() {
+            clearInterval(pomoTimer); pomoTimer = null;
+            pomoLeft = pomoTotal;
+            document.getElementById('pomo-toggle-btn').textContent = 'Bắt đầu';
+            updatePomodoroUI();
+        };
+
+        function renderUtilities() {
+            const stats = AppState.calcSemesterGpa(AppState.filters.gpaSemester);
+            const drlTotal = Math.min(100, AppState.data.drlActivities.reduce((s, a) => s + Number(a.points || 0), 0));
+            document.getElementById('util-schol-gpa').textContent = stats.gpa4.toFixed(2);
+            document.getElementById('util-schol-drl').textContent = drlTotal;
+
+            let st = 'Chưa đủ điều kiện', desc = 'Cố gắng nâng GPA & ĐRL nhé!';
+            if (stats.gpa4 >= 3.6 && drlTotal >= 90) { st = 'Học bổng Xuất sắc'; desc = 'Mức dự kiến: Cao nhất theo quy chế'; }
+            else if (stats.gpa4 >= 3.2 && drlTotal >= 80) { st = 'Học bổng Giỏi'; desc = 'Đủ điều kiện xét học bổng loại Giỏi'; }
+            else if (stats.gpa4 >= 2.5 && drlTotal >= 65) { st = 'Học bổng Khá'; desc = 'Đủ điều kiện xét học bổng loại Khá'; }
+            document.getElementById('util-schol-status').textContent = st;
+            document.getElementById('util-schol-desc').textContent = desc;
+
+            const tasks = (AppState.data.tasks || []).filter(t => {
+                if (AppState.filters.taskFilter === 'pending') return !t.done;
+                if (AppState.filters.taskFilter === 'done') return t.done;
+                return true;
+            });
+            document.getElementById('tasks-list').innerHTML = tasks.length === 0
+                ? `<p class="text-xs text-slate-400 text-center py-6">Chưa có nhiệm vụ nào.</p>`
+                : tasks.map(t => `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <label class="flex items-center gap-2.5 min-w-0 cursor-pointer">
+                            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${safeArg(t.id)}')" class="w-4 h-4 rounded text-tdtu-600">
+                            <span class="min-w-0">
+                                <span class="block text-xs font-semibold truncate ${t.done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHTML(t.title)}</span>
+                                <span class="block text-[10px] text-slate-400">${escapeHTML(t.due || '')}</span>
+                            </span>
+                        </label>
+                        <button type="button" onclick="deleteTask('${safeArg(t.id)}')" class="text-rose-400 hover:text-rose-600 text-xs font-bold px-1.5">✕</button>
+                    </div>`).join('');
+
+            const tbody = document.getElementById('timetable-body');
+            let rows = '';
+            for (let p = 1; p <= 12; p++) {
+                rows += `<tr><td class="p-2 rounded-lg bg-slate-50 text-center font-bold text-slate-600">Tiết ${p}</td>`;
+                for (let d = 2; d <= 7; d++) {
+                    const key = `${d}_${p}`;
+                    const val = (AppState.data.timetable || {})[key] || '';
+                    rows += `<td onclick="editTimetableCell('${key}', 'Thứ ${d} • Tiết ${p}')"
+                        class="p-2 rounded-lg border cursor-pointer text-center transition min-h-[34px] ${val ? 'bg-tdtu-50 border-tdtu-200 text-tdtu-800 font-semibold' : 'bg-white border-slate-100 hover:bg-slate-50 text-slate-300'}">${escapeHTML(val || '+')}</td>`;
+                }
+                rows += `</tr>`;
+            }
+            tbody.innerHTML = rows;
+        }
+
+        window.toggleTask = async function(id) {
+            const t = (AppState.data.tasks || []).find(x => x.id === id);
+            if (t) { t.done = !t.done; await AppState.saveYearData(); renderUtilities(); }
+        };
+        window.deleteTask = async function(id) {
+            AppState.data.tasks = (AppState.data.tasks || []).filter(x => x.id !== id);
+            await AppState.saveYearData(); renderUtilities();
+        };
+        window.openTaskModal = function() {
+            openModal(`
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-extrabold text-slate-800">Thêm nhiệm vụ / Deadline</h3>
+                    <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
+                </div>
+                <form onsubmit="saveTaskModal(event)" class="space-y-3">
+                    <input id="mt-title" type="text" required placeholder="Tên nhiệm vụ..." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
+                    <input id="mt-due" type="date" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white font-semibold text-sm">Lưu nhiệm vụ</button>
+                </form>
+            `);
+        };
+        window.saveTaskModal = async function(e) {
+            e.preventDefault();
+            if (!Array.isArray(AppState.data.tasks)) AppState.data.tasks = [];
+            AppState.data.tasks.push({ id: 't_' + Date.now(), title: document.getElementById('mt-title').value.trim(), due: document.getElementById('mt-due').value, done: false });
+            await AppState.saveYearData(); closeModal(); renderUtilities(); showToast('Đã thêm nhiệm vụ!', 'success');
+        };
+        window.editTimetableCell = function(key, label) {
+            const cur = (AppState.data.timetable || {})[key] || '';
+            openModal(`
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-extrabold text-slate-800">${escapeHTML(label)}</h3>
+                    <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
+                </div>
+                <form onsubmit="saveTimetableCell(event, '${key}')" class="space-y-3">
+                    <input id="mtt-val" type="text" value="${escapeHTML(cur)}" placeholder="VD: 501042 - C204" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
+                    <div class="flex gap-2">
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white font-semibold text-sm">Lưu ô</button>
+                        ${cur ? `<button type="button" onclick="clearTimetableCell('${key}')" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 font-semibold text-sm">Xóa</button>` : ''}
+                    </div>
+                </form>
+            `);
+        };
+        window.saveTimetableCell = async function(e, key) {
+            e.preventDefault();
+            if (!AppState.data.timetable) AppState.data.timetable = {};
+            const val = document.getElementById('mtt-val').value.trim();
+            if (val) AppState.data.timetable[key] = val; else delete AppState.data.timetable[key];
+            await AppState.saveYearData(); closeModal(); renderUtilities();
+        };
+        window.clearTimetableCell = async function(key) {
+            if (AppState.data.timetable) delete AppState.data.timetable[key];
+            await AppState.saveYearData(); closeModal(); renderUtilities();
+        };
+
+        /* =====================================================================
+         * 10. MODALS, EXPORT/IMPORT & RENDER ALL
+         * ===================================================================== */
+        function openModal(html) {
+            const overlay = document.getElementById('modal-overlay');
+            const content = document.getElementById('modal-content');
+            content.innerHTML = html;
+            overlay.classList.remove('hidden'); overlay.classList.add('flex');
+            content.setAttribute('role', 'dialog'); content.setAttribute('aria-modal', 'true');
+            content.querySelector('input:not([type=hidden]):not([readonly]), textarea')?.focus();
+            if (currentLang === 'en') translateAllTextNodes(true, content);
+        }
+        window.closeModal = function() {
+            const overlay = document.getElementById('modal-overlay');
+            if (overlay) {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }
+        };
+        window.updateCourseScore = async function(code, field, val) {
+            const c = AppState.data.courses.find(x => x.code === code);
+            if (!c) return;
+            const num = val === '' ? null : Math.max(0, Math.min(10, parseFloat(val)));
+            if (field === 'qt') {
+                if (!c.qtList || c.qtList.length === 0) c.qtList = [{ name: 'QT1', weight: 20, score: num }];
+                else c.qtList[0].score = num;
+            } else if (field === 'gk') c.gk = num;
+            else if (field === 'ck') c.ck = num;
+
+            const g = AppState.calcCourseGrade(c);
+            if (g.score10 !== null) c.status = g.passed ? 'completed' : 'retake';
+            await AppState.syncGpaToDrl(false);
+            AppState.scheduleSaveYearData();
+            renderRoadmap();
+            renderDrl();
+            renderGpa();
+            renderUtilities();
+            if (currentLang === 'en') translateAllTextNodes(true, document.getElementById(`page-${AppState.activePage}`));
+        };
+
+        document.getElementById('modal-overlay').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-overlay') window.closeModal();
+        });
+
+        window.openCourseModal = function(code = null) {
+            const existing = code ? AppState.data.courses.find(c => c.code === code) : null;
+            const c = existing || { code: '', name: '', credits: 3, semester: AppState.filters.gpaSemester || '1', track: 'core', status: 'not_started', qtList: [{ name: 'QT1', weight: 20, score: null }], gk: null, gkWeight: 30, ck: null, ckWeight: 50 };
+            openModal(`
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-extrabold text-slate-800">${existing ? 'Cập nhật môn học' : 'Thêm môn học mới'}</h3>
+                    <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
+                </div>
+                <form onsubmit="saveCourseModal(event, ${existing ? `'${safeArg(existing.code)}'` : 'null'})" class="space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <input id="mc-code" type="text" required placeholder="Mã môn" value="${escapeHTML(c.code)}" ${existing ? 'readonly' : ''} class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
+                        <input id="mc-credits" type="number" min="1" max="10" required value="${c.credits}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
+                    </div>
+                    <input id="mc-name" type="text" required placeholder="Tên môn học" value="${escapeHTML(c.name)}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
+                    <div class="grid grid-cols-2 gap-3">
+                        <input id="mc-sem" type="number" min="1" max="3" required value="${c.semester}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
+                        <div class="relative custom-popover" id="mc-status-pop"></div>
+                        <input type="hidden" id="mc-status" value="${escapeHTML(c.status)}">
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white font-semibold text-sm">Lưu môn học</button>
+                        ${existing ? `<button type="button" onclick="deleteCourse('${safeArg(existing.code)}')" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-sm">Xóa</button>` : ''}
+                    </div>
+                </form>
+            `);
+            renderPopover(document.getElementById('mc-status-pop'), {
+                id: 'mc-status-pop', options: STATUS_OPTIONS.filter(s => s.value !== 'all'), value: c.status,
+                onSelect: (v) => { document.getElementById('mc-status').value = v; renderPopover(document.getElementById('mc-status-pop'), { id: 'mc-status-pop', options: STATUS_OPTIONS.filter(s => s.value !== 'all'), value: v, onSelect: (nv) => document.getElementById('mc-status').value = nv }); }
+            });
+        };
+
+        window.openGpaAddModal = () => window.openCourseModal(null);
+
+        window.saveCourseModal = async function(e, oldCode) {
+            e.preventDefault();
+            const code = cleanCode(document.getElementById('mc-code').value);
+            if (!code) return showToast('Mã môn không hợp lệ.', 'error');
+            if (!oldCode && AppState.data.courses.some(x => x.code === code)) return showToast('Mã môn đã tồn tại.', 'error');
+            const name = document.getElementById('mc-name').value.trim();
+            const credits = Math.max(1, Math.min(10, Math.round(Number(document.getElementById('mc-credits').value)) || 3));
+            const semester = ['1', '2', '3'].includes(String(document.getElementById('mc-sem').value)) ? String(document.getElementById('mc-sem').value) : '1';
+            const status = document.getElementById('mc-status').value || 'not_started';
+            if (oldCode) {
+                const c = AppState.data.courses.find(x => x.code === oldCode);
+                if (c) Object.assign(c, { name, credits, semester, status });
+            } else {
+                AppState.data.courses.push({ code, name, credits, semester, track: 'core', status, qtList: [{ name: 'QT1', weight: 20, score: null }], gk: null, gkWeight: 30, ck: null, ckWeight: 50 });
+            }
+            await AppState.syncGpaToDrl(true);
+            window.closeModal();
+            renderAll();
+            showToast('Đã lưu môn học!', 'success');
+        };
+
+        window.deleteCourse = async function(code) {
+            AppState.data.courses = AppState.data.courses.filter(c => c.code !== code);
+            await AppState.syncGpaToDrl(true);
+            window.closeModal();
+            renderAll();
+            showToast('Đã xóa môn học.', 'info');
+        };
+
+        window.openDrlModal = function() {
+            openModal(`
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-extrabold text-slate-800">Thêm hoạt động ĐRL</h3>
+                    <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
+                </div>
+                <form onsubmit="saveDrlModal(event)" class="space-y-3">
+                    <input id="md-title" type="text" required placeholder="Tên hoạt động" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="relative custom-popover" id="md-cat-pop"></div>
+                        <input type="hidden" id="md-cat" value="volunteer">
+                        <input id="md-pts" type="number" min="1" max="25" required value="5" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
+                    </div>
+                    <input id="md-note" type="text" placeholder="Ghi chú" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white font-semibold text-sm">Lưu hoạt động</button>
+                </form>
+            `);
+            renderPopover(document.getElementById('md-cat-pop'), {
+                id: 'md-cat-pop', options: DRL_CATEGORIES, value: 'volunteer',
+                onSelect: (v) => { document.getElementById('md-cat').value = v; renderPopover(document.getElementById('md-cat-pop'), { id: 'md-cat-pop', options: DRL_CATEGORIES, value: v, onSelect: (nv) => document.getElementById('md-cat').value = nv }); }
+            });
+        };
+
+        window.saveDrlModal = async function(e) {
+            e.preventDefault();
+            AppState.data.drlActivities.push({
+                id: 'drl_' + Date.now(),
+                title: document.getElementById('md-title').value.trim(),
+                category: document.getElementById('md-cat').value,
+                points: Number(document.getElementById('md-pts').value) || 0,
+                note: document.getElementById('md-note').value.trim(),
+                synced: false
+            });
+            await AppState.saveYearData();
+            window.closeModal();
+            renderAll();
+            showToast('Đã thêm hoạt động rèn luyện!', 'success');
+        };
+
+        window.exportUserData = function() {
+            const blob = new Blob([JSON.stringify(AppState.data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `tdtu-cs-${AppState.academicYear}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Đã xuất dữ liệu JSON!', 'success');
+        };
+
+        window.importUserData = function(event) {
+            const file = event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) return showToast('Tệp JSON quá lớn (tối đa 5 MB).', 'error');
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    AppState.data = AppState.normalizeData(parsed);
+                    await AppState.syncGpaToDrl(true);
+                    renderAll();
+                    showToast('Đã nhập dữ liệu JSON thành công!', 'success');
+                } catch {
+                    showToast('Tệp JSON không hợp lệ.', 'error');
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        const renderAllNow = function() {
+            const yearLabel = ACADEMIC_YEARS.find(y => y.value === AppState.academicYear)?.label || 'Năm 1';
+            const badge = document.getElementById('header-year-badge');
+            if (badge) badge.textContent = yearLabel;
+            initAllPopovers();
+            renderRoadmap();
+            renderDrl();
+            renderGpa();
+            renderForum();
+            renderUtilities();
+            updatePomodoroUI();
+            if (currentLang === 'en') translateAllTextNodes(true);
+        };
+
+        ['togglePostLike', 'sharePost', 'deleteForumPost', 'submitComment', 'toggleTask', 'deleteTask', 'saveTaskModal', 'saveTimetableCell', 'clearTimetableCell', 'deleteDrlActivity', 'updateCourseScore', 'saveCourseModal', 'deleteCourse', 'saveDrlModal', 'saveProfileModal', 'clearUserData', 'sendPasswordReset', 'logout', 'adminRemoveEmail', 'handleAdminDrlFileUpload'].forEach(n => {
+            const f = window[n];
+            if (typeof f !== 'function') return;
+            window[n] = async (...a) => { try { return await f(...a); } catch (err) { console.warn(n, err); showToast('Thao tác không thành công hoặc bạn không có quyền. Vui lòng thử lại.', 'error'); } };
+        });
+        const _sp = window.submitForumPost; let _posting = false;
+        window.submitForumPost = async () => { if (_posting) return; _posting = true; try { await _sp(); } finally { _posting = false; } };
+        window.addEventListener('unhandledrejection', (e) => { console.warn(e.reason); showToast('Đã xảy ra lỗi, vui lòng thử lại.', 'error'); e.preventDefault(); });
+        let _raf = 0;
+        window.renderAll = function() { cancelAnimationFrame(_raf); _raf = requestAnimationFrame(renderAllNow); };
+        const _tg = window.toggleTheme;
+        window.toggleTheme = function() { _tg(); try { localStorage.setItem('tdtu-theme', isDarkMode ? 'dark' : 'light'); } catch {} };
+        try {
+            const saved = localStorage.getItem('tdtu-theme');
+            if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) { lastToastMessage = 'Đã bật giao diện Tối'; lastToastTime = Date.now(); _tg(); }
+        } catch {}
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') AppState.flushSave(); });
+        window.addEventListener('pagehide', () => AppState.flushSave());
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { window.closeModal?.(); window.toggleDrawer?.(false); } });
+        window.addEventListener('offline', () => showToast('Mất kết nối: dữ liệu sẽ đồng bộ lại khi có mạng.', 'error'));
+        window.addEventListener('online', () => { showToast('Đã có mạng trở lại.', 'success'); AppState.flushSave(); if (AppState._readOnly && AppState.currentUser) AppState.loadYearData().then(renderAll); });
+
+        // Prevent any accidental link clicks from navigating away inside the single-file Canvas preview
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+            const href = link.getAttribute('href') || '';
+            if (href.startsWith('blob:') || link.hasAttribute('download')) return;
+            if (!href.startsWith('http://') && !href.startsWith('https://')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
