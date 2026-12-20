@@ -6,7 +6,7 @@
     <meta name="description" content="Cổng sinh viên Khoa học Máy tính TDTU: lộ trình học, điểm rèn luyện, tính GPA, diễn đàn, Pomodoro.">
     <meta name="theme-color" content="#0066cc">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://firebaseinstallations.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://firebasestorage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title>TDTU CS Portal | Lộ Trình • ĐRL • GPA</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -181,7 +181,62 @@
         body.dark-mode .popover-menu button:hover {
             background-color: #1e293b !important;
         }
-:focus-visible { outline: 2px solid #0066cc; outline-offset: 2px; border-radius: 6px; }
+body.dark-mode .bg-emerald-50, body.dark-mode .bg-indigo-50, body.dark-mode .bg-amber-50, body.dark-mode .bg-rose-50,
+        body.dark-mode .bg-orange-50, body.dark-mode .bg-sky-50 { background-color: #1e293b !important; border-color: #334155 !important; }
+        body.dark-mode .bg-indigo-100, body.dark-mode .bg-emerald-100, body.dark-mode .bg-amber-100, body.dark-mode .bg-rose-100, body.dark-mode .bg-orange-100 { background-color: #243b5a !important; }
+        body.dark-mode .text-indigo-700, body.dark-mode .text-indigo-600 { color: #a5b4fc !important; }
+        body.dark-mode .text-emerald-700, body.dark-mode .text-emerald-600 { color: #6ee7b7 !important; }
+        body.dark-mode .text-amber-700, body.dark-mode .text-amber-800 { color: #fcd34d !important; }
+        body.dark-mode .text-rose-700, body.dark-mode .text-rose-600 { color: #fda4af !important; }
+        body.dark-mode .text-orange-700 { color: #fdba74 !important; }
+        body.dark-mode .text-slate-900 { color: #f1f5f9 !important; }
+        body.dark-mode #drl-cat-menu,
+        body.dark-mode #drl-comp-menu {
+            background-color: #131c31 !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .drl-cat-card,
+        body.dark-mode .drl-comp-card {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .drl-cat-card:hover,
+        body.dark-mode .drl-comp-card:hover {
+            background-color: #1e293b !important;
+        }
+        body.dark-mode .drl-cat-card.ring-1,
+        body.dark-mode .drl-comp-card.ring-1 {
+            background-color: #1e293b !important;
+            border-color: #60a5fa !important;
+        }
+        body.dark-mode #drl-advice {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode #drl-rank.text-slate-950 {
+            color: #0f172a !important;
+        }
+        body.dark-mode #drl-gpa-badge {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+            border: 1px solid #334155 !important;
+        }
+        body.dark-mode #drl-gpa-badge.bg-emerald-100 {
+            background-color: rgba(16, 185, 129, 0.2) !important;
+            color: #6ee7b7 !important;
+            border-color: rgba(16, 185, 129, 0.4) !important;
+        }
+        body.dark-mode #drl-gpa-input,
+        body.dark-mode #drl-act-points {
+            color: #f1f5f9 !important;
+        }
+        #drl-gpa-input::-webkit-inner-spin-button,
+        #drl-gpa-input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        :focus-visible { outline: 2px solid #0066cc; outline-offset: 2px; border-radius: 6px; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
     </style>
 </head>
@@ -280,7 +335,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Nhập lại mật khẩu</label>
-                    <input id="reg-confirm" type="password" autocomplete="new-password" required minlength="6" placeholder="••••••••"
+                    <input id="reg-confirm" type="password" autocomplete="new-password" required minlength="8" placeholder="••••••••"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10 outline-none text-sm transition">
                 </div>
                 <button id="reg-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-tdtu-700 to-tdtu-500 hover:from-tdtu-800 hover:to-tdtu-600 text-white font-semibold text-sm shadow-lg shadow-tdtu-600/25 transition mt-1 disabled:opacity-60 disabled:cursor-not-allowed">
@@ -445,50 +500,282 @@
             </section>
 
             <!-- ========== PAGE 2: ĐIỂM RÈN LUYỆN (ĐRL TDTU) ========== -->
-            <section id="page-drl" class="hidden space-y-5">
-                <!-- ĐRL Summary Card -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="md:col-span-2 bg-gradient-to-br from-tdtu-700 to-tdtu-500 rounded-3xl p-6 text-white shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-2">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                Đánh giá Rèn luyện & Học bổng
-                            </span>
-                            <h2 class="text-2xl font-extrabold">Tổng điểm ĐRL: <span id="drl-total-score">0</span> / 100</h2>
-                            <p class="text-sm text-tdtu-100 mt-1">Xếp loại: <strong id="drl-rating" class="text-white">Khá</strong></p>
+            <section id="page-drl" class="hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <div class="lg:col-span-7 space-y-5">
+
+                        <!-- Thêm hoạt động tự động nhận diện -->
+                        <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100">
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-2xl bg-tdtu-50 text-tdtu-600 flex items-center justify-center shrink-0" data-ico="sparkles" data-cls="w-5 h-5"></div>
+                                    <div class="min-w-0">
+                                        <h2 class="text-sm sm:text-base font-extrabold text-tdtu-900">Thêm Hoạt Động Tự Động Nhận Diện</h2>
+                                        <p class="text-xs text-slate-500">Nhập tên hoạt động, hệ thống tự xác định Mục, Điểm quy đổi &amp; Check-in</p>
+                                    </div>
+                                </div>
+                                <span class="hidden sm:inline-flex shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold uppercase tracking-wider">Quy chế TDTU</span>
+                            </div>
+                            <form id="drl-form" onsubmit="drlAdd(event)" class="space-y-4">
+                                <div>
+                                    <label for="drl-act-name" class="block text-xs font-semibold text-slate-600 mb-1.5">Tên hoạt động / sự kiện / thành tích <span class="text-rose-500">*</span></label>
+                                    <div class="relative">
+                                        <input id="drl-act-name" type="text" maxlength="200" required autocomplete="off" oninput="drlAnalyze(this.value)"
+                                            placeholder="VD: Workshop Web of Science, Giải mã môi trường, Gây quỹ Xuân yêu thương, Giải Nhì GDQP..."
+                                            class="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10 outline-none text-sm transition">
+                                        <button type="button" id="drl-btn-clear" onclick="drlClearName()" aria-label="Xóa nội dung" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1" data-ico="xcircle"></button>
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                                        <span class="text-[11px] text-slate-400 font-medium">Thử nhanh:</span>
+                                        <button type="button" data-q="Like &amp; Share bài truyền thông" onclick="drlQuick(this.dataset.q)" class="text-[11px] bg-tdtu-50 text-tdtu-700 border border-tdtu-200/70 hover:bg-tdtu-100 font-medium px-2.5 py-1 rounded-lg transition">+ Like/Share bài (+3đ Mục IV)</button><button type="button" data-q="Diễn giả công chúng" onclick="drlQuick(this.dataset.q)" class="text-[11px] bg-slate-100 text-slate-600 hover:bg-tdtu-50 hover:text-tdtu-700 font-medium px-2.5 py-1 rounded-lg transition">+ Diễn giả công chúng (5đ)</button><button type="button" data-q="Hiến máu nhân đạo" onclick="drlQuick(this.dataset.q)" class="text-[11px] bg-slate-100 text-slate-600 hover:bg-tdtu-50 hover:text-tdtu-700 font-medium px-2.5 py-1 rounded-lg transition">+ Hiến máu (7đ)</button><button type="button" data-q="Gây quỹ Xuân yêu thương" onclick="drlQuick(this.dataset.q)" class="text-[11px] bg-slate-100 text-slate-600 hover:bg-tdtu-50 hover:text-tdtu-700 font-medium px-2.5 py-1 rounded-lg transition">+ Gây quỹ (3đ)</button><button type="button" data-q="Giải Nhì Văn nghệ GDQP&amp;AN" onclick="drlQuick(this.dataset.q)" class="text-[11px] bg-slate-100 text-slate-600 hover:bg-tdtu-50 hover:text-tdtu-700 font-medium px-2.5 py-1 rounded-lg transition">+ Giải Nhì GDQP (6đ)</button>
+                                    </div>
+                                </div>
+
+                                <div id="drl-ai-panel" class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="text-xs font-semibold text-tdtu-600 flex items-center gap-1.5"><span class="inline-flex" data-ico="sparkles"></span><span>Đề xuất phân loại theo quy định TDTU:</span></span>
+                                        <div class="flex items-center gap-2">
+                                            <span id="drl-mode-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-tdtu-100 text-tdtu-700 border border-tdtu-200">Tự động nhận diện</span>
+                                            <button type="button" id="drl-btn-reauto" onclick="drlForceAuto()" class="hidden items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-300 transition"><span class="inline-flex" data-ico="undo" data-cls="w-3 h-3"></span><span>Nhận diện lại</span></button>
+                                        </div>
+                                    </div>
+                                    <p id="drl-reason" class="text-[11px] text-slate-600 italic leading-relaxed">Đang chờ nhập tên hoạt động...</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                        <div class="sm:col-span-5 relative" id="drl-cat-wrap">
+                                            <label class="block text-[11px] font-medium text-slate-500 mb-1">Thuộc Mục đánh giá</label>
+                                            <input type="hidden" id="drl-act-category" value="II">
+                                            <button type="button" onclick="drlToggleCat(event)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:border-tdtu-400 focus:border-tdtu-500 outline-none transition flex items-center justify-between gap-2">
+                                                <span class="flex items-center gap-2 min-w-0">
+                                                    <span id="drl-cat-icon" class="w-5 h-5 rounded-md bg-tdtu-100 text-tdtu-700 flex items-center justify-center shrink-0"></span>
+                                                    <span id="drl-cat-label" class="truncate">Mục II: Học tập &amp; Chuyên môn</span>
+                                                </span>
+                                                <span id="drl-cat-chev" class="text-slate-500 transition-transform duration-200 shrink-0" data-ico="chev" data-cls="w-3.5 h-3.5"></span>
+                                            </button>
+                                            <div id="drl-cat-menu" class="hidden absolute left-0 right-0 sm:right-auto sm:w-[340px] max-w-[calc(100vw-2rem)] mt-1.5 p-2 bg-white rounded-2xl border border-slate-200 shadow-popover space-y-1.5 z-40"></div>
+                                        </div>
+                                        <div class="sm:col-span-3">
+                                            <label for="drl-act-points" class="block text-[11px] font-medium text-slate-500 mb-1">Điểm cộng</label>
+                                            <input type="number" id="drl-act-points" min="1" max="20" step="1" value="3" oninput="drlManual('points')" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-tdtu-700 outline-none focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10 transition">
+                                        </div>
+                                        <div class="sm:col-span-4 flex flex-col justify-end">
+                                            <label class="flex items-center gap-2 cursor-pointer bg-white border border-slate-200 rounded-xl px-3 py-2 hover:bg-tdtu-50 transition select-none">
+                                                <input type="checkbox" id="drl-act-checkin" checked onchange="drlManual('checkin')" class="w-4 h-4 rounded border-slate-300 text-tdtu-600 focus:ring-tdtu-500">
+                                                <span class="leading-tight">
+                                                    <span class="block text-xs font-semibold text-slate-800">Check-in trực tiếp</span>
+                                                    <span class="block text-[10px] text-slate-400">Đếm vào Mục VI</span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-tdtu-700 to-tdtu-500 hover:from-tdtu-800 hover:to-tdtu-600 text-white font-semibold text-sm shadow-md shadow-tdtu-600/20 transition flex items-center justify-center gap-2">
+                                    <span class="inline-flex" data-ico="plus"></span><span>Thêm vào Bảng Điểm Rèn Luyện</span>
+                                </button>
+                            </form>
                         </div>
-                        <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 border border-white/20 text-center sm:min-w-[180px]">
-                            <p class="text-xs text-tdtu-100 font-medium">Điều kiện Học bổng</p>
-                            <p id="drl-scholarship" class="text-sm font-extrabold mt-1">Chưa đủ điều kiện</p>
+
+                        <!-- MỤC II -->
+                        <div class="bg-white rounded-3xl shadow-soft border border-slate-100">
+                            <div class="bg-tdtu-50 px-5 py-3.5 border-b border-slate-100 rounded-t-3xl flex flex-wrap items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-extrabold text-tdtu-800">Mục II. Ý thức và kết quả học tập, NCKH</h3>
+                                    <p class="text-xs text-slate-500">Điểm quy đổi GPA tự động + Hội thảo, Workshop, Cuộc thi học thuật (Trần 20đ)</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span id="drl-badge-II" class="inline-flex px-3 py-1 rounded-xl text-xs font-extrabold bg-tdtu-600 text-white">0 / 20 đ</span>
+                                    <span id="drl-raw-II" class="block text-[10px] text-slate-500 mt-0.5"></span>
+                                </div>
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <div class="bg-slate-50 rounded-2xl p-4 border border-tdtu-200/70 space-y-3">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <label for="drl-gpa-input" class="text-xs font-bold text-slate-800 flex items-center gap-1.5"><span class="inline-flex text-tdtu-600" data-ico="cap"></span><span>Điểm trung bình học kỳ (GPA thang 10)</span></label>
+                                            <p id="drl-gpa-tier-label" class="text-[11px] text-slate-500 font-medium mt-0.5">Nhập GPA để hệ thống tự động quy đổi điểm ĐRL &amp; xét Học bổng</p>
+                                            <p id="drl-gpa-src" class="text-[10px] text-tdtu-600 font-semibold mt-0.5"></p>
+                                        </div>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <input type="number" id="drl-gpa-input" min="0" max="10" step="0.01" placeholder="0.00" oninput="drlSetGpa(this.value)"
+                                                class="w-24 text-center font-extrabold text-base text-tdtu-800 rounded-xl border border-slate-200 bg-white py-2 px-3 outline-none focus:border-tdtu-500 focus:ring-4 focus:ring-tdtu-500/10">
+                                            <span id="drl-gpa-badge" class="bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap">+0 điểm</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div class="relative custom-popover w-44" data-popover-id="drl-gpa-semester"></div>
+                                        <button type="button" onclick="drlSyncGpa(true)" class="px-3 py-2 rounded-xl bg-white hover:bg-tdtu-50 border border-tdtu-200/70 text-tdtu-700 text-xs font-bold transition">Lấy GPA từ trang GPA</button>
+                                    </div>
+                                    <div class="pt-2.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                        <span id="drl-gpa-auto-line" class="font-semibold text-tdtu-600 flex items-center gap-1.5"></span>
+                                        <span id="drl-gpa-breakdown" class="text-[11px] text-slate-500 font-medium"></span>
+                                    </div>
+                                </div>
+                                <div id="drl-list-II" class="divide-y divide-slate-100"></div>
+                            </div>
+                        </div>
+
+                        <!-- MỤC III -->
+                        <div class="bg-white rounded-3xl shadow-soft border border-slate-100">
+                            <div class="bg-tdtu-50 px-5 py-3.5 border-b border-slate-100 rounded-t-3xl flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-extrabold text-tdtu-800">Mục III. Ý thức chấp hành nội quy, quy chế</h3>
+                                    <p class="text-xs text-slate-500">Chọn mức độ chấp hành nội quy, quy chế của sinh viên (Tối đa 20đ)</p>
+                                </div>
+                                <span id="drl-badge-III" class="inline-flex px-3 py-1 rounded-xl text-xs font-extrabold bg-tdtu-600 text-white shrink-0">0 / 20 đ</span>
+                            </div>
+                            <div class="p-4" id="drl-comp-wrap">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <span class="text-sm font-semibold text-slate-700">Mức độ chấp hành quy chế:</span>
+                                    <button type="button" onclick="drlToggleCompliance(event)" class="w-full sm:w-auto sm:max-w-[420px] min-w-0 flex items-center justify-between gap-3 px-4 py-2.5 rounded-full border-2 border-tdtu-600 bg-white text-slate-900 font-bold text-sm hover:bg-tdtu-50 transition">
+                                        <span id="drl-comp-label" class="truncate">Chưa đánh giá / Bị kỷ luật từ Cảnh cáo trở lên (0đ)</span>
+                                        <span id="drl-comp-chev" class="transition-transform duration-200 shrink-0" data-ico="chev" data-cls="w-3.5 h-3.5"></span>
+                                    </button>
+                                </div>
+                                <div id="drl-comp-menu" class="hidden mt-3 p-2.5 bg-white rounded-2xl border border-slate-200 shadow-popover space-y-2"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl shadow-soft border border-slate-100">
+                            <div class="bg-tdtu-50 px-5 py-3.5 border-b border-slate-100 rounded-t-3xl flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-extrabold text-tdtu-800">Mục IV. Hoạt động chính trị, văn hóa, phong trào</h3>
+                                    <p class="text-xs text-slate-500">Tuần sinh hoạt công dân đầu khóa, Chào đón tân sinh viên Khoa... (Trần 20đ)</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span id="drl-badge-IV" class="inline-flex px-3 py-1 rounded-xl text-xs font-extrabold bg-tdtu-600 text-white">0 / 20 đ</span>
+                                    <span id="drl-raw-IV" class="block text-[10px] text-slate-500 mt-0.5"></span>
+                                </div>
+                            </div>
+                            <div class="p-4"><div id="drl-list-IV" class="divide-y divide-slate-100"></div></div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl shadow-soft border border-slate-100">
+                            <div class="bg-tdtu-50 px-5 py-3.5 border-b border-slate-100 rounded-t-3xl flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-extrabold text-tdtu-800">Mục V. Quan hệ cộng đồng, tình nguyện, gây quỹ</h3>
+                                    <p class="text-xs text-slate-500">Hỗ trợ Lễ tốt nghiệp, Quyên góp, Gây quỹ, Hiến máu... (Trần 20đ)</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span id="drl-badge-V" class="inline-flex px-3 py-1 rounded-xl text-xs font-extrabold bg-tdtu-600 text-white">0 / 20 đ</span>
+                                    <span id="drl-raw-V" class="block text-[10px] text-slate-500 mt-0.5"></span>
+                                </div>
+                            </div>
+                            <div class="p-4"><div id="drl-list-V" class="divide-y divide-slate-100"></div></div>
+                        </div>
+
+                        <!-- MỤC VI -->
+                        <div class="bg-white rounded-3xl shadow-soft border border-slate-100">
+                            <div class="bg-indigo-50 px-5 py-3.5 border-b border-slate-100 rounded-t-3xl flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-extrabold text-indigo-700">Mục VI. Ý thức, tinh thần tiên phong, gương mẫu</h3>
+                                    <p class="text-xs text-slate-500">Tự động đếm số hoạt động có "Check-in trực tiếp" từ các mục trên</p>
+                                </div>
+                                <span id="drl-badge-VI" class="inline-flex px-3 py-1 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shrink-0">0 / 15 đ</span>
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <div>
+                                    <div class="flex flex-wrap items-center justify-between gap-1 text-xs mb-1.5">
+                                        <span class="font-semibold text-slate-700">Số buổi tham gia trực tiếp (check-in): <strong id="drl-checkin-count" class="text-indigo-600 text-sm">0 buổi</strong></span>
+                                        <span id="drl-checkin-tier" class="font-bold text-slate-500">Chưa đạt mốc 7 buổi (0đ)</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200">
+                                        <div id="drl-checkin-bar" class="bg-gradient-to-r from-tdtu-500 to-indigo-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                                    </div>
+                                    <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-medium">
+                                        <span>0 buổi (0đ)</span><span class="text-slate-600">Mốc 7 buổi (+8đ)</span><span class="text-indigo-600 font-bold">Mốc 10 buổi (+10đ)</span>
+                                    </div>
+                                </div>
+                                <div class="pt-3 border-t border-slate-100">
+                                    <label class="flex items-center justify-between gap-3 cursor-pointer bg-slate-50 hover:bg-slate-100 p-3 rounded-2xl border border-slate-200/70 transition select-none">
+                                        <div class="flex items-center gap-2.5 min-w-0">
+                                            <input type="checkbox" id="drl-is-leader" onchange="drlSetLeader(this.checked)" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                            <div class="min-w-0">
+                                                <span class="block text-xs font-semibold text-slate-800">Ban cán sự lớp / BCH Chi đoàn, Chi hội / Ban chủ nhiệm CLB</span>
+                                                <span class="block text-[11px] text-slate-500">Hoàn thành tốt nhiệm vụ được Khoa / Đoàn – Hội đánh giá</span>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg shrink-0">+5 điểm</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl shadow-soft border border-slate-100">
+                            <div class="bg-amber-50 px-5 py-3.5 border-b border-slate-100 rounded-t-3xl flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-extrabold text-amber-700">Mục VII. Điểm thưởng thành tích &amp; Giấy khen</h3>
+                                    <p class="text-xs text-slate-500">Giải thưởng văn nghệ, thể thao, học thuật cấp Khoa/Trường... (Trần 20đ)</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span id="drl-badge-VII" class="inline-flex px-3 py-1 rounded-xl text-xs font-extrabold bg-amber-600 text-white">0 / 20 đ</span>
+                                    <span id="drl-raw-VII" class="block text-[10px] text-slate-500 mt-0.5"></span>
+                                </div>
+                            </div>
+                            <div class="p-4"><div id="drl-list-VII" class="divide-y divide-slate-100"></div></div>
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 flex flex-col justify-between">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Đồng bộ Học thuật</span>
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Từ GPA
-                            </span>
+                    <!-- CỘT PHẢI -->
+                    <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+                        <div class="bg-white rounded-3xl shadow-card border border-slate-100 overflow-hidden">
+                            <div class="bg-gradient-to-br from-tdtu-700 via-tdtu-600 to-tdtu-500 p-6 text-white relative overflow-hidden">
+                                <div class="absolute right-0 top-0 w-56 h-56 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl pointer-events-none"></div>
+                                <div class="flex items-start justify-between gap-3 relative z-10">
+                                    <div>
+                                        <span class="text-xs font-semibold uppercase tracking-wider text-tdtu-100">Tổng Điểm Rèn Luyện • <span id="drl-year-label">Năm 1</span></span>
+                                        <div class="flex items-baseline gap-2 mt-1">
+                                            <span id="drl-total" class="text-5xl font-extrabold tracking-tight">0</span>
+                                            <span class="text-lg font-medium text-tdtu-100">/ 100 điểm</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <span class="text-xs text-tdtu-100 block mb-1">Xếp loại ĐRL</span>
+                                        <span id="drl-rank" class="inline-block px-3.5 py-1.5 rounded-xl text-sm font-extrabold bg-rose-500 text-white shadow-sm">CHƯA ĐẠT</span>
+                                    </div>
+                                </div>
+                                <div class="mt-5 relative z-10">
+                                    <div class="w-full bg-white/25 rounded-full h-2.5 overflow-hidden"><div id="drl-total-bar" class="bg-rose-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div></div>
+                                    <div class="flex justify-between text-[10px] text-tdtu-100 mt-1.5 font-medium"><span>65đ: Khá</span><span>80đ: Tốt (HB Giỏi)</span><span>90đ: Xuất sắc</span></div>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Bảng phân bổ điểm từng mục</h4>
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex justify-between items-center py-1 border-b border-slate-100"><span class="text-slate-600">Mục II. Học tập &amp; NCKH (trần 20đ)</span><span id="drl-sum-II" class="font-bold text-slate-900">0 đ</span></div>
+                                    <div class="flex justify-between items-center py-1 border-b border-slate-100"><span class="text-slate-600">Mục III. Chấp hành nội quy (trần 20đ)</span><span id="drl-sum-III" class="font-bold text-slate-900">0 đ</span></div>
+                                    <div class="flex justify-between items-center py-1 border-b border-slate-100"><span class="text-slate-600">Mục IV. Chính trị, Văn hóa (trần 20đ)</span><span id="drl-sum-IV" class="font-bold text-slate-900">0 đ</span></div>
+                                    <div class="flex justify-between items-center py-1 border-b border-slate-100"><span class="text-slate-600">Mục V. Cộng đồng, Tình nguyện (trần 20đ)</span><span id="drl-sum-V" class="font-bold text-slate-900">0 đ</span></div>
+                                    <div class="flex justify-between items-center py-1 border-b border-slate-100"><span class="text-indigo-700 font-medium">Mục VI. Tiên phong, gương mẫu (<span id="drl-sum-ci">0</span> buổi)</span><span id="drl-sum-VI" class="font-bold text-indigo-700">+0 đ</span></div>
+                                    <div class="flex justify-between items-center py-1"><span class="text-amber-700 font-medium">Mục VII. Điểm thưởng thành tích</span><span id="drl-sum-VII" class="font-bold text-amber-700">+0 đ</span></div>
+                                </div>
+                                <div id="drl-advice" class="mt-4 bg-tdtu-50 border border-tdtu-200/70 rounded-2xl p-3 text-xs text-slate-700 leading-relaxed"></div>
+                            </div>
                         </div>
-                        <div class="my-2">
-                            <p class="text-3xl font-extrabold text-tdtu-800"><span id="drl-academic-points">0</span><span class="text-sm font-medium text-slate-400"> / 20đ</span></p>
-                            <p class="text-xs text-slate-500 mt-1">GPA HK hiện tại: <strong id="drl-synced-gpa" class="text-tdtu-700">0.00</strong> (Thang 4)</p>
+
+                        <div class="bg-white rounded-3xl shadow-soft border border-slate-100 p-5">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0" data-ico="award" data-cls="w-5 h-5"></div>
+                                    <div class="min-w-0">
+                                        <h3 class="text-sm font-extrabold text-tdtu-900">Khả Năng Nhận Học Bổng TDTU</h3>
+                                        <p class="text-[11px] text-slate-500">Tự động xét theo GPA &amp; Tổng ĐRL hiện tại</p>
+                                    </div>
+                                </div>
+                                <span id="drl-schol-pill" class="shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">Chưa đủ điều kiện</span>
+                            </div>
                         </div>
-                        <button type="button" onclick="openDrlModal()" class="w-full py-2.5 rounded-xl bg-tdtu-50 hover:bg-tdtu-100 text-tdtu-700 text-xs font-bold transition">
-                            + Thêm hoạt động rèn luyện
-                        </button>
+
+                        <div class="bg-white rounded-3xl shadow-soft border border-slate-100 p-5 space-y-2.5">
+                            <h3 class="text-sm font-extrabold text-tdtu-900">Công cụ ĐRL</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <button type="button" onclick="drlSyncGpa(true)" class="px-3 py-2.5 rounded-xl bg-tdtu-50 hover:bg-tdtu-100 text-tdtu-700 text-xs font-bold transition">Lấy GPA từ trang GPA</button>
+                                <button type="button" onclick="drlExport()" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Xuất dữ liệu ĐRL (JSON)</button>
+                                <label class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer text-center">Nhập dữ liệu ĐRL (JSON)<input type="file" accept=".json" onchange="drlImport(event)" class="hidden"></label>
+                                <button type="button" onclick="drlOpenReset()" class="px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">Đặt lại ĐRL về 0</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
-                <!-- ĐRL Category Filter & List -->
-                <div class="bg-white rounded-2xl p-4 shadow-soft border border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <div class="relative custom-popover" data-popover-id="drl-category-filter"></div>
-                    </div>
-                    <p class="text-xs text-slate-500 font-medium">Các mục được nhóm theo quy chế ĐRL TDTU</p>
-                </div>
-
-                <div id="drl-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </section>
 
             <!-- ========== PAGE 3: TÍNH ĐIỂM GPA (TDTU) ========== -->
@@ -632,9 +919,9 @@
                             </div>
                         </div>
                         <div class="text-xs text-tdtu-100 space-y-1 bg-white/10 rounded-2xl p-3">
-                            <p>• Khá: GPA ≥ 2.50 & ĐRL ≥ 65</p>
-                            <p>• Giỏi: GPA ≥ 3.20 & ĐRL ≥ 80</p>
-                            <p>• Xuất sắc: GPA ≥ 3.60 & ĐRL ≥ 90</p>
+                            <p>• Khá: GPA ≥ 7.0 & ĐRL ≥ 65</p>
+                            <p>• Giỏi: GPA ≥ 8.0 & ĐRL ≥ 80</p>
+                            <p>• Xuất sắc: GPA ≥ 9.0 & ĐRL ≥ 90</p>
                         </div>
                     </div>
 
@@ -695,7 +982,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h3 class="text-sm font-extrabold text-tdtu-900">Cập nhật File Quy định ĐRL</h3>
-                            <p class="text-xs text-slate-500">Tải lên file <code>.json</code>, <code>.csv</code> hoặc <code>.txt</code> để tự động cập nhật thang điểm học thuật ĐRL.</p>
+                            <p class="text-xs text-slate-500">Tải lên file <code>.json</code>, <code>.csv</code> hoặc <code>.txt</code> để tự động cập nhật thang điểm học thuật ĐRL (GPA thang 10).</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="downloadSampleDrlRules()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
@@ -807,7 +1094,6 @@
     </div>
 
     <script type="module">
-        // Import Firebase SDK (chuẩn CDN v11.6.1, không trùng lặp)
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
             getAuth,
@@ -823,41 +1109,50 @@
             browserSessionPersistence
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
-            getFirestore,
-            initializeFirestore,
-            persistentLocalCache,
-            persistentMultipleTabManager,
-            query, where, orderBy, limit,
-            doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
-            collection, onSnapshot, arrayUnion, arrayRemove, increment
+            getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, query, where, orderBy, limit,
+            doc,
+            getDoc,
+            getDocs,
+            setDoc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            collection,
+            onSnapshot,
+            arrayUnion,
+            arrayRemove,
+            increment
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Cấu hình Firebase cho dự án tdtu-cs-portal
-        const firebaseConfig = typeof __firebase_config !== 'undefined'
-            ? JSON.parse(__firebase_config)
-            : {
-                apiKey: "AIzaSyDRAVxqrLPLqsT6WEQjHzzvRo4jSVReiCE",
-                authDomain: "tdtu-cs-portal.firebaseapp.com",
-                projectId: "tdtu-cs-portal",
-                storageBucket: "tdtu-cs-portal.firebasestorage.app",
-                messagingSenderId: "186753103791",
-                appId: "1:186753103791:web:36d570a05828b8995e615a",
-                measurementId: "G-L5F5EN2H5F"
-            };
-
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyDRAVxqrLPLqsT6WEQjHzzvRo4jSVReiCE",
+            authDomain: "tdtu-cs-portal.firebaseapp.com",
+            projectId: "tdtu-cs-portal",
+            storageBucket: "tdtu-cs-portal.firebasestorage.app",
+            messagingSenderId: "186753103791",
+            appId: "1:186753103791:web:36d570a05828b8995e615a",
+            measurementId: "G-L5F5EN2H5F"
+        };
+        function resolveFirebaseConfig() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const candidate = typeof __firebase_config === 'string'
+                        ? JSON.parse(__firebase_config)
+                        : __firebase_config;
+                    if (candidate && typeof candidate === 'object' && candidate.apiKey && candidate.projectId) return candidate;
+                }
+            } catch (error) {
+                console.warn('Firebase config injection is invalid; using the configured fallback.', error);
+            }
+            return DEFAULT_FIREBASE_CONFIG;
+        }
+        const firebaseConfig = resolveFirebaseConfig();
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'tdtu-cs-portal';
-
-        // Khởi tạo Firebase App, Auth & Firestore (có bộ nhớ đệm offline an toàn)
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         let db;
-        try {
-            db = initializeFirestore(app, {
-                localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
-            });
-        } catch {
-            db = getFirestore(app);
-        }
+        try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+        catch { db = getFirestore(app); }
 
         function escapeHTML(str) {
             return String(str ?? '')
@@ -990,16 +1285,17 @@
         ];
 
         const DEFAULT_DRL_RULES = [
-            { minGpa: 3.6, points: 20, label: 'Xuất sắc' },
-            { minGpa: 3.2, points: 18, label: 'Giỏi' },
-            { minGpa: 2.5, points: 15, label: 'Khá' },
-            { minGpa: 2.0, points: 12, label: 'Trung bình' },
-            { minGpa: 0.0, points: 5, label: 'Yếu' }
+            { minGpa: 9.0, points: 10, label: 'Học lực Xuất sắc' },
+            { minGpa: 8.0, points: 8, label: 'Học lực Giỏi' },
+            { minGpa: 7.0, points: 6, label: 'Học lực Khá' },
+            { minGpa: 6.5, points: 4, label: 'Trung bình khá' },
+            { minGpa: 5.0, points: 2, label: 'Trung bình' },
+            { minGpa: 0.0, points: 0, label: 'Dưới 5.00' }
         ];
 
         let activeDrlRules = [...DEFAULT_DRL_RULES];
 
-        function cleanCode(v) { return String(v ?? '').replace(/[^\p{L}\p{N}_\-. ]/gu, '').trim().slice(0, 20); }
+        function cleanCode(v) { return String(v ?? '').replace(/\s+/g, '').replace(/[^\w.\-]/g, '').trim().slice(0, 20); }
         function numOrNull(v) { if (v === null || v === undefined || v === '') return null; const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(10, n)) : null; }
         const safeArg = (v) => String(v ?? '').replace(/[^\w.\-]/g, '_');
         const isSafeImg = (v) => typeof v === 'string' && /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(v);
@@ -1010,16 +1306,53 @@
                 semester: ['1', '2', '3'].includes(String(c.semester)) ? String(c.semester) : '1',
                 track: typeof c.track === 'string' ? c.track.slice(0, 20) : 'core',
                 status: ['completed', 'in_progress', 'not_started', 'retake'].includes(c.status) ? c.status : 'not_started',
-                qtList: Array.isArray(c.qtList) && c.qtList.length ? c.qtList.map(q => ({ name: String(q?.name ?? 'QT'), weight: Number(q?.weight) || 0, score: numOrNull(q?.score) })) : [{ name: 'QT1', weight: 20, score: null }],
-                gk: numOrNull(c.gk), gkWeight: Number(c.gkWeight) || 30, ck: numOrNull(c.ck), ckWeight: Number(c.ckWeight) || 50
+                qtList: Array.isArray(c.qtList) && c.qtList.length ? c.qtList.slice(0, 1).map(q => ({
+                    name: String(q?.name ?? 'QT').slice(0, 40),
+                    weight: Number.isFinite(Number(q?.weight)) ? Math.max(0, Math.min(100, Number(q.weight))) : 20,
+                    score: numOrNull(q?.score)
+                })) : [{ name: 'QT1', weight: 20, score: null }],
+                gk: numOrNull(c.gk),
+                gkWeight: Number.isFinite(Number(c.gkWeight)) && Number(c.gkWeight) > 0 ? Math.min(100, Number(c.gkWeight)) : 30,
+                ck: numOrNull(c.ck),
+                ckWeight: Number.isFinite(Number(c.ckWeight)) && Number(c.ckWeight) > 0 ? Math.min(100, Number(c.ckWeight)) : 50
             };
+        }
+        function sanitizeDrlActivity(a, i) {
+            const name = String(a.name ?? a.title ?? '').trim().slice(0, 200);
+            if (!name) return null;
+            const catMap = { II: 'II', IV: 'IV', V: 'V', VII: 'VII', academic: 'II', rules: 'IV', volunteer: 'IV', community: 'V', leadership: 'VII' };
+            return {
+                id: String(a.id ?? '').replace(/[^\w\-]/g, '_').slice(0, 60) || ('act_' + Date.now() + '_' + i + Math.random().toString(36).slice(2, 5)),
+                name,
+                category: catMap[a.category] || 'IV',
+                points: Math.max(1, Math.min(20, Math.round(Number(a.points)) || 1)),
+                isCheckIn: !!a.isCheckIn
+            };
+        }
+        function normalizeDrl(raw, legacy) {
+            const out = { gpa: '', gpaManual: false, compliance: 0, isClassLeader: false, activities: [] };
+            const ok = (x) => x && typeof x === 'object';
+            if (ok(raw)) {
+                const g = raw.gpa, gn = Number(g);
+                if (g !== '' && g !== null && g !== undefined && Number.isFinite(gn)) {
+                    out.gpa = String(Math.max(0, Math.min(10, gn)));
+                    out.gpaManual = raw.gpaManual === undefined ? true : !!raw.gpaManual;
+                }
+                const c = Number(raw.compliance ?? raw.compliancePoints);
+                out.compliance = [0, 5, 10, 15, 20].includes(c) ? c : 0;
+                out.isClassLeader = !!raw.isClassLeader;
+                out.activities = (Array.isArray(raw.activities) ? raw.activities : []).filter(ok).map(sanitizeDrlActivity).filter(Boolean).slice(0, 300);
+            } else if (Array.isArray(legacy)) {
+                out.activities = legacy.filter(a => ok(a) && !a.synced && a.id !== 'drl_acad_sync').map(sanitizeDrlActivity).filter(Boolean).slice(0, 300);
+            }
+            return out;
         }
         function sanitizeDrlRules(arr) {
             if (!Array.isArray(arr)) return [];
             const out = [];
             for (const r of arr.slice(0, 10)) {
                 const minGpa = Number(r?.minGpa), points = Number(r?.points);
-                if (!Number.isFinite(minGpa) || !Number.isFinite(points) || minGpa < 0 || minGpa > 4 || points < 0 || points > 20) continue;
+                if (!Number.isFinite(minGpa) || !Number.isFinite(points) || minGpa < 0 || minGpa > 10 || points < 0 || points > 20) continue;
                 out.push({ minGpa: Math.round(minGpa * 100) / 100, points: Math.round(points * 10) / 10, label: String(r?.label ?? ('Mức ' + minGpa)).replace(/[<>]/g, '').slice(0, 30) });
             }
             out.sort((a, b) => b.minGpa - a.minGpa);
@@ -1030,16 +1363,15 @@
             try {
                 const sn = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'drl_rules'));
                 const clean = sn.exists() ? sanitizeDrlRules(sn.data().rules) : [];
-                activeDrlRules = clean.length ? clean : [...DEFAULT_DRL_RULES];
+                const legacy = clean.length > 0 && Math.max(...clean.map(r => r.minGpa)) <= 4; // quy tắc cũ theo thang 4 → dùng mặc định
+                activeDrlRules = (clean.length && !legacy) ? clean : [...DEFAULT_DRL_RULES];
             } catch { activeDrlRules = [...DEFAULT_DRL_RULES]; }
         }
 
         function createSeedYearData(yearVal) {
             return {
                 courses: [],
-                drlActivities: [
-                    { id: 'drl_acad_sync', title: 'Điểm học thuật (Đồng bộ từ GPA HK)', category: 'academic', points: 0, note: 'Chưa có điểm GPA trong năm học này', synced: true }
-                ],
+                drl: normalizeDrl(null),
                 tasks: [],
                 timetable: {}
             };
@@ -1086,20 +1418,32 @@
             localKey() { return `tdtu-local-${this.currentUser.uid}-${this.academicYear}`; },
             _seq: 0, _readOnly: false, _pending: null, _st: null,
             normalizeData(raw) {
-                raw = raw && typeof raw === 'object' ? raw : {};
-                const ok = (x) => x && typeof x === 'object';
+                raw = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+                const ok = (x) => x && typeof x === 'object' && !Array.isArray(x);
+                const tasks = (Array.isArray(raw.tasks) ? raw.tasks : []).filter(t => ok(t) && t.id).slice(0, 500).map(t => ({
+                    id: String(t.id).replace(/[^\w.\-]/g, '_').slice(0, 60),
+                    title: String(t.title ?? '').trim().slice(0, 200),
+                    due: String(t.due ?? '').slice(0, 10),
+                    done: Boolean(t.done)
+                })).filter(t => t.id && t.title);
+                const timetable = {};
+                if (ok(raw.timetable)) {
+                    Object.entries(raw.timetable).slice(0, 72).forEach(([key, value]) => {
+                        if (/^[2-7]_(?:[1-9]|1[0-2])$/.test(key) && typeof value === 'string') timetable[key] = value.slice(0, 120);
+                    });
+                }
                 return {
-                    courses: (Array.isArray(raw.courses) ? raw.courses : []).filter(c => ok(c) && cleanCode(c.code)).map(sanitizeCourse),
-                    drlActivities: (Array.isArray(raw.drlActivities) ? raw.drlActivities : []).filter(a => ok(a) && a.id),
-                    tasks: (Array.isArray(raw.tasks) ? raw.tasks : []).filter(t => ok(t) && t.id),
-                    timetable: ok(raw.timetable) && !Array.isArray(raw.timetable) ? raw.timetable : {}
+                    courses: (Array.isArray(raw.courses) ? raw.courses : []).filter(c => ok(c) && cleanCode(c.code)).slice(0, 300).map(sanitizeCourse),
+                    drl: normalizeDrl(ok(raw.drl) ? raw.drl : null, raw.drlActivities),
+                    tasks,
+                    timetable
                 };
             },
             flushQuick() { return Promise.race([this.flushSave(), new Promise(r => setTimeout(r, 2500))]); },
             async loadYearData() {
                 if (!this.currentUser) return;
                 const ck = this.cacheKey();
-                if (this.yearCache[ck]) { this.data = this.yearCache[ck]; return; }
+                if (this.yearCache[ck]) { this.data = this.yearCache[ck]; this._readOnly = false; this.syncGpaToDrl(false); return; }
                 await this.flushQuick();
                 const seq = ++this._seq;
                 let next = null, failed = false, isNew = false;
@@ -1137,13 +1481,28 @@
             scheduleSaveYearData() { return this.saveYearData(); },
             async flushSave() {
                 clearTimeout(this._st);
+                if (this._flushPromise) {
+                    await this._flushPromise;
+                    if (this._pending) return this.flushSave();
+                    return;
+                }
                 const pd = this._pending;
                 if (!pd) return;
                 this._pending = null;
-                try {
-                    if (pd.local) localStorage.setItem(pd.key, JSON.stringify(pd.data));
-                    else await setDoc(pd.ref, JSON.parse(JSON.stringify(pd.data)));
-                } catch { if (!this._pending) this._pending = pd; showToast('Không thể đồng bộ dữ liệu lên máy chủ.', 'error'); }
+                this._flushPromise = (async () => {
+                    try {
+                        if (pd.local) localStorage.setItem(pd.key, JSON.stringify(pd.data));
+                        else await setDoc(pd.ref, JSON.parse(JSON.stringify(pd.data)));
+                    } catch (error) {
+                        if (!this._pending) this._pending = pd;
+                        console.warn('Year data save failed:', error);
+                        showToast('Không thể đồng bộ dữ liệu. Dữ liệu sẽ được thử lưu lại.', 'error');
+                    } finally {
+                        this._flushPromise = null;
+                        if (this._pending) this._st = setTimeout(() => this.flushSave(), 700);
+                    }
+                })();
+                return this._flushPromise;
             },
             calcCumulativeGpa() {
                 let cr = 0, sum = 0;
@@ -1204,41 +1563,50 @@
                 }
                 return { gpa4, gpa10, credits: totalCredits, rank };
             },
-            async syncGpaToDrl(saveImmediately = false) {
-                const stats = this.calcSemesterGpa(this.filters.gpaSemester);
-                let pts = 0;
-                let note = 'Chưa có điểm GPA trong năm học này';
-                if (stats.credits > 0) {
-                    const sortedRules = [...activeDrlRules].sort((a, b) => Number(b.minGpa) - Number(a.minGpa));
-                    const matched = sortedRules.find(r => stats.gpa4 >= Number(r.minGpa)) || sortedRules[sortedRules.length - 1];
-                    pts = matched ? Number(matched.points || 0) : 0;
-                    note = `Tự động tính từ GPA HK ${this.filters.gpaSemester}: ${stats.gpa4.toFixed(2)} (${matched?.label || stats.rank})`;
-                }
-                if (!Array.isArray(this.data.drlActivities)) this.data.drlActivities = [];
-                const idx = this.data.drlActivities.findIndex(a => a.id === 'drl_acad_sync');
-                const entry = {
-                    id: 'drl_acad_sync',
-                    title: 'Điểm học thuật (Đồng bộ từ GPA HK)',
-                    category: 'academic',
-                    points: pts,
-                    note,
-                    synced: true
-                };
-                if (idx >= 0) this.data.drlActivities[idx] = entry;
-                else this.data.drlActivities.unshift(entry);
-                if (saveImmediately) await this.saveYearData();
-            },
+            // ĐRL tính trực tiếp từ GPA (xem computeDrl) nên không còn phải đồng bộ vào danh sách hoạt động.
+            syncGpaToDrl(saveImmediately = false) { return saveImmediately ? this.saveYearData() : Promise.resolve(); },
             subscribeForum() {
                 if (this.unsubForum) this.unsubForum();
+                if (this.isLocal()) {
+                    this.forumPosts = [];
+                    renderForum();
+                    return;
+                }
                 try {
                     const colRef = query(collection(db, 'artifacts', appId, 'public', 'data', 'forum_posts'), orderBy('createdAt', 'desc'), limit(50));
                     this.unsubForum = onSnapshot(colRef, (snap) => {
                         const posts = [];
-                        snap.forEach(d => posts.push({ id: d.id, ...d.data() }));
-                        posts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        snap.forEach(d => {
+                            const raw = d.data() || {};
+                            const allowedTags = FORUM_TAGS.map(tag => tag.value);
+                            posts.push({
+                                id: d.id,
+                                authorUid: String(raw.authorUid || '').slice(0, 128),
+                                authorName: String(raw.authorName || 'Sinh viên').slice(0, 80),
+                                authorYear: String(raw.authorYear || '').slice(0, 30),
+                                tag: allowedTags.includes(raw.tag) ? raw.tag : 'Học tập',
+                                content: String(raw.content || '').slice(0, 5000),
+                                imageData: isSafeImg(raw.imageData) && raw.imageData.length <= 900000 ? raw.imageData : null,
+                                likes: Array.isArray(raw.likes) ? raw.likes.filter(v => typeof v === 'string').slice(0, 1000) : [],
+                                shares: Number.isFinite(Number(raw.shares)) ? Math.max(0, Math.floor(Number(raw.shares))) : 0,
+                                comments: Array.isArray(raw.comments) ? raw.comments.slice(-100).filter(c => c && typeof c === 'object').map(c => ({
+                                    authorUid: String(c.authorUid || '').slice(0, 128),
+                                    authorName: String(c.authorName || 'SV').slice(0, 80),
+                                    text: String(c.text || '').slice(0, 500),
+                                    createdAt: Number(c.createdAt) || 0
+                                })) : [],
+                                createdAt: Number(raw.createdAt) || 0
+                            });
+                        });
+                        posts.sort((a, b) => b.createdAt - a.createdAt);
                         this.forumPosts = posts;
                         renderForum();
-                    }, () => {});
+                    }, (err) => {
+                        const feed = document.getElementById('forum-feed');
+                        if (feed) {
+                            feed.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-rose-100 text-rose-500 text-sm">Không thể kết nối diễn đàn (${escapeHTML(err?.code || 'lỗi mạng/quyền truy cập')}).</div>`;
+                        }
+                    });
                 } catch {}
             }
         };
@@ -1295,7 +1663,7 @@
                     return;
                 }
                 const clean = sanitizeDrlRules(parsed);
-                if (clean.length === 0) { showToast('Quy tắc không hợp lệ (GPA từ 0–4, điểm từ 0–20).', 'error'); event.target.value = ''; return; }
+                if (clean.length === 0) { showToast('Quy tắc không hợp lệ (GPA từ 0–10, điểm từ 0–20).', 'error'); event.target.value = ''; return; }
                 await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'drl_rules'), { rules: clean, updatedBy: AppState.currentUser.uid, updatedAt: Date.now() });
                 logAdmin('update_drl_rules', clean.length + ' rules');
                 activeDrlRules = clean;
@@ -1352,7 +1720,8 @@
             Object.assign(AppState, { currentUser: null, academicYear: 'y1', major: 'Khoa học Máy tính', data: createSeedYearData('y1'), yearCache: {}, forumPosts: [], pendingPostImage: null, activePage: 'roadmap' });
             activeDrlRules = [...DEFAULT_DRL_RULES];
             _syncAdminUiVisibility();
-            ['admin-users-list', 'admin-posts-list', 'forum-feed', 'gpa-courses-list', 'roadmap-grid', 'drl-list', 'tasks-list'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+            ['admin-users-list', 'admin-posts-list', 'forum-feed', 'gpa-courses-list', 'roadmap-grid', 'drl-list-II', 'drl-list-IV', 'drl-list-V', 'drl-list-VII', 'tasks-list'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+            window.drlResetForm?.();
             if (typeof pomoTimer !== 'undefined' && pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; document.title = 'TDTU CS Portal'; }
             window.closeModal?.(); window.toggleDrawer?.(false);
             document.getElementById('app-shell').classList.add('hidden');
@@ -1726,11 +2095,11 @@
                 id: 'rm-semester', options: semOptions, value: AppState.filters.rmSemester,
                 onSelect: (v) => { AppState.filters.rmSemester = v; renderRoadmap(); initAllPopovers(); }
             }));
-            document.querySelectorAll('[data-popover-id="drl-category-filter"]').forEach(el => renderPopover(el, {
-                id: 'drl-category-filter',
-                options: [{ value: 'all', label: 'Tất cả mục ĐRL', color: '#64748b' }, ...DRL_CATEGORIES],
-                value: AppState.filters.drlCategory,
-                onSelect: (v) => { AppState.filters.drlCategory = v; renderDrl(); initAllPopovers(); }
+            document.querySelectorAll('[data-popover-id="drl-gpa-semester"]').forEach(el => renderPopover(el, {
+                id: 'drl-gpa-semester', align: 'left',
+                options: semOptions.filter(s => s.value !== 'all'),
+                value: AppState.filters.gpaSemester,
+                onSelect: (v) => { AppState.filters.gpaSemester = v; renderAll(); }
             }));
             document.querySelectorAll('[data-popover-id="gpa-semester"]').forEach(el => renderPopover(el, {
                 id: 'gpa-semester', align: 'right',
@@ -1904,9 +2273,9 @@
             'Thêm ảnh': 'Add image',
             'Đăng bài': 'Post',
             'Tất cả chủ đề': 'All topics',
-            '• Khá: GPA ≥ 2.50 & ĐRL ≥ 65': '• Good: GPA ≥ 2.50 & ĐRL ≥ 65',
-            '• Giỏi: GPA ≥ 3.20 & ĐRL ≥ 80': '• Very Good: GPA ≥ 3.20 & ĐRL ≥ 80',
-            '• Xuất sắc: GPA ≥ 3.60 & ĐRL ≥ 90': '• Excellent: GPA ≥ 3.60 & ĐRL ≥ 90',
+            '• Khá: GPA ≥ 7.0 & ĐRL ≥ 65': '• Good: GPA ≥ 7.0 & ĐRL ≥ 65',
+            '• Giỏi: GPA ≥ 8.0 & ĐRL ≥ 80': '• Very Good: GPA ≥ 8.0 & ĐRL ≥ 80',
+            '• Xuất sắc: GPA ≥ 9.0 & ĐRL ≥ 90': '• Excellent: GPA ≥ 9.0 & ĐRL ≥ 90',
             ' / 20đ': ' / 20 pts',
             'GPA HK hiện tại: ': 'Current Sem GPA: ',
             ' (Thang 4)': ' (Scale 4.0)',
@@ -1968,6 +2337,24 @@
             'Chia sẻ': 'Share',
             'Chưa có bài viết nào trong mục này.': 'No posts in this topic yet.',
             'Gửi': 'Send',
+            'Thêm Hoạt Động Tự Động Nhận Diện': 'Add Activity (Auto-detect)',
+            'Quy chế TDTU': 'TDTU Regulations',
+            'Thêm vào Bảng Điểm Rèn Luyện': 'Add to Training Points',
+            'Thử nhanh:': 'Quick try:',
+            'Xếp loại ĐRL': 'ĐRL Rating',
+            'Bảng phân bổ điểm từng mục': 'Points breakdown by section',
+            'Khả Năng Nhận Học Bổng TDTU': 'TDTU Scholarship Chances',
+            'Công cụ ĐRL': 'ĐRL Tools',
+            'Lấy GPA từ trang GPA': 'Sync GPA from GPA page',
+            'Xuất dữ liệu ĐRL (JSON)': 'Export ĐRL data (JSON)',
+            'Nhập dữ liệu ĐRL (JSON)': 'Import ĐRL data (JSON)',
+            'Đặt lại ĐRL về 0': 'Reset ĐRL to 0',
+            'Chưa có hoạt động nào trong mục này (0 điểm).': 'No activities in this section yet (0 pts).',
+            'Điểm cộng': 'Points',
+            'Check-in trực tiếp': 'On-site check-in',
+            'Đếm vào Mục VI': 'Counts toward Section VI',
+            'Thuộc Mục đánh giá': 'Section',
+            'Mức độ chấp hành quy chế:': 'Compliance level:',
 
             // Utilities Page
             'Đồng hồ Pomodoro': 'Pomodoro Timer',
@@ -2000,6 +2387,116 @@
             'Thứ 7': 'Sat'
         };
 
+        const DRL_EXTRA_EN = {
+            'Nhập tên hoạt động, hệ thống tự xác định Mục, Điểm quy đổi & Check-in': 'Enter an activity name to auto-detect section, points & check-in',
+            'Tên hoạt động / sự kiện / thành tích': 'Activity / event / achievement name',
+            'Đang chờ nhập tên hoạt động...': 'Waiting for activity name...',
+            'Đề xuất phân loại theo quy định TDTU:': 'Suggested classification (TDTU rules):',
+            'Tự động nhận diện': 'Auto-detect',
+            'Đã chọn thủ công': 'Manual override',
+            'Nhận diện lại': 'Re-detect',
+            'Mục II: Học tập & Chuyên môn': 'Section II: Academic & Professional',
+            'Mục IV: Chính trị, Văn hóa, Phong trào': 'Section IV: Political, Cultural & Events',
+            'Mục V: Cộng đồng, Xã hội, Tình nguyện': 'Section V: Community & Volunteering',
+            'Mục VII: Điểm thưởng / Giải thưởng': 'Section VII: Bonus & Awards',
+            'Workshop, Hội thảo, NCKH, Học thuật': 'Workshops, Seminars, Research & Academics',
+            'SHCD, Văn nghệ, Thể thao, Truyền thông': 'Civic Week, Arts, Sports & Media',
+            'Hiến máu, Gây quỹ, Hỗ trợ Lễ tốt nghiệp': 'Blood Donation, Fundraising & Support',
+            'Giấy khen, Huy chương, Giải cấp Khoa/Trường': 'Certificates, Medals & Faculty/University Awards',
+            'Mục II. Ý thức và kết quả học tập, NCKH': 'Section II. Academic Performance & Research',
+            'Điểm quy đổi GPA tự động + Hội thảo, Workshop, Cuộc thi học thuật (Trần 20đ)': 'Auto GPA conversion + Seminars, Workshops & Competitions (Cap 20 pts)',
+            'Điểm trung bình học kỳ (GPA thang 10)': 'Semester GPA (10-point scale)',
+            'Nhập GPA để hệ thống tự động quy đổi điểm ĐRL & xét Học bổng': 'Enter GPA to auto-convert ĐRL points & check scholarship',
+            'Đang dùng GPA nhập thủ công': 'Using manually entered GPA',
+            'Mục III. Ý thức chấp hành nội quy, quy chế': 'Section III. Rules & Regulations Compliance',
+            'Chọn mức độ chấp hành nội quy, quy chế của sinh viên (Tối đa 20đ)': 'Select student compliance level (Max 20 pts)',
+            'Không vi phạm nội quy, quy chế': 'No violations of rules or regulations',
+            'Mức tối đa • Gương mẫu chấp hành': 'Maximum • Exemplary compliance',
+            'Chấp hành khá, có thiếu sót nhỏ': 'Good compliance, minor lapses',
+            'Có nhắc nhở nhẹ cấp Lớp / Khoa': 'Minor reminder at Class / Faculty level',
+            'Bị nhắc nhở / Khiển trách cấp Trường': 'Warning / Reprimand at University level',
+            'Có văn bản nhắc nhở của Nhà trường': 'Official written warning from University',
+            'Vi phạm mức độ nhắc nhở nhiều lần': 'Repeated minor violations',
+            'Tái phạm quy chế học vụ / nội quy': 'Repeated academic or conduct violation',
+            'Chưa đánh giá / Bị kỷ luật từ Cảnh cáo trở lên': 'Unrated / Disciplined (Warning or above)',
+            'Mức mặc định ban đầu hoặc bị kỷ luật': 'Default initial level or disciplined',
+            'Mục IV. Hoạt động chính trị, văn hóa, phong trào': 'Section IV. Political, Cultural & Movement Activities',
+            'Tuần sinh hoạt công dân đầu khóa, Chào đón tân sinh viên Khoa... (Trần 20đ)': 'Civic week, Freshman welcome, Faculty events... (Cap 20 pts)',
+            'Mục V. Quan hệ cộng đồng, tình nguyện, gây quỹ': 'Section V. Community, Volunteering & Fundraising',
+            'Hỗ trợ Lễ tốt nghiệp, Quyên góp, Gây quỹ, Hiến máu... (Trần 20đ)': 'Graduation support, Donations, Fundraising, Blood donation... (Cap 20 pts)',
+            'Mục VI. Ý thức, tinh thần tiên phong, gương mẫu': 'Section VI. Leadership & Exemplary Spirit',
+            'Tự động đếm số hoạt động có "Check-in trực tiếp" từ các mục trên': 'Auto-counts activities marked "On-site check-in" above',
+            'Ban cán sự lớp / BCH Chi đoàn, Chi hội / Ban chủ nhiệm CLB': 'Class Monitor / Youth Union / Club Executive Board',
+            'Hoàn thành tốt nhiệm vụ được Khoa / Đoàn – Hội đánh giá': 'Fulfilled duties evaluated by Faculty / Union',
+            'Mục VII. Điểm thưởng thành tích & Giấy khen': 'Section VII. Achievements & Bonus Awards',
+            'Giải thưởng văn nghệ, thể thao, học thuật cấp Khoa/Trường... (Trần 20đ)': 'Cultural, sports & academic awards (Cap 20 pts)',
+            'Mục II. Học tập & NCKH (trần 20đ)': 'Section II. Academics & Research (cap 20)',
+            'Mục III. Chấp hành nội quy (trần 20đ)': 'Section III. Compliance (cap 20)',
+            'Mục IV. Chính trị, Văn hóa (trần 20đ)': 'Section IV. Political & Cultural (cap 20)',
+            'Mục V. Cộng đồng, Tình nguyện (trần 20đ)': 'Section V. Community & Volunteering (cap 20)',
+            'Mục VII. Điểm thưởng thành tích': 'Section VII. Bonus Awards',
+            'Tự động xét theo GPA & Tổng ĐRL hiện tại': 'Auto-evaluated from current GPA & ĐRL',
+            'Chưa đạt mốc 7 buổi (0đ)': 'Below 7 sessions (0 pts)',
+            'Đạt mốc ≥ 10 buổi (+10đ tối đa)': 'Reached ≥ 10 sessions (+10 pts max)',
+            '0 buổi (0đ)': '0 sessions (0 pts)',
+            'Mốc 7 buổi (+8đ)': '7 sessions (+8 pts)',
+            'Mốc 10 buổi (+10đ)': '10 sessions (+10 pts)',
+            'Check-in trực tiếp (Mục VI)': 'On-site check-in (Sec VI)',
+            'Online / Không check-in': 'Online / No check-in',
+            'XUẤT SẮC': 'EXCELLENT',
+            'LOẠI TỐT': 'VERY GOOD',
+            'LOẠI KHÁ': 'GOOD',
+            'TRUNG BÌNH': 'AVERAGE',
+            'YẾU / KÉM': 'POOR',
+            'CHƯA ĐẠT': 'NOT PASSED',
+            'CHƯA ĐẠT (0Đ)': 'NOT PASSED (0 PTS)',
+            'HB Xuất sắc': 'Excellent Schol.',
+            'HB Loại Giỏi': 'Very Good Schol.',
+            'HB Loại Khá': 'Good Schol.',
+            'Chưa có GPA (+0đ vào Mục II)': 'No GPA yet (+0 pts to Sec II)',
+            'Tổng Điểm Rèn Luyện •': 'Total Training Points •',
+            '65đ: Khá': '65 pts: Good',
+            '80đ: Tốt (HB Giỏi)': '80 pts: Very Good (Schol.)',
+            '90đ: Xuất sắc': '90 pts: Excellent',
+            '+ Like/Share bài (+3đ Mục IV)': '+ Like/Share post (+3 pts Sec IV)',
+            '+ Diễn giả công chúng (5đ)': '+ Guest speaker (5 pts)',
+            '+ Hiến máu (7đ)': '+ Blood donation (7 pts)',
+            '+ Gây quỹ (3đ)': '+ Fundraising (3 pts)',
+            '+ Giải Nhì GDQP (6đ)': '+ 2nd Prize Defense (6 pts)',
+            'Số buổi tham gia trực tiếp (check-in):': 'On-site check-in sessions:',
+            'Quản trị viên': 'Administrator',
+            'Quản Trị Hệ Thống': 'Admin Panel',
+            'Khu vực Quản trị viên': 'Admin Area',
+            'Bảng Điều Khiển Quản Trị': 'Admin Dashboard',
+            'Quản lý danh sách email, kiểm duyệt diễn đàn và cập nhật file quy định ĐRL.': 'Manage registered emails, moderate forum posts, and update ĐRL rules.',
+            'Làm mới dữ liệu': 'Refresh data',
+            'Cập nhật File Quy định ĐRL': 'Update ĐRL Rules File',
+            'Tải file mẫu': 'Download sample',
+            'Tải lên file quy định': 'Upload rules file',
+            'Email đã đăng ký': 'Registered emails',
+            'Bài viết Diễn đàn': 'Forum posts',
+            'Bảng tính đang ở mức': 'Calculator is currently at',
+            'Hãy nhập': 'Enter your',
+            'chọn mức': 'select a level for',
+            'và thêm hoạt động đã tham gia.': 'and add your activities.',
+            'Mục III': 'Section III',
+            'Mục III đang là': 'Section III is currently',
+            '— nếu không vi phạm nội quy, hãy chọn': '— if no violations, select',
+            'để cộng ngay vào tổng điểm.': 'to add it to your total.',
+            'Bạn đang có': 'You currently have',
+            ', còn thiếu': ', needing',
+            'để chạm mốc': 'to reach',
+            '80đ (Loại Tốt)': '80 pts (Very Good)',
+            'Đã đạt chuẩn': 'Reached',
+            'Loại Tốt (': 'Very Good (',
+            '! Thêm': '! Add',
+            'nữa sẽ chạm mốc': 'more to reach',
+            '90đ (Xuất sắc)': '90 pts (Excellent)',
+            'Chúc mừng! Bạn đã đạt ngưỡng': 'Congrats! You reached',
+            'Xuất sắc (': 'Excellent ('
+        };
+        Object.assign(VI_TO_EN_DICT, DRL_EXTRA_EN);
+
         const EN_TO_VI_DICT = Object.fromEntries(
             Object.entries(VI_TO_EN_DICT).map(([vi, en]) => [en, vi])
         );
@@ -2022,55 +2519,93 @@
                     node.nodeValue = raw.replace(trimmed, dict[trimmed]);
                 } else if (toEnglish) {
                     let updated = raw;
-                    if (updated.includes('Tổng điểm ĐRL:')) updated = updated.replace('Tổng điểm ĐRL:', 'Total ĐRL:');
-                    if (updated.includes('Xếp loại:')) updated = updated.replace('Xếp loại:', 'Rank:');
-                    if (updated.includes('GPA HK hiện tại:')) updated = updated.replace('GPA HK hiện tại:', 'Current Sem GPA:');
-                    if (updated.includes('Chưa có môn học nào trong ')) updated = updated.replace('Chưa có môn học nào trong ', 'No courses yet in ');
-                    if (updated.includes('SV Năm ')) updated = updated.replace('SV Năm ', 'Year ');
-                    if (updated.includes('• Khoa CNTT')) updated = updated.replace('• Khoa CNTT', '• Faculty of IT');
-                    if (updated.includes('Học kỳ ')) updated = updated.replace('Học kỳ ', 'Semester ');
-                    if (updated.includes('Tiết ')) updated = updated.replace('Tiết ', 'Period ');
-                    if (updated.includes('Thứ ')) updated = updated.replace('Thứ ', 'Day ');
-                    if (updated.includes(' bài viết')) updated = updated.replace(' bài viết', ' posts');
-                    if (updated.includes(' tín chỉ')) updated = updated.replace(' tín chỉ', ' credits');
-                    if (updated.includes(' Thích')) updated = updated.replace(' Thích', ' Likes');
-                    if (updated.includes(' Chia sẻ')) updated = updated.replace(' Chia sẻ', ' Shares');
-                    if (updated.includes(' / 20đ')) updated = updated.replace(' / 20đ', ' / 20 pts');
-                    if (updated.includes(' / 149 TC')) updated = updated.replace(' / 149 TC', ' / 149 Credits');
-                    if (updated.includes('/ 149 TC')) updated = updated.replace('/ 149 TC', '/ 149 Credits');
-                    if (updated.includes('Tổng tín chỉ HK')) updated = updated.replace('Tổng tín chỉ HK', 'Total Sem Credits');
-                    if (updated.includes('Tổng credits HK')) updated = updated.replace('Tổng credits HK', 'Total Sem Credits');
-                    if (updated.includes('được xét miễn các học phần Tiếng Anh bắt buộc.')) updated = updated.replace('được xét miễn các học phần Tiếng Anh bắt buộc.', 'exempts you from mandatory English courses.');
-                    if (updated.includes('Điểm môn học sẽ tự động đồng bộ từ trang Tính điểm GPA.')) updated = updated.replace('Điểm môn học sẽ tự động đồng bộ từ trang Tính điểm GPA.', 'Course grades sync automatically from the GPA Calculator.');
-                    if (updated.includes('Đánh giá Rèn luyện')) updated = updated.replace('Đánh giá Rèn luyện', 'Training Points');
-                    if (/^\+\d+đ$/.test(trimmed)) updated = updated.replace('đ', ' pts');
+                    // Specific & longer phrases FIRST (prevents partial mismatches)
+                    updated = updated
+                        .replace('Tự động lấy từ trang GPA (Học kỳ ', 'Auto-synced from GPA page (Semester ')
+                        .replace('Số buổi tham gia trực tiếp (check-in):', 'On-site check-in sessions:')
+                        .replace('Tổng điểm ĐRL:', 'Total ĐRL:')
+                        .replace('Xếp loại:', 'Rank:')
+                        .replace('GPA HK hiện tại:', 'Current Sem GPA:')
+                        .replace('Chưa có môn học nào trong ', 'No courses yet in ')
+                        .replace('Điểm tự động từ GPA: +', 'Auto points from GPA: +')
+                        .replace('Hoạt động học thuật: +', 'Academic activities: +')
+                        .replace('• Tổng Mục II:', '• Sec II total:')
+                        .replace('Mục VI. Tiên phong, gương mẫu (', 'Section VI. Leadership (')
+                        .replace('được xét miễn các học phần Tiếng Anh bắt buộc.', 'exempts you from mandatory English courses.')
+                        .replace('Điểm môn học sẽ tự động đồng bộ từ trang Tính điểm GPA.', 'Course grades sync automatically from the GPA Calculator.')
+                        .replace('Đánh giá Rèn luyện', 'Training Points')
+                        .replace('Tổng tín chỉ HK', 'Total Sem Credits')
+                        .replace('Tổng credits HK', 'Total Sem Credits')
+                        .replace('• Khoa CNTT', '• Faculty of IT')
+                        .replace('SV Năm ', 'Year ')
+                        .replace('Học kỳ ', 'Semester ')
+                        .replace('Tiết ', 'Period ')
+                        .replace('Thứ ', 'Day ')
+                        .replace(' bài viết', ' posts')
+                        .replace(' tín chỉ', ' credits')
+                        .replace(' Thích', ' Likes')
+                        .replace(' Chia sẻ', ' Shares')
+                        .replace(' / 149 TC', ' / 149 Credits')
+                        .replace('/ 149 TC', '/ 149 Credits')
+                        .replace(' / 20đ', ' / 20 pts')
+                        .replace(' / 15đ', ' / 15 pts')
+                        .replace('Tích lũy ', 'Accumulated ')
+                        .replace(', chốt trần 20đ', ', capped at 20 pts')
+                        .replace('Còn thiếu ', 'Need ')
+                        .replace(' buổi nữa để mở khóa +8đ', ' more sessions to unlock +8 pts')
+                        .replace('Đạt mốc 7–9 buổi (+8đ • còn ', 'Reached 7–9 sessions (+8 pts • ')
+                        .replace(' buổi lên 10đ)', ' more for 10 pts)')
+                        .replace(/\b0 điểm\b/g, '0 pts')
+                        .replace(/(\d+)\s*điểm/g, '$1 pts')
+                        .replace(/(\d+)\s*buổi/g, '$1 sessions')
+                        .replace(/^(\s*\+?\d+\s*\/\s*\d+)\s*đ(\s*)$/g, '$1 pts$2')
+                        .replace(/^(\s*\+?\d+)\s*đ(\s*)$/g, '$1 pts$2')
+                        .replace(/\+(\d+)đ\b/g, '+$1 pts')
+                        .replace(/(\d+)đ\b/g, '$1 pts');
                     if (updated !== raw) node.nodeValue = updated;
                 } else {
                     let updated = raw;
-                    if (updated.includes('Total ĐRL:')) updated = updated.replace('Total ĐRL:', 'Tổng điểm ĐRL:');
-                    if (updated.includes('Rank:')) updated = updated.replace('Rank:', 'Xếp loại:');
-                    if (updated.includes('Current Sem GPA:')) updated = updated.replace('Current Sem GPA:', 'GPA HK hiện tại:');
-                    if (updated.includes('No courses yet in ')) updated = updated.replace('No courses yet in ', 'Chưa có môn học nào trong ');
-                    if (updated.includes('Year ')) updated = updated.replace('Year ', 'SV Năm ');
-                    if (updated.includes('• Faculty of IT')) updated = updated.replace('• Faculty of IT', '• Khoa CNTT');
-                    if (updated.includes('Semester ')) updated = updated.replace('Semester ', 'Học kỳ ');
-                    if (updated.includes('Period ')) updated = updated.replace('Period ', 'Tiết ');
-                    if (updated.includes('Day ')) updated = updated.replace('Day ', 'Thứ ');
-                    if (updated.includes(' posts')) updated = updated.replace(' posts', ' bài viết');
-                    if (updated.includes(' credits')) updated = updated.replace(' credits', ' tín chỉ');
-                    if (updated.includes(' Likes')) updated = updated.replace(' Likes', ' Thích');
-                    if (updated.includes(' Shares')) updated = updated.replace(' Shares', ' Chia sẻ');
-                    if (updated.includes(' / 20 pts')) updated = updated.replace(' / 20 pts', ' / 20đ');
-                    if (updated.includes(' / 149 Credits')) updated = updated.replace(' / 149 Credits', ' / 149 TC');
-                    if (updated.includes('/ 149 Credits')) updated = updated.replace('/ 149 Credits', '/ 149 TC');
-                    if (updated.includes('Total Sem Credits')) updated = updated.replace('Total Sem Credits', 'Tổng tín chỉ HK');
-                    if (/^\+\d+ pts$/.test(trimmed)) updated = updated.replace(' pts', 'đ');
+                    updated = updated
+                        .replace('Auto-synced from GPA page (Semester ', 'Tự động lấy từ trang GPA (Học kỳ ')
+                        .replace('On-site check-in sessions:', 'Số buổi tham gia trực tiếp (check-in):')
+                        .replace('Total ĐRL:', 'Tổng điểm ĐRL:')
+                        .replace('Rank:', 'Xếp loại:')
+                        .replace('Current Sem GPA:', 'GPA HK hiện tại:')
+                        .replace('No courses yet in ', 'Chưa có môn học nào trong ')
+                        .replace('Auto points from GPA: +', 'Điểm tự động từ GPA: +')
+                        .replace('Academic activities: +', 'Hoạt động học thuật: +')
+                        .replace('• Sec II total:', '• Tổng Mục II:')
+                        .replace('Section VI. Leadership (', 'Mục VI. Tiên phong, gương mẫu (')
+                        .replace('Total Sem Credits', 'Tổng tín chỉ HK')
+                        .replace('• Faculty of IT', '• Khoa CNTT')
+                        .replace('Year ', 'SV Năm ')
+                        .replace('Semester ', 'Học kỳ ')
+                        .replace('Period ', 'Tiết ')
+                        .replace('Day ', 'Thứ ')
+                        .replace(' posts', ' bài viết')
+                        .replace(' credits', ' tín chỉ')
+                        .replace(' Likes', ' Thích')
+                        .replace(' Shares', ' Chia sẻ')
+                        .replace(' / 149 Credits', ' / 149 TC')
+                        .replace('/ 149 Credits', '/ 149 TC')
+                        .replace('Accumulated ', 'Tích lũy ')
+                        .replace(', capped at 20 pts', ', chốt trần 20đ')
+                        .replace('Need ', 'Còn thiếu ')
+                        .replace(' more sessions to unlock +8 pts', ' buổi nữa để mở khóa +8đ')
+                        .replace('Reached 7–9 sessions (+8 pts • ', 'Đạt mốc 7–9 buổi (+8đ • còn ')
+                        .replace(' more for 10 pts)', ' buổi lên 10đ)')
+                        .replace(/(\d+)\s*sessions/g, '$1 buổi')
+                        .replace(/^(\s*\+?\d+\s*\/\s*\d+)\s*pts(\s*)$/g, '$1 đ$2')
+                        .replace(/^(\s*\+?\d+)\s*pts(\s*)$/g, '$1 đ$2')
+                        .replace(/\+(\d+)\s*pts\b/g, '+$1đ')
+                        .replace(/(\d+)\s*pts\b/g, '$1 điểm');
                     if (updated !== raw) node.nodeValue = updated;
                 }
             }
 
-            // Translate placeholders and titles
+            // Translate placeholders
             const placeholderMap = toEnglish ? {
+                'VD: Workshop Web of Science, Giải mã môi trường, Gây quỹ Xuân yêu thương, Giải Nhì GDQP...': 'e.g. Workshop Web of Science, Environmental Quiz, Fundraising, 2nd Prize...',
                 'Chia sẻ kiến thức, tài liệu hoặc đặt câu hỏi cho sinh viên TDTU...': 'Share notes, resources, or ask TDTU students a question...',
                 'Viết bình luận...': 'Write a comment...',
                 'Tên nhiệm vụ...': 'Task title...',
@@ -2080,6 +2615,7 @@
                 'Tên hoạt động': 'Activity title',
                 'Ghi chú': 'Note'
             } : {
+                'e.g. Workshop Web of Science, Environmental Quiz, Fundraising, 2nd Prize...': 'VD: Workshop Web of Science, Giải mã môi trường, Gây quỹ Xuân yêu thương, Giải Nhì GDQP...',
                 'Share notes, resources, or ask TDTU students a question...': 'Chia sẻ kiến thức, tài liệu hoặc đặt câu hỏi cho sinh viên TDTU...',
                 'Write a comment...': 'Viết bình luận...',
                 'Task title...': 'Tên nhiệm vụ...',
@@ -2099,6 +2635,7 @@
             currentLang = currentLang === 'vi' ? 'en' : 'vi';
             const label = document.getElementById('lang-label');
             if (label) label.textContent = currentLang.toUpperCase();
+            renderDrl();
             translateAllTextNodes(currentLang === 'en');
             document.getElementById('header-page-title').textContent = I18N_MAP[AppState.activePage][currentLang];
             showToast(currentLang === 'en' ? 'Switched to English' : 'Đã chuyển sang Tiếng Việt', 'info');
@@ -2150,14 +2687,18 @@
                     </div>
                 </form>
             `);
-            renderPopover(document.getElementById('mp-year-pop'), {
-                id: 'mp-year-pop', options: ACADEMIC_YEARS, value: AppState.academicYear,
-                onSelect: (v) => { document.getElementById('mp-year').value = v; renderPopover(document.getElementById('mp-year-pop'), { id: 'mp-year-pop', options: ACADEMIC_YEARS, value: v, onSelect: (nv) => document.getElementById('mp-year').value = nv }); }
-            });
-            renderPopover(document.getElementById('mp-major-pop'), {
-                id: 'mp-major-pop', options: majorOptions, value: AppState.major,
-                onSelect: (v) => { document.getElementById('mp-major').value = v; renderPopover(document.getElementById('mp-major-pop'), { id: 'mp-major-pop', options: majorOptions, value: v, onSelect: (nv) => document.getElementById('mp-major').value = nv }); }
-            });
+            const bindProfilePopover = (elId, inputId, options, initialVal) => {
+                const el = document.getElementById(elId);
+                const hidden = document.getElementById(inputId);
+                if (!el || !hidden) return;
+                const render = (val) => renderPopover(el, {
+                    id: elId, options, value: val,
+                    onSelect: (v) => { hidden.value = v; render(v); }
+                });
+                render(initialVal);
+            };
+            bindProfilePopover('mp-year-pop', 'mp-year', ACADEMIC_YEARS, AppState.academicYear);
+            bindProfilePopover('mp-major-pop', 'mp-major', majorOptions, AppState.major);
         };
 
         window.saveProfileModal = async function(e) {
@@ -2283,51 +2824,6 @@
                 </div>`).join('');
         }
 
-        function renderDrl() {
-            const total = Math.min(100, AppState.data.drlActivities.reduce((s, a) => s + Number(a.points || 0), 0));
-            const acadEntry = AppState.data.drlActivities.find(a => a.id === 'drl_acad_sync');
-            const stats = AppState.calcSemesterGpa(AppState.filters.gpaSemester);
-            let rating = 'Trung bình';
-            if (total >= 90) rating = 'Xuất sắc';
-            else if (total >= 80) rating = 'Tốt';
-            else if (total >= 65) rating = 'Khá';
-
-            document.getElementById('drl-total-score').textContent = total;
-            document.getElementById('drl-rating').textContent = rating;
-            document.getElementById('drl-scholarship').textContent = (total >= 80 && stats.gpa4 >= 3.2) ? 'Đủ điều kiện xét!' : 'Cần ĐRL ≥ 80 & GPA ≥ 3.2';
-            document.getElementById('drl-academic-points').textContent = acadEntry ? acadEntry.points : 0;
-            document.getElementById('drl-synced-gpa').textContent = stats.gpa4.toFixed(2);
-
-            const filtered = AppState.data.drlActivities.filter(a => AppState.filters.drlCategory === 'all' || a.category === AppState.filters.drlCategory);
-            document.getElementById('drl-list').innerHTML = filtered.map(a => {
-                const cat = DRL_CATEGORIES.find(c => c.value === a.category) || DRL_CATEGORIES[0];
-                return `
-                    <div class="bg-white rounded-2xl p-4 shadow-soft border border-slate-100 flex items-start justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full" style="background:${cat.color}"></span>
-                                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">${escapeHTML(cat.label)}</span>
-                                ${a.synced ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Đồng bộ từ GPA</span>` : ''}
-                            </div>
-                            <h4 class="font-bold text-sm text-slate-800">${escapeHTML(a.title)}</h4>
-                            <p class="text-xs text-slate-500 mt-1">${escapeHTML(a.note || '')}</p>
-                        </div>
-                        <div class="flex flex-col items-end gap-2 shrink-0">
-                            <span class="px-3 py-1 rounded-xl bg-tdtu-50 text-tdtu-700 font-extrabold text-sm">+${a.points}đ</span>
-                            ${!a.synced ? `<button type="button" onclick="deleteDrlActivity('${safeArg(a.id)}')" class="text-[11px] font-semibold text-rose-500 hover:underline">Xóa</button>` : ''}
-                        </div>
-                    </div>`;
-            }).join('');
-        }
-
-        window.deleteDrlActivity = async function(id) {
-            AppState.data.drlActivities = AppState.data.drlActivities.filter(a => a.id !== id);
-            await AppState.saveYearData();
-            renderDrl();
-            renderUtilities();
-            showToast('Đã xóa hoạt động rèn luyện.', 'info');
-        };
-
         function renderGpa() {
             const sem = AppState.filters.gpaSemester;
             const stats = AppState.calcSemesterGpa(sem);
@@ -2411,18 +2907,27 @@
         window.handleForumImageUpload = function(e) {
             const file = e.target.files[0];
             if (!file) return;
-            if (!file.type.startsWith('image/') || file.size > 10 * 1024 * 1024) { e.target.value = ''; return showToast('Chỉ nhận ảnh dưới 10 MB.', 'error'); }
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) { e.target.value = ''; return showToast('Chỉ nhận ảnh JPG, PNG hoặc WEBP dưới 10 MB.', 'error'); }
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
                 img.onload = () => {
                     const canvas = document.createElement('canvas');
-                    const maxW = 820;
-                    const scale = Math.min(1, maxW / img.width);
-                    canvas.width = img.width * scale;
-                    canvas.height = img.height * scale;
-                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    AppState.pendingPostImage = canvas.toDataURL('image/jpeg', 0.72);
+                    const maxDim = 820;
+                    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const context = canvas.getContext('2d');
+                    if (!context) { e.target.value = ''; return showToast('Trình duyệt không hỗ trợ xử lý ảnh.', 'error'); }
+                    context.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    let compressed = canvas.toDataURL('image/jpeg', 0.68);
+                    let quality = 0.58;
+                    while (compressed.length > 780000 && quality >= 0.38) {
+                        compressed = canvas.toDataURL('image/jpeg', quality);
+                        quality -= 0.08;
+                    }
+                    if (compressed.length > 780000) { e.target.value = ''; return showToast('Ảnh vẫn quá lớn sau khi nén. Vui lòng chọn ảnh khác.', 'error'); }
+                    AppState.pendingPostImage = compressed;
                     document.getElementById('forum-image-preview').src = AppState.pendingPostImage;
                     document.getElementById('forum-image-preview-wrap').classList.remove('hidden');
                 };
@@ -2439,6 +2944,7 @@
         };
 
         window.submitForumPost = async function() {
+            if (AppState.isLocal()) return showToast('Chế độ Preview không kết nối máy chủ diễn đàn.', 'info');
             const text = document.getElementById('forum-post-text').value.trim();
             if (!text && !AppState.pendingPostImage) return showToast('Vui lòng nhập nội dung hoặc chọn ảnh.', 'error');
             const yearLabel = ACADEMIC_YEARS.find(y => y.value === AppState.academicYear)?.label || 'Năm 1';
@@ -2464,6 +2970,7 @@
         };
 
         window.togglePostLike = async function(postId) {
+            if (AppState.isLocal()) return showToast('Chế độ Preview không kết nối máy chủ diễn đàn.', 'info');
             const post = AppState.forumPosts.find(p => p.id === postId);
             if (!post) return;
             const uid = AppState.currentUser.uid;
@@ -2474,8 +2981,13 @@
         };
 
         window.sharePost = async function(postId) {
+            if (AppState.isLocal()) return showToast('Chế độ Preview không kết nối máy chủ diễn đàn.', 'info');
             const ref = doc(db, 'artifacts', appId, 'public', 'data', 'forum_posts', postId);
-            updateDoc(ref, { shares: increment(1) }).catch(() => {});
+            try {
+                await updateDoc(ref, { shares: increment(1) });
+            } catch (error) {
+                console.warn('Could not increment post share count:', error);
+            }
             const temp = document.createElement('input');
             temp.value = `${window.location.href.split('#')[0]}#post-${postId}`;
             document.body.appendChild(temp);
@@ -2487,6 +2999,7 @@
 
         window.submitComment = async function(e, postId) {
             e.preventDefault();
+            if (AppState.isLocal()) return showToast('Chế độ Preview không kết nối máy chủ diễn đàn.', 'info');
             const input = document.getElementById(`cmt-input-${postId}`);
             const text = input.value.trim();
             if (!text || !AppState.currentUser) return;
@@ -2506,6 +3019,7 @@
         };
 
         window.deleteForumPost = async function(postId) {
+            if (AppState.isLocal()) return showToast('Chế độ Preview không kết nối máy chủ diễn đàn.', 'info');
             try {
                 await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'forum_posts', postId));
                 if (AppState.currentUser?.isAdmin) logAdmin('delete_post', postId);
@@ -2641,14 +3155,17 @@
             const uid = fbUser.uid;
             AppState._pending = null; clearTimeout(AppState._st);
             try {
+                const tokenInfo = await fbUser.getIdTokenResult();
+                const authTime = Number(tokenInfo.claims?.auth_time || 0) * 1000;
+                if (!authTime || Date.now() - authTime > 5 * 60 * 1000) {
+                    closeModal();
+                    return showToast('Vì lý do bảo mật, hãy đăng xuất và đăng nhập lại ngay trước khi xóa tài khoản.', 'error');
+                }
                 for (const y of ACADEMIC_YEARS) {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'users', uid, 'years', y.value)).catch(() => {});
+                    await deleteDoc(doc(db, 'artifacts', appId, 'users', uid, 'years', y.value));
                 }
-                await deleteDoc(doc(db, 'artifacts', appId, 'users', uid, 'profile', 'info')).catch(() => {});
-                const myPosts = AppState.forumPosts.filter(p => p.authorUid === uid);
-                for (const p of myPosts) {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'forum_posts', p.id)).catch(() => {});
-                }
+                await deleteDoc(doc(db, 'artifacts', appId, 'users', uid, 'profile', 'info'));
+                await deleteAllUserPosts(uid);
                 await removeEmailEntry(uid);
                 await deleteUser(fbUser);
                 closeModal();
@@ -2663,28 +3180,49 @@
             }
         };
 
+        async function deleteAllUserPosts(uid) {
+            const q = query(collection(db, 'artifacts', appId, 'public', 'data', 'forum_posts'), where('authorUid', '==', uid));
+            const snap = await getDocs(q);
+            await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+        }
+
         window.clearUserData = async function(scope) {
             if (!AppState.currentUser) return;
             const uid = AppState.currentUser.uid;
             AppState._pending = null; clearTimeout(AppState._st);
             try {
-                if (scope === 'current') {
-                    await deleteDoc(AppState.getYearDocRef()).catch(() => {});
+                if (AppState.isLocal()) {
+                    if (scope === 'current') {
+                        localStorage.removeItem(AppState.localKey());
+                    } else {
+                        Object.keys(localStorage)
+                            .filter(k => k.startsWith('tdtu-local-' + uid))
+                            .forEach(k => localStorage.removeItem(k));
+                    }
                     AppState.yearCache = {};
+                    AppState._readOnly = false;
+                    AppState.data = createSeedYearData(AppState.academicYear);
+                    await AppState.saveYearData();
+                    closeModal();
+                    renderAll();
+                    showToast('Đã xóa dữ liệu cục bộ.', 'success');
+                    return;
+                }
+                if (scope === 'current') {
+                    await deleteDoc(AppState.getYearDocRef());
+                    AppState.yearCache = {};
+                    AppState._readOnly = false;
                     AppState.data = createSeedYearData(AppState.academicYear);
                     await AppState.saveYearData();
                     showToast('Đã xóa sạch dữ liệu của năm học hiện tại.', 'success');
                 } else {
                     for (const y of ACADEMIC_YEARS) {
                         const ref = doc(db, 'artifacts', appId, 'users', uid, 'years', y.value);
-                        await deleteDoc(ref).catch(() => {});
+                        await deleteDoc(ref);
                     }
-                    const myPosts = AppState.forumPosts.filter(p => p.authorUid === uid);
-                    for (const p of myPosts) {
-                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'forum_posts', p.id)).catch(() => {});
-                    }
-                    await removeEmailEntry(uid);
+                    await deleteAllUserPosts(uid);
                     AppState.yearCache = {};
+                    AppState._readOnly = false;
                     AppState.data = createSeedYearData(AppState.academicYear);
                     await AppState.saveYearData();
                     showToast('Đã xóa toàn bộ dữ liệu cũ trên tài khoản của bạn.', 'success');
@@ -2760,17 +3298,12 @@
         };
 
         function renderUtilities() {
-            const stats = AppState.calcSemesterGpa(AppState.filters.gpaSemester);
-            const drlTotal = Math.min(100, AppState.data.drlActivities.reduce((s, a) => s + Number(a.points || 0), 0));
-            document.getElementById('util-schol-gpa').textContent = stats.gpa4.toFixed(2);
-            document.getElementById('util-schol-drl').textContent = drlTotal;
-
-            let st = 'Chưa đủ điều kiện', desc = 'Cố gắng nâng GPA & ĐRL nhé!';
-            if (stats.gpa4 >= 3.6 && drlTotal >= 90) { st = 'Học bổng Xuất sắc'; desc = 'Mức dự kiến: Cao nhất theo quy chế'; }
-            else if (stats.gpa4 >= 3.2 && drlTotal >= 80) { st = 'Học bổng Giỏi'; desc = 'Đủ điều kiện xét học bổng loại Giỏi'; }
-            else if (stats.gpa4 >= 2.5 && drlTotal >= 65) { st = 'Học bổng Khá'; desc = 'Đủ điều kiện xét học bổng loại Khá'; }
-            document.getElementById('util-schol-status').textContent = st;
-            document.getElementById('util-schol-desc').textContent = desc;
+            const dc = computeDrl();
+            document.getElementById('util-schol-gpa').textContent = dc.hasGpa ? dc.gpa10.toFixed(2) + ' / 10' : '0.00';
+            document.getElementById('util-schol-drl').textContent = dc.total;
+            const sch = drlScholarship(dc.gpa10, dc.total);
+            document.getElementById('util-schol-status').textContent = sch.status;
+            document.getElementById('util-schol-desc').textContent = sch.desc;
 
             const tasks = (AppState.data.tasks || []).filter(t => {
                 if (AppState.filters.taskFilter === 'pending') return !t.done;
@@ -2880,28 +3413,7 @@
                 overlay.classList.remove('flex');
             }
         };
-        window.updateCourseScore = async function(code, field, val) {
-            const c = AppState.data.courses.find(x => x.code === code);
-            if (!c) return;
-            const num = val === '' ? null : Math.max(0, Math.min(10, parseFloat(val)));
-            if (field === 'qt') {
-                if (!c.qtList || c.qtList.length === 0) c.qtList = [{ name: 'QT1', weight: 20, score: num }];
-                else c.qtList[0].score = num;
-            } else if (field === 'gk') c.gk = num;
-            else if (field === 'ck') c.ck = num;
-
-            const g = AppState.calcCourseGrade(c);
-            if (g.score10 !== null) c.status = g.passed ? 'completed' : 'retake';
-            await AppState.syncGpaToDrl(false);
-            AppState.scheduleSaveYearData();
-            renderRoadmap();
-            renderDrl();
-            renderGpa();
-            renderUtilities();
-            if (currentLang === 'en') translateAllTextNodes(true, document.getElementById(`page-${AppState.activePage}`));
-        };
-
-        document.getElementById('modal-overlay').addEventListener('click', (e) => {
+                document.getElementById('modal-overlay').addEventListener('click', (e) => {
             if (e.target.id === 'modal-overlay') window.closeModal();
         });
 
@@ -2915,7 +3427,7 @@
                 </div>
                 <form onsubmit="saveCourseModal(event, ${existing ? `'${safeArg(existing.code)}'` : 'null'})" class="space-y-3">
                     <div class="grid grid-cols-2 gap-3">
-                        <input id="mc-code" type="text" required placeholder="Mã môn" value="${escapeHTML(c.code)}" ${existing ? 'readonly' : ''} class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
+                        <input id="mc-code" type="text" required placeholder="Mã môn (VD: 501042)" value="${escapeHTML(c.code)}" ${existing ? 'readonly' : ''} class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
                         <input id="mc-credits" type="number" min="1" max="10" required value="${c.credits}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
                     </div>
                     <input id="mc-name" type="text" required placeholder="Tên môn học" value="${escapeHTML(c.name)}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
@@ -2924,16 +3436,27 @@
                         <div class="relative custom-popover" id="mc-status-pop"></div>
                         <input type="hidden" id="mc-status" value="${escapeHTML(c.status)}">
                     </div>
+                    <div>
+                        <div class="relative custom-popover" id="mc-track-pop"></div>
+                        <input type="hidden" id="mc-track" value="${escapeHTML(c.track || 'core')}">
+                    </div>
                     <div class="flex gap-2 pt-2">
                         <button type="submit" class="flex-1 py-2.5 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white font-semibold text-sm">Lưu môn học</button>
                         ${existing ? `<button type="button" onclick="deleteCourse('${safeArg(existing.code)}')" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-sm">Xóa</button>` : ''}
                     </div>
                 </form>
             `);
-            renderPopover(document.getElementById('mc-status-pop'), {
-                id: 'mc-status-pop', options: STATUS_OPTIONS.filter(s => s.value !== 'all'), value: c.status,
-                onSelect: (v) => { document.getElementById('mc-status').value = v; renderPopover(document.getElementById('mc-status-pop'), { id: 'mc-status-pop', options: STATUS_OPTIONS.filter(s => s.value !== 'all'), value: v, onSelect: (nv) => document.getElementById('mc-status').value = nv }); }
-            });
+            const bindCoursePop = (elId, inputId, opts, val) => {
+                const el = document.getElementById(elId);
+                const hidden = document.getElementById(inputId);
+                const render = (v) => renderPopover(el, {
+                    id: elId, options: opts, value: v,
+                    onSelect: (nv) => { hidden.value = nv; render(nv); }
+                });
+                render(val);
+            };
+            bindCoursePop('mc-status-pop', 'mc-status', STATUS_OPTIONS.filter(s => s.value !== 'all'), c.status);
+            bindCoursePop('mc-track-pop', 'mc-track', TRACK_OPTIONS.filter(t => t.value !== 'all'), c.track || 'core');
         };
 
         window.openGpaAddModal = () => window.openCourseModal(null);
@@ -2947,11 +3470,12 @@
             const credits = Math.max(1, Math.min(10, Math.round(Number(document.getElementById('mc-credits').value)) || 3));
             const semester = ['1', '2', '3'].includes(String(document.getElementById('mc-sem').value)) ? String(document.getElementById('mc-sem').value) : '1';
             const status = document.getElementById('mc-status').value || 'not_started';
+            const track = document.getElementById('mc-track')?.value || 'core';
             if (oldCode) {
                 const c = AppState.data.courses.find(x => x.code === oldCode);
-                if (c) Object.assign(c, { name, credits, semester, status });
+                if (c) Object.assign(c, { name, credits, semester, status, track });
             } else {
-                AppState.data.courses.push({ code, name, credits, semester, track: 'core', status, qtList: [{ name: 'QT1', weight: 20, score: null }], gk: null, gkWeight: 30, ck: null, ckWeight: 50 });
+                AppState.data.courses.push({ code, name, credits, semester, track, status, qtList: [{ name: 'QT1', weight: 20, score: null }], gk: null, gkWeight: 30, ck: null, ckWeight: 50 });
             }
             await AppState.syncGpaToDrl(true);
             window.closeModal();
@@ -2967,46 +3491,358 @@
             showToast('Đã xóa môn học.', 'info');
         };
 
-        window.openDrlModal = function() {
-            openModal(`
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-extrabold text-slate-800">Thêm hoạt động ĐRL</h3>
-                    <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
-                </div>
-                <form onsubmit="saveDrlModal(event)" class="space-y-3">
-                    <input id="md-title" type="text" required placeholder="Tên hoạt động" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="relative custom-popover" id="md-cat-pop"></div>
-                        <input type="hidden" id="md-cat" value="volunteer">
-                        <input id="md-pts" type="number" min="1" max="25" required value="5" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
-                    </div>
-                    <input id="md-note" type="text" placeholder="Ghi chú" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-tdtu-500">
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-tdtu-600 hover:bg-tdtu-700 text-white font-semibold text-sm">Lưu hoạt động</button>
-                </form>
-            `);
-            renderPopover(document.getElementById('md-cat-pop'), {
-                id: 'md-cat-pop', options: DRL_CATEGORIES, value: 'volunteer',
-                onSelect: (v) => { document.getElementById('md-cat').value = v; renderPopover(document.getElementById('md-cat-pop'), { id: 'md-cat-pop', options: DRL_CATEGORIES, value: v, onSelect: (nv) => document.getElementById('md-cat').value = nv }); }
-            });
+/* =====================================================================
+         * ĐIỂM RÈN LUYỆN (ĐRL): tính năng đồng bộ với trang drl độc lập
+         * ===================================================================== */
+        const $id = (id) => document.getElementById(id);
+        const I = (p, c = 'w-4 h-4') => `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+        const ICONS = {
+            cap: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+            flag: '<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 8 2a6 6 0 0 0 4-1v12a6 6 0 0 1-4 1c-3 0-5-2-8-2a6 6 0 0 0-4 1"/>',
+            heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+            trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+            check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+            chev: '<path d="m6 9 6 6 6-6"/>',
+            xcircle: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
+            trash: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+            qr: '<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/>',
+            globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+            bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+            undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
+            sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/>',
+            award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+            info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+            shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+            alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+            file: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15h6"/>',
+            building: '<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>',
+            plus: '<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>'
         };
+        document.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = I(ICONS[el.dataset.ico] || '', el.dataset.cls || 'w-4 h-4'); });
 
-        window.saveDrlModal = async function(e) {
+        const DRL_CAT = {
+            II: { label: 'Mục II: Học tập & Chuyên môn', sub: 'Workshop, Hội thảo, NCKH, Học thuật', ico: 'cap', chip: 'bg-tdtu-100 text-tdtu-700', check: 'text-tdtu-600', active: 'border-tdtu-500 bg-tdtu-50 ring-1 ring-tdtu-500/30' },
+            IV: { label: 'Mục IV: Chính trị, Văn hóa, Phong trào', sub: 'SHCD, Văn nghệ, Thể thao, Truyền thông', ico: 'flag', chip: 'bg-indigo-100 text-indigo-700', check: 'text-indigo-600', active: 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-500/30' },
+            V: { label: 'Mục V: Cộng đồng, Xã hội, Tình nguyện', sub: 'Hiến máu, Gây quỹ, Hỗ trợ Lễ tốt nghiệp', ico: 'heart', chip: 'bg-emerald-100 text-emerald-700', check: 'text-emerald-600', active: 'border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500/30' },
+            VII: { label: 'Mục VII: Điểm thưởng / Giải thưởng', sub: 'Giấy khen, Huy chương, Giải cấp Khoa/Trường', ico: 'trophy', chip: 'bg-amber-100 text-amber-700', check: 'text-amber-600', active: 'border-amber-500 bg-amber-50 ring-1 ring-amber-500/30' }
+        };
+        const DRL_COMPLIANCE = [
+            { v: 20, t: 'Không vi phạm nội quy, quy chế', s: 'Mức tối đa • Gương mẫu chấp hành', ico: 'shield', chip: 'bg-emerald-100 text-emerald-700', badge: 'bg-emerald-600 text-white', check: 'text-emerald-600', active: 'border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500/30', label: 'Không vi phạm nội quy, quy chế (+20đ)' },
+            { v: 15, t: 'Chấp hành khá, có thiếu sót nhỏ', s: 'Có nhắc nhở nhẹ cấp Lớp / Khoa', ico: 'award', chip: 'bg-tdtu-100 text-tdtu-700', badge: 'bg-tdtu-600 text-white', check: 'text-tdtu-600', active: 'border-tdtu-500 bg-tdtu-50 ring-1 ring-tdtu-500/30', label: 'Chấp hành khá, có thiếu sót nhỏ (+15đ)' },
+            { v: 10, t: 'Bị nhắc nhở / Khiển trách cấp Trường', s: 'Có văn bản nhắc nhở của Nhà trường', ico: 'building', chip: 'bg-amber-100 text-amber-700', badge: 'bg-amber-500 text-white', check: 'text-amber-600', active: 'border-amber-500 bg-amber-50 ring-1 ring-amber-500/30', label: 'Bị nhắc nhở / Khiển trách cấp Trường (+10đ)' },
+            { v: 5, t: 'Vi phạm mức độ nhắc nhở nhiều lần', s: 'Tái phạm quy chế học vụ / nội quy', ico: 'file', chip: 'bg-orange-100 text-orange-700', badge: 'bg-orange-500 text-white', check: 'text-orange-600', active: 'border-orange-500 bg-orange-50 ring-1 ring-orange-500/30', label: 'Vi phạm mức độ nhắc nhở nhiều lần (+5đ)' },
+            { v: 0, t: 'Chưa đánh giá / Bị kỷ luật từ Cảnh cáo trở lên', s: 'Mức mặc định ban đầu hoặc bị kỷ luật', ico: 'alert', chip: 'bg-rose-100 text-rose-600', badge: 'bg-rose-600 text-white', check: 'text-rose-600', active: 'border-rose-500 bg-rose-50 ring-1 ring-rose-500/30', label: 'Chưa đánh giá / Bị kỷ luật từ Cảnh cáo trở lên (0đ)' }
+        ];
+        $id('drl-cat-menu').innerHTML = Object.entries(DRL_CAT).map(([k, m]) => `
+            <button type="button" onclick="drlSelectCat('${k}', true)" data-cat="${k}" class="drl-cat-card w-full text-left flex items-center justify-between gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">
+                <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-lg ${m.chip} flex items-center justify-center shrink-0">${I(ICONS[m.ico], 'w-4 h-4')}</span>
+                    <span class="min-w-0"><span class="block text-xs font-bold text-slate-800 truncate">${m.label.replace('&', '&amp;')}</span><span class="block text-[10px] text-slate-500 truncate">${m.sub}</span></span>
+                </span>
+                <span class="flex items-center gap-1.5 shrink-0"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${m.chip}">20đ</span><span class="drl-cat-check hidden ${m.check}">${I(ICONS.check, 'w-4 h-4')}</span></span>
+            </button>`).join('');
+        $id('drl-comp-menu').innerHTML = DRL_COMPLIANCE.map(o => `
+            <button type="button" onclick="drlSelectCompliance(${o.v})" data-val="${o.v}" class="drl-comp-card w-full text-left flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">
+                <span class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-lg ${o.chip} flex items-center justify-center shrink-0">${I(ICONS[o.ico], 'w-5 h-5')}</span>
+                    <span class="min-w-0"><span class="block text-xs sm:text-sm font-bold text-slate-800 truncate">${o.t}</span><span class="block text-[11px] text-slate-500">${o.s}</span></span>
+                </span>
+                <span class="flex items-center gap-2 shrink-0"><span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${o.badge}">${o.v ? '+' + o.v : 0}đ</span><span class="drl-comp-check hidden ${o.check}">${I(ICONS.check, 'w-5 h-5')}</span></span>
+            </button>`).join('');
+
+        function normVi(str) { return String(str).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim(); }
+
+        function classifyActivity(rawName) {
+            const name = String(rawName).toLowerCase().trim();
+            const ascii = normVi(rawName);
+            if (!name) return { category: 'II', points: 3, isCheckIn: true, matched: false, reason: 'Đang chờ nhập tên hoạt động...' };
+
+            if (/(giải\s*(nhất|nhì|ba|khuyến khích|kk)|huy chương|giấy khen|bằng khen|nhặt được của rơi|người tốt việc tốt|khen thưởng)/i.test(name) ||
+                /(giai\s*(nhat|nhi|ba|khuyen khich|kk)\b|huy chuong|giay khen|bang khen|nhat duoc cua roi|nguoi tot viec tot|khen thuong)/i.test(ascii)) {
+                const uni = /(cap truong|thanh pho|quoc gia)/i.test(ascii);
+                return { category: 'VII', points: uni ? 9 : 6, isCheckIn: false, matched: true, reason: `Nhận diện thành tích/giải thưởng → Mục VII: Điểm thưởng (${uni ? '+9đ cấp Trường' : '+6đ cấp Khoa/Trung tâm'})` };
+            }
+            const isQuiz = /(trac nghiem|google form|quiz|thi online|thi truc tuyen)/i.test(ascii);
+            const isSocial = /(like\s*(va|&|-|\/)?\s*share|live\s*(va|&|-|\/)?\s*share|thich\s*(va|&|-|\/)?\s*chia\s*se|chia\s*se\s*bai|thich\s*bai|tuong\s*tac\s*bai|lan\s*toa\s*bai|repost|story|doi\s*avatar|khung\s*anh|frame|(^|\s)(like|live|share)(\s|$))/i.test(ascii);
+            if (isSocial && !isQuiz) return { category: 'IV', points: 3, isCheckIn: false, matched: true, reason: 'Nhận diện tương tác truyền thông online (Like/Live/Share bài) → Mục IV (+3đ/bài, không check-in)' };
+            if (/hien mau/i.test(ascii)) return { category: 'V', points: 7, isCheckIn: true, matched: true, reason: 'Nhận diện Hiến máu nhân đạo → Mục V (+7đ, có check-in)' };
+            if (/(gay quy|quyen gop|ung ho|tet dong day|trao gui yeu thuong|xuan yeu thuong|mua vat pham|combo)/i.test(ascii)) return { category: 'V', points: 3, isCheckIn: false, matched: true, reason: 'Nhận diện quyên góp/gây quỹ → Mục V (+3đ, không check-in)' };
+            if (/(le tot nghiep|ho tro|tinh nguyen|mua he xanh|xuan tinh nguyen|tiep suc mua thi|chu nhat xanh|cong dong|xa hoi)/i.test(ascii)) {
+                const pts = /(le tot nghiep|chien dich|mua he xanh)/i.test(ascii) ? 10 : 5;
+                return { category: 'V', points: pts, isCheckIn: true, matched: true, reason: `Nhận diện hoạt động tình nguyện/hỗ trợ → Mục V (+${pts}đ, có check-in)` };
+            }
+            if (/(dien gia|public speaker)/i.test(ascii)) return { category: 'II', points: 5, isCheckIn: true, matched: true, reason: 'Nhận diện từ khóa "Diễn giả" → Mục II (+5đ, có check-in)' };
+            if (isQuiz || /(giai ma|truc tuyen|online)/i.test(ascii)) return { category: 'II', points: 3, isCheckIn: false, matched: true, reason: 'Nhận diện hoạt động học thuật trực tuyến → Mục II (+3đ, không check-in)' };
+            if (/hội thao\b/.test(name)) return { category: 'IV', points: 4, isCheckIn: true, matched: true, reason: 'Nhận diện hoạt động phong trào/chính trị/văn hóa → Mục IV (+4đ, có check-in)' };
+            if (/(workshop|hoi thao|toa dam|trien lam|nghien cuu khoa hoc|nckh|web of science|hoc thuat|lap trinh|olympic|hackathon|chuyen de hoc tap|seminar)/i.test(ascii)) return { category: 'II', points: 3, isCheckIn: true, matched: true, reason: 'Nhận diện sự kiện học thuật/NCKH → Mục II (+3đ, có check-in)' };
+            if (/(sinh hoat cong dan|chao don tan|van nghe|the thao|co vu|chinh tri|\bdoan\b|\bhoi\b|dai hoi|cau lac bo|\bclb\b|ngay hoi|tu hao khoa|kien tao tuong lai|ket noi dam me)/i.test(ascii)) return { category: 'IV', points: 4, isCheckIn: true, matched: true, reason: 'Nhận diện hoạt động phong trào/chính trị/văn hóa → Mục IV (+4đ, có check-in)' };
+            return { category: 'II', points: 3, isCheckIn: true, matched: false, reason: 'Chưa khớp từ khóa đặc thù — đề xuất mặc định Mục II' };
+        }
+
+        /* ---- Tính điểm ---- */
+        function drlGpa10() {
+            const d = AppState.data.drl;
+            if (d && d.gpaManual) { const v = parseFloat(d.gpa); return Number.isFinite(v) ? Math.max(0, Math.min(10, v)) : 0; }
+            const st = AppState.calcSemesterGpa(AppState.filters.gpaSemester);
+            return st.credits > 0 ? st.gpa10 : 0;
+        }
+        function drlGpaPoints(gpa10) {
+            if (!(gpa10 > 0)) return { points: 0, label: 'Chưa có GPA (+0đ vào Mục II)' };
+            const rules = [...activeDrlRules].sort((a, b) => Number(b.minGpa) - Number(a.minGpa));
+            const r = rules.find(x => gpa10 >= Number(x.minGpa));
+            if (!r || Number(r.points) <= 0) return { points: 0, label: `${r ? r.label : 'Chưa đạt mức tối thiểu'} (+0đ vào Mục II)` };
+            return { points: Number(r.points), label: `${r.label} (≥ ${Number(r.minGpa).toFixed(2)}) → Tự động +${Number(r.points)}đ Mục II` };
+        }
+        function computeDrl() {
+            if (!AppState.data.drl) AppState.data.drl = normalizeDrl(null);
+            const d = AppState.data.drl;
+            const gpa10 = drlGpa10(), gi = drlGpaPoints(gpa10);
+            const sum = (cat) => d.activities.filter(a => a.category === cat).reduce((t, a) => t + a.points, 0);
+            const actII = sum('II'), rawII = gi.points + actII, finalII = Math.min(20, rawII);
+            const finalIII = Math.min(20, Math.max(0, d.compliance));
+            const rawIV = sum('IV'), finalIV = Math.min(20, rawIV);
+            const rawV = sum('V'), finalV = Math.min(20, rawV);
+            const checkIn = d.activities.filter(a => a.isCheckIn).length;
+            const ciPts = checkIn >= 10 ? 10 : (checkIn >= 7 ? 8 : 0);
+            const finalVI = Math.min(15, ciPts + (d.isClassLeader ? 5 : 0));
+            const rawVII = sum('VII'), finalVII = Math.min(20, rawVII);
+            const total = Math.min(100, finalII + finalIII + finalIV + finalV + finalVI + finalVII);
+            return { gpa10, hasGpa: gpa10 > 0, gi, actII, rawII, finalII, finalIII, rawIV, finalIV, rawV, finalV, checkIn, ciPts, finalVI, rawVII, finalVII, total };
+        }
+        function drlScholarship(gpa, drl) {
+            if (!gpa || gpa < 7.0 || drl < 65) return { status: 'Chưa đủ điều kiện', desc: 'Cố gắng nâng GPA & ĐRL nhé!', pill: 'Chưa đủ điều kiện', cls: 'bg-rose-50 text-rose-700 border border-rose-200' };
+            if (gpa >= 9.0 && drl >= 90) return { status: 'Học bổng Xuất sắc', desc: 'Mức dự kiến: Cao nhất theo quy chế', pill: 'HB Xuất sắc', cls: 'bg-amber-100 text-amber-800 border border-amber-300' };
+            if (gpa >= 8.0 && drl >= 80) return { status: 'Học bổng Giỏi', desc: 'Đủ điều kiện xét học bổng loại Giỏi', pill: 'HB Loại Giỏi', cls: 'bg-emerald-100 text-emerald-700 border border-emerald-300' };
+            return { status: 'Học bổng Khá', desc: 'Đủ điều kiện xét học bổng loại Khá', pill: 'HB Loại Khá', cls: 'bg-sky-50 text-tdtu-700 border border-tdtu-200' };
+        }
+
+        /* ---- Hiển thị ---- */
+        function syncDrlCompliance(val) {
+            const o = DRL_COMPLIANCE.find(x => x.v === val) || DRL_COMPLIANCE[DRL_COMPLIANCE.length - 1];
+            $id('drl-comp-label').textContent = o.label;
+            document.querySelectorAll('.drl-comp-card').forEach(card => {
+                const sel = Number(card.dataset.val) === o.v;
+                card.className = 'drl-comp-card w-full text-left flex items-center justify-between gap-3 p-3 rounded-xl border transition ' + (sel ? o.active : 'border-slate-200 bg-white hover:bg-slate-50');
+                card.querySelector('.drl-comp-check').classList.toggle('hidden', !sel);
+            });
+        }
+        function renderDrl() {
+            if (!AppState.data.drl) AppState.data.drl = normalizeDrl(null);
+            const d = AppState.data.drl, c = computeDrl();
+            const set = (id, v) => { const el = $id(id); if (el) el.textContent = v; };
+            const gIn = $id('drl-gpa-input');
+            if (gIn && document.activeElement !== gIn) gIn.value = d.gpaManual ? d.gpa : (c.hasGpa ? c.gpa10.toFixed(2) : '');
+            set('drl-gpa-tier-label', c.gi.label);
+            set('drl-gpa-src', d.gpaManual ? 'Đang dùng GPA nhập thủ công' : `Tự động lấy từ trang GPA (Học kỳ ${AppState.filters.gpaSemester})`);
+            const gb = $id('drl-gpa-badge');
+            gb.textContent = `+${c.gi.points} điểm`;
+            gb.className = (c.gi.points > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-700') + ' text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap';
+            $id('drl-gpa-auto-line').innerHTML = I(ICONS.bolt, 'w-3.5 h-3.5') + `<span>Điểm tự động từ GPA: +${c.gi.points}đ</span>`;
+            set('drl-gpa-breakdown', `Hoạt động học thuật: +${c.actII}đ • Tổng Mục II: ${c.finalII}/20đ`);
+            set('drl-badge-II', `${c.finalII} / 20 đ`); set('drl-raw-II', c.rawII > 20 ? `(Tích lũy ${c.rawII}đ, chốt trần 20đ)` : '');
+            set('drl-badge-III', `${c.finalIII} / 20 đ`);
+            set('drl-badge-IV', `${c.finalIV} / 20 đ`); set('drl-raw-IV', c.rawIV > 20 ? `(Tích lũy ${c.rawIV}đ, chốt trần 20đ)` : '');
+            set('drl-badge-V', `${c.finalV} / 20 đ`); set('drl-raw-V', c.rawV > 20 ? `(Tích lũy ${c.rawV}đ, chốt trần 20đ)` : '');
+            set('drl-badge-VII', `${c.finalVII} / 20 đ`); set('drl-raw-VII', c.rawVII > 20 ? `(Tích lũy ${c.rawVII}đ, chốt trần 20đ)` : '');
+            set('drl-badge-VI', `${c.finalVI} / 15 đ`);
+            set('drl-checkin-count', `${c.checkIn} buổi`);
+            let tier = 'Chưa đạt mốc 7 buổi (0đ)', tcls = 'font-bold text-slate-500';
+            if (c.checkIn >= 10) { tier = 'Đạt mốc ≥ 10 buổi (+10đ tối đa)'; tcls = 'font-bold text-emerald-600'; }
+            else if (c.checkIn >= 7) { tier = `Đạt mốc 7–9 buổi (+8đ • còn ${10 - c.checkIn} buổi lên 10đ)`; tcls = 'font-bold text-indigo-600'; }
+            else if (c.checkIn > 0) tier = `Còn thiếu ${7 - c.checkIn} buổi nữa để mở khóa +8đ`;
+            const te = $id('drl-checkin-tier'); te.textContent = tier; te.className = tcls;
+            $id('drl-checkin-bar').style.width = `${Math.min(100, (c.checkIn / 10) * 100)}%`;
+            $id('drl-is-leader').checked = d.isClassLeader;
+            syncDrlCompliance(d.compliance);
+            drlSyncMode();
+
+            set('drl-total', c.total);
+            set('drl-year-label', ACADEMIC_YEARS.find(y => y.value === AppState.academicYear)?.label || 'Năm 1');
+            set('drl-sum-II', `${c.finalII} đ`); set('drl-sum-III', `${c.finalIII} đ`); set('drl-sum-IV', `${c.finalIV} đ`); set('drl-sum-V', `${c.finalV} đ`);
+            set('drl-sum-ci', c.checkIn); set('drl-sum-VI', `+${c.finalVI} đ`); set('drl-sum-VII', `+${c.finalVII} đ`);
+            const rank = $id('drl-rank'), bar = $id('drl-total-bar');
+            bar.style.width = `${c.total}%`;
+            const rk = (txt, rcls, bcls) => { rank.textContent = txt; rank.className = 'inline-block px-3.5 py-1.5 rounded-xl text-sm font-extrabold shadow-sm ' + rcls; bar.className = 'h-full rounded-full transition-all duration-300 ' + bcls; };
+            if (c.total >= 90) rk('XUẤT SẮC', 'bg-amber-400 text-slate-950', 'bg-amber-400');
+            else if (c.total >= 80) rk('LOẠI TỐT', 'bg-emerald-400 text-slate-950', 'bg-emerald-400');
+            else if (c.total >= 65) rk('LOẠI KHÁ', 'bg-sky-300 text-slate-950', 'bg-sky-300');
+            else if (c.total >= 50) rk('TRUNG BÌNH', 'bg-orange-300 text-slate-950', 'bg-orange-300');
+            else rk(c.total === 0 ? 'CHƯA ĐẠT (0Đ)' : 'YẾU / KÉM', 'bg-rose-500 text-white', 'bg-rose-400');
+
+            const tips = [];
+            if (c.total === 0 && d.activities.length === 0 && !c.hasGpa) tips.push('Bảng tính đang ở mức <strong>0 điểm</strong>. Hãy nhập <strong>GPA</strong>, chọn mức <strong>Mục III</strong> và thêm hoạt động đã tham gia.');
+            else {
+                if (c.finalIII === 0) tips.push('Mục III đang là <strong>0đ</strong> — nếu không vi phạm nội quy, hãy chọn <strong>+20đ</strong> để cộng ngay vào tổng điểm.');
+                if (c.total < 80) tips.push(`Bạn đang có <strong>${c.total} điểm</strong>, còn thiếu <strong>${80 - c.total} điểm</strong> để chạm mốc <strong>80đ (Loại Tốt)</strong>.`);
+                else if (c.total < 90) tips.push(`Đã đạt chuẩn <strong>Loại Tốt (${c.total}đ)</strong>! Thêm <strong>${90 - c.total} điểm</strong> nữa sẽ chạm mốc <strong>90đ (Xuất sắc)</strong>.`);
+                else tips.push(`Chúc mừng! Bạn đã đạt ngưỡng <strong>Xuất sắc (${c.total}đ)</strong>.`);
+            }
+            $id('drl-advice').innerHTML = I(ICONS.info, 'w-3.5 h-3.5 inline -mt-0.5 mr-1 text-tdtu-600') + tips.join(' ');
+            const sch = drlScholarship(c.gpa10, c.total), pill = $id('drl-schol-pill');
+            pill.textContent = sch.pill; pill.className = 'shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-xl ' + sch.cls;
+
+            ['II', 'IV', 'V', 'VII'].forEach(cat => {
+                const box = $id(`drl-list-${cat}`);
+                if (!box) return;
+                const items = d.activities.filter(a => a.category === cat);
+                box.innerHTML = items.length === 0
+                    ? '<div class="py-5 text-center text-xs text-slate-400 italic">Chưa có hoạt động nào trong mục này (0 điểm).</div>'
+                    : items.map(a => `
+                        <div class="py-3 flex items-center justify-between gap-3 hover:bg-slate-50 px-2 rounded-xl transition">
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-semibold text-slate-800 truncate" title="${escapeHTML(a.name)}">${escapeHTML(a.name)}</p>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                    <span class="inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold bg-tdtu-50 text-tdtu-700 border border-tdtu-200/70">+${a.points} điểm</span>
+                                    <button type="button" onclick="drlToggleCheckIn('${safeArg(a.id)}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold transition ${a.isCheckIn ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-slate-100 text-slate-500 border border-slate-200'}">${I(a.isCheckIn ? ICONS.qr : ICONS.globe, 'w-3 h-3')}<span>${a.isCheckIn ? 'Check-in trực tiếp (Mục VI)' : 'Online / Không check-in'}</span></button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="drlDelete('${safeArg(a.id)}')" aria-label="Xóa hoạt động" class="text-slate-400 hover:text-rose-600 p-2 rounded-lg hover:bg-rose-50 transition shrink-0">${I(ICONS.trash, 'w-3.5 h-3.5')}</button>
+                        </div>`).join('');
+            });
+        }
+        function drlRefresh() {
+            renderDrl(); renderUtilities();
+            if (currentLang === 'en') translateAllTextNodes(true, $id('page-drl'));
+        }
+
+        /* ---- Biểu mẫu nhận diện tự động ---- */
+        let drlOv = { category: false, points: false, checkin: false };
+        function drlSyncMode() {
+            const any = drlOv.category || drlOv.points || drlOv.checkin;
+            const pill = $id('drl-mode-pill'), btn = $id('drl-btn-reauto');
+            pill.textContent = any ? 'Đã chọn thủ công' : 'Tự động nhận diện';
+            pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border ' + (any ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-tdtu-100 text-tdtu-700 border-tdtu-200');
+            btn.classList.toggle('hidden', !any); btn.classList.toggle('inline-flex', any);
+        }
+        window.drlManual = (f) => { drlOv[f] = true; drlSyncMode(); };
+        window.drlAnalyze = function(val, force = false) {
+            const text = String(val ?? '');
+            $id('drl-btn-clear').classList.toggle('hidden', !text.trim());
+            if (!text.trim()) drlOv = { category: false, points: false, checkin: false };
+            const r = classifyActivity(text);
+            if (!drlOv.category || force) window.drlSelectCat(r.category, false);
+            if (!drlOv.points || force) $id('drl-act-points').value = r.points;
+            if (!drlOv.checkin || force) $id('drl-act-checkin').checked = r.isCheckIn;
+            $id('drl-reason').textContent = r.reason;
+            drlSyncMode();
+        };
+        window.drlForceAuto = () => { drlOv = { category: false, points: false, checkin: false }; window.drlAnalyze($id('drl-act-name').value, true); };
+        window.drlResetForm = function() { drlOv = { category: false, points: false, checkin: false }; const el = $id('drl-act-name'); if (el) { el.value = ''; window.drlAnalyze('', true); } };
+        window.drlClearName = function() { window.drlResetForm(); $id('drl-act-name').focus(); };
+        window.drlQuick = function(text) { drlOv = { category: false, points: false, checkin: false }; const el = $id('drl-act-name'); el.value = text; window.drlAnalyze(text, true); el.focus(); };
+        window.drlSelectCat = function(cat, isManual = true) {
+            const m = DRL_CAT[cat] || DRL_CAT.II;
+            $id('drl-act-category').value = cat in DRL_CAT ? cat : 'II';
+            $id('drl-cat-label').textContent = m.label;
+            const ic = $id('drl-cat-icon'); ic.className = `w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${m.chip}`; ic.innerHTML = I(ICONS[m.ico], 'w-3 h-3');
+            document.querySelectorAll('.drl-cat-card').forEach(card => {
+                const sel = card.dataset.cat === cat;
+                card.className = 'drl-cat-card w-full text-left flex items-center justify-between gap-2.5 p-2.5 rounded-xl border transition ' + (sel ? m.active : 'border-slate-200 bg-white hover:bg-slate-50');
+                card.querySelector('.drl-cat-check').classList.toggle('hidden', !sel);
+            });
+            if (isManual) { $id('drl-cat-menu').classList.add('hidden'); $id('drl-cat-chev').classList.remove('rotate-180'); window.drlManual('category'); }
+        };
+        window.drlToggleCat = function(e) { if (e) e.stopPropagation(); const m = $id('drl-cat-menu'); const open = m.classList.contains('hidden'); m.classList.toggle('hidden', !open); $id('drl-cat-chev').classList.toggle('rotate-180', open); };
+        window.drlToggleCompliance = function(e) { if (e) e.stopPropagation(); const m = $id('drl-comp-menu'); const open = m.classList.contains('hidden'); m.classList.toggle('hidden', !open); $id('drl-comp-chev').classList.toggle('rotate-180', open); };
+        document.addEventListener('click', (e) => {
+            [['drl-cat-wrap', 'drl-cat-menu', 'drl-cat-chev'], ['drl-comp-wrap', 'drl-comp-menu', 'drl-comp-chev']].forEach(([w, m, c]) => {
+                const W = $id(w), M = $id(m);
+                if (W && M && !W.contains(e.target)) { M.classList.add('hidden'); $id(c)?.classList.remove('rotate-180'); }
+            });
+        });
+
+        /* ---- Thao tác dữ liệu ---- */
+        window.drlAdd = function(e) {
             e.preventDefault();
-            AppState.data.drlActivities.push({
-                id: 'drl_' + Date.now(),
-                title: document.getElementById('md-title').value.trim(),
-                category: document.getElementById('md-cat').value,
-                points: Number(document.getElementById('md-pts').value) || 0,
-                note: document.getElementById('md-note').value.trim(),
-                synced: false
-            });
-            await AppState.saveYearData();
-            window.closeModal();
-            renderAll();
-            showToast('Đã thêm hoạt động rèn luyện!', 'success');
+            const d = AppState.data.drl;
+            const name = $id('drl-act-name').value.trim().slice(0, 200);
+            if (!name) return;
+            if (d.activities.length >= 300) return showToast('Đã đạt giới hạn 300 hoạt động.', 'error');
+            const category = $id('drl-act-category').value in DRL_CAT ? $id('drl-act-category').value : 'II';
+            const points = Math.max(1, Math.min(20, parseInt($id('drl-act-points').value) || 1));
+            d.activities.unshift({ id: 'act_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name, category, points, isCheckIn: $id('drl-act-checkin').checked });
+            AppState.saveYearData(); drlRefresh(); window.drlResetForm();
+            showToast(`Đã thêm "${name}" (+${points}đ vào Mục ${category})`, 'success');
         };
+        window.drlDelete = function(id) {
+            const d = AppState.data.drl, t = d.activities.find(a => a.id === id);
+            d.activities = d.activities.filter(a => a.id !== id);
+            AppState.saveYearData(); drlRefresh();
+            if (t) showToast(`Đã xóa "${t.name}"`, 'info');
+        };
+        window.drlToggleCheckIn = function(id) {
+            const a = AppState.data.drl.activities.find(x => x.id === id);
+            if (a) { a.isCheckIn = !a.isCheckIn; AppState.saveYearData(); drlRefresh(); }
+        };
+        window.drlSetGpa = function(val) {
+            const d = AppState.data.drl, v = String(val).trim();
+            d.gpaManual = v !== ''; d.gpa = d.gpaManual ? v : '';
+            AppState.saveYearData(); drlRefresh();
+        };
+        window.drlSyncGpa = function(notify = false) {
+            const d = AppState.data.drl;
+            d.gpaManual = false; d.gpa = '';
+            AppState.saveYearData(); drlRefresh();
+            const st = AppState.calcSemesterGpa(AppState.filters.gpaSemester);
+            if (!notify) return;
+            if (st.credits > 0) showToast(`Đã lấy GPA ${st.gpa10.toFixed(2)} (thang 10) từ trang GPA, Học kỳ ${AppState.filters.gpaSemester}.`, 'success');
+            else showToast('Chưa có điểm GPA nào ở trang Tính điểm GPA cho học kỳ này.', 'info');
+        };
+        window.drlSelectCompliance = function(v) {
+            AppState.data.drl.compliance = [0, 5, 10, 15, 20].includes(Number(v)) ? Number(v) : 0;
+            $id('drl-comp-menu').classList.add('hidden'); $id('drl-comp-chev').classList.remove('rotate-180');
+            AppState.saveYearData(); drlRefresh();
+        };
+        window.drlSetLeader = function(on) { AppState.data.drl.isClassLeader = !!on; AppState.saveYearData(); drlRefresh(); };
 
-        window.exportUserData = function() {
+        window.drlBuildExport = function() {
+            const d = AppState.data.drl, c = computeDrl();
+            return { gpa: d.gpaManual ? d.gpa : (c.hasGpa ? c.gpa10.toFixed(2) : ''), compliancePoints: d.compliance, isClassLeader: d.isClassLeader, activities: d.activities };
+        };
+        window.drlExport = function() {
+            const blob = new Blob([JSON.stringify(window.drlBuildExport(), null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob), a = document.createElement('a');
+            a.href = url; a.download = 'diem-ren-luyen-tdtu.json';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Đã xuất file sao lưu Điểm Rèn Luyện (JSON)', 'success');
+        };
+        window.drlImport = function(event) {
+            const file = event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            if (file.size > 1024 * 1024) return showToast('Tệp quá lớn (tối đa 1 MB).', 'error');
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.activities)) return showToast('File JSON không đúng định dạng ĐRL!', 'error');
+                    AppState.data.drl = normalizeDrl(parsed, null);
+                    AppState.saveYearData(); drlRefresh();
+                    showToast('Đã khôi phục dữ liệu Điểm Rèn Luyện thành công!', 'success');
+                } catch { showToast('File JSON không hợp lệ!', 'error'); }
+            };
+            reader.readAsText(file);
+        };
+        window.drlOpenReset = function() {
+            openModal(`
+                <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4">${I(ICONS.alert, 'w-6 h-6')}</div>
+                <h3 class="text-lg font-extrabold text-slate-800">Đặt lại toàn bộ về 0?</h3>
+                <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">Tất cả hoạt động, Mục III, ô nhập GPA thủ công và Tổng ĐRL của năm học này sẽ được đặt về 0 điểm để bắt đầu lại từ đầu.</p>
+                <div class="flex gap-2 mt-5">
+                    <button type="button" onclick="drlConfirmReset()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">Xác nhận xóa</button>
+                    <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Hủy bỏ</button>
+                </div>`);
+        };
+        window.drlConfirmReset = function() {
+            AppState.data.drl = normalizeDrl(null);
+            AppState.saveYearData(); window.drlResetForm(); closeModal(); drlRefresh();
+            showToast('Đã xóa sạch dữ liệu và đặt lại tất cả các mục về 0 điểm.', 'info');
+        };
+        window.drlSelectCat('II', false);
+
+
+                window.exportUserData = function() {
             const blob = new Blob([JSON.stringify(AppState.data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -3028,6 +3864,9 @@
             reader.onload = async (e) => {
                 try {
                     const parsed = JSON.parse(e.target.result);
+                    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                        return showToast('Cấu trúc JSON không hợp lệ. Hãy chọn file sao lưu TDTU CS Portal.', 'error');
+                    }
                     AppState.data = AppState.normalizeData(parsed);
                     await AppState.syncGpaToDrl(true);
                     renderAll();
@@ -3053,7 +3892,7 @@
             if (currentLang === 'en') translateAllTextNodes(true);
         };
 
-        ['togglePostLike', 'sharePost', 'deleteForumPost', 'submitComment', 'toggleTask', 'deleteTask', 'saveTaskModal', 'saveTimetableCell', 'clearTimetableCell', 'deleteDrlActivity', 'updateCourseScore', 'saveCourseModal', 'deleteCourse', 'saveDrlModal', 'saveProfileModal', 'clearUserData', 'sendPasswordReset', 'logout', 'adminRemoveEmail', 'handleAdminDrlFileUpload'].forEach(n => {
+        ['togglePostLike', 'sharePost', 'deleteForumPost', 'submitComment', 'toggleTask', 'deleteTask', 'saveTaskModal', 'saveTimetableCell', 'clearTimetableCell', 'updateCourseScore', 'saveCourseModal', 'deleteCourse', 'drlAdd', 'drlDelete', 'drlConfirmReset', 'drlExport', 'saveProfileModal', 'clearUserData', 'sendPasswordReset', 'logout', 'adminRemoveEmail', 'handleAdminDrlFileUpload'].forEach(n => {
             const f = window[n];
             if (typeof f !== 'function') return;
             window[n] = async (...a) => { try { return await f(...a); } catch (err) { console.warn(n, err); showToast('Thao tác không thành công hoặc bạn không có quyền. Vui lòng thử lại.', 'error'); } };
@@ -3079,11 +3918,9 @@
         document.addEventListener('click', (e) => {
             const link = e.target.closest('a[href]');
             if (!link) return;
-            const href = link.getAttribute('href') || '';
-            if (href.startsWith('blob:') || link.hasAttribute('download')) return;
-            if (!href.startsWith('http://') && !href.startsWith('https://')) {
-                e.preventDefault();
-            }
+            const href = (link.getAttribute('href') || '').trim();
+            if (link.hasAttribute('download') || /^(?:https?:|mailto:|tel:|#|blob:)/i.test(href)) return;
+            e.preventDefault();
         });
     </script>
 </body>
